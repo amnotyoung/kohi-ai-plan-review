@@ -8,37 +8,30 @@
   "collapse-color-groups": false,
   "colorGroups": [
     {
-      "query": "file:평가",
+      "query": "file:문서_",
+      "color": {
+        "a": 1,
+        "rgb": 12597547
+      }
+    },
+    {
+      "query": "file:아이나로_",
       "color": {
         "a": 1,
         "rgb": 3898840
       }
     },
     {
-      "query": "file:교훈 OR file:제언 OR file:피평가자",
-      "color": {
-        "a": 1,
-        "rgb": 3055211
-      }
-    },
-    {
-      "query": "file:성과지표 OR file:목표치 OR file:모성사망비",
+      "query": "file:딜리_",
       "color": {
         "a": 1,
         "rgb": 15241530
-      }
-    },
-    {
-      "query": "file:README",
-      "color": {
-        "a": 1,
-        "rgb": 12597547
       }
     }
   ],
   "collapse-display": false,
   "showArrow": true,
-  "textFadeMultiplier": -1,
+  "textFadeMultiplier": -0.5,
   "nodeSizeMultiplier": 1.3,
   "lineSizeMultiplier": 1,
   "collapse-forces": true,
