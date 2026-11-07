@@ -1,1 +1,5 @@
 .DS_Store
+
+# Obsidian 개인 작업 상태 (그래프 설정 graph.json만 공유)
+실습자료/wiki/.obsidian/*
+!실습자료/wiki/.obsidian/graph.json
