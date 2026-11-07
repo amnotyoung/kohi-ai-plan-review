@@ -1,0 +1,20 @@
+﻿label_as_written,indicator_id,doc_id
+숙련보건인력 조력분만율,SBA,AIN_EVAL
+숙련조산인력에 의한 분만율,SBA,AIN_EVAL
+숙련보건인력 조력 분만률,SBA,AIN_EVAL
+전문조산사에 의한 분만 (Skilled Birth Attendant by health workers),SBA,DILI_PRE
+숙련된 보건인력의 도움을 받아 출산,SBA,DILI_PRE
+시설분만율,FAC_DELIV,AIN_EVAL
+보건시설 분만율,FAC_DELIV,AIN_EVAL
+시설분만,FAC_DELIV,DILI_PRE
+산전관리율 (K4),ANC4,AIN_EVAL
+산전관리율(4회 이상),ANC4,AIN_EVAL
+산전관리율(4회 이상 방문),ANC4,DILI_PRE
+ANC4,ANC4,DILI_PRE
+산전관리율(1회 이상),ANC1,AIN_EVAL
+ANC1,ANC1,DILI_PRE
+코모로 군 ANC1 적시 이용율,ANC1_TIMELY,DILI_PRE
+산후관리율,PNC_1W,AIN_EVAL
+산후관리율(출산 후 1주일 이내),PNC_1W,AIN_EVAL
+산후관리율(출산 후 48시간 이내),PNC_48H,AIN_EVAL
+산후관리율 (출산 후 48시간 이내),PNC_48H,DILI_PRE

@@ -1,0 +1,10 @@
+﻿geo_id,name,level,parent_id
+TL,동티모르,국가,
+AINARO,아이나로,지자체,TL
+AINARO_SVY,아이나로 사업지역(표본조사),사업지역,AINARO
+DILI,딜리,지자체,TL
+COMORO,Comoro,보건소 관할,DILI
+VERACRUZ,Vera Cruz,보건소 관할,DILI
+FORMOSA,Formosa,보건소 관할,DILI
+METINARO,Metinaro,보건소 관할,DILI
+BECORA,Becora,보건소 관할,DILI

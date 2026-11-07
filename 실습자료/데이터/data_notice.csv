@@ -1,0 +1,5 @@
+﻿topic,notice
+가상 데이터,"monthly_service 표와 이를 쓰는 뷰(v_monthly_coverage, v_annual_service)는 전부 가상 데이터임(is_synthetic=1). 실제 보고서 연간값(딜리 2022 보건소별 실적, 아이나로 2015~2019 주 보건통계)에 맞춰 강의용으로 만든 월별 시계열. 실제 사업에서는 실제 행정 통계로 구성할 것."
+실제 데이터,observations 표는 두 KOICA 보고서에 적힌 값을 그대로 옮긴 실제 데이터임(is_synthetic=0). 원문의 오류·불일치도 고치지 않음. 모든 행에 문서와 쪽 번호가 있음.
+결측,원문에 '-'·NA로 적혔거나 보고되지 않은 값은 0이 아니라 NULL. 사유는 missing_reason.
+출처,"아이나로 종료평가(2020), 딜리 예비조사(2023.2) — KOICA, 공공누리 제4유형. WHO GHO 값은 ODA Intelligence로 2026-11-07 조회."
