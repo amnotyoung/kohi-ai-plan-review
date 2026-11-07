@@ -7,16 +7,31 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "근거" / "아이나로_모성보건_종료평가_결과보고서_2020.md"
 WIKI = ROOT / "wiki"
 
-CITE = re.compile(r"\(아이나로 종료평가 ((?:p\.\d+(?:~p\.\d+)?(?:, )?)+)\)")
+# 인용 표기와 파싱본 경로는 문서 카드(wiki/문서_*.md) 머리말에서 읽는다
+CITE = re.compile(r"\(([^()]+?) ((?:p\.\d+(?:~p\.\d+)?(?:, )?)+)\)")
 NUM = re.compile(r"(?<![\w.])\d[\d,]*\.?\d*(?![\w])")
 
 
-def load_pages():
+def load_cards():
+    cards = {}
+    for f in WIKI.glob("문서_*.md"):
+        meta = {}
+        parts = f.read_text(encoding="utf-8").split("---")
+        if len(parts) >= 3:
+            for line in parts[1].splitlines():
+                if ":" in line:
+                    k, v = line.split(":", 1)
+                    meta[k.strip()] = v.strip()
+        if "인용 표기" in meta and "파일" in meta:
+            cards[meta["인용 표기"]] = load_pages(ROOT / meta["파일"])
+    return cards
+
+
+def load_pages(src):
     pages, cur = {}, None
-    for line in SRC.read_text(encoding="utf-8").splitlines():
+    for line in src.read_text(encoding="utf-8").splitlines():
         m = re.match(r"<!-- PDF p\.(\d+) -->", line)
         if m:
             cur = int(m.group(1))
@@ -41,7 +56,7 @@ def norm(s):
 
 
 def main():
-    pages = load_pages()
+    cards = load_cards()
     names = {p.stem for p in WIKI.glob("*.md")}
     problems = []
     for f in sorted(WIKI.glob("*.md")):
@@ -50,21 +65,19 @@ def main():
             for link in re.findall(r"\[\[([^\]]+)\]\]", line):
                 if link not in names:
                     problems.append((f.name, ln, "깨진 링크", link))
-            if f.name == "README.md":
+            if f.name in ("README.md", "log.md") or f.name.startswith("문서_"):
                 continue
             is_fact = line.startswith("- ") or line.startswith("| ")
-            m = CITE.findall(line)
+            m = [(lab, spec) for lab, spec in CITE.findall(line) if lab in cards]
             if line.startswith("- ") and not line.startswith("- 위 ") and not m and "관련:" not in line:
                 problems.append((f.name, ln, "인용 없음", line[:40]))
-            for spec in m:
+            for lab, spec in m:
                 for p in cited_pages(spec):
-                    if p not in pages:
-                        problems.append((f.name, ln, "없는 쪽", f"p.{p}"))
+                    if p not in cards[lab]:
+                        problems.append((f.name, ln, "없는 쪽", f"{lab} p.{p}"))
             if m and is_fact:
-                cp = set()
-                for spec in m:
-                    cp.update(cited_pages(spec))
-                blob = norm("\n".join(pages.get(p, "") for p in cp))
+                blob = norm("\n".join(
+                    cards[lab].get(p, "") for lab, spec in m for p in cited_pages(spec)))
                 body = CITE.sub("", line)
                 body = re.sub(r"\[\[[^\]]+\]\]", "", body)
                 for n in NUM.findall(body):
