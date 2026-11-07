@@ -61,7 +61,7 @@
   - KOICA 동남아시아2팀, 2024 발간, PDF 88쪽, 업무자료 아이 2024-14-116
   - KOICA ODA 도서관(lib.koica.go.kr) 원문 공개 — Aside 채팅으로 탐색해 찾음
   - 공공누리 제4유형(출처표시·상업용금지·변경금지) → 원문 그대로, 출처 표기하여 배포
-  - 원문: `실습자료/원문/`, kordoc 쪽별 파싱본: `실습자료/파싱본/` (쪽마다 `<!-- PDF p.N -->` 표시)
+  - `실습자료/검증대상/`: PDF 원문 + kordoc 쪽별 파싱본 (쪽마다 `<!-- PDF p.N -->` 표시)
 - 선행 사업 자료: 「동티모르 아이나로주 모성보건서비스 개선사업(2015-2020/490만불) 종료평가 결과보고서」 (PDF 46쪽, 공공누리 출처표시·상업용금지·변경금지)
   - 원본: `/Users/nomadresearch/Documents/Codex/oda-mcp/data/KOICA 종료평가보고서(1)/000000017734_01.pdf`
 - 두 문서의 관계: 같은 국가·같은 분야의 선행 사업 종료평가 → 후속 사업 예비조사. 종적 검증이 실제 문서로 성립
@@ -111,10 +111,10 @@
 |---|---|---|
 | ① 데이터 조회 도구 | ODA Intelligence (github.com/amnotyoung/oda-intelligence-plugin): WHO GHO·World Bank·OECD CRS·IATI·한국 ODA 사업·KOICA 규정 | 정량·횡적, 선행·후속 사업 조회 |
 | ② 파서 | kordoc (github.com/chrisryugj/kordoc): HWP·HWPX·PDF·DOCX → 표 구조 보존 Markdown | 모든 실습의 전처리 |
-| ③ LLM 위키 | 강사 제작 wiki 폴더 + 원문(아이나로 종료평가보고서, OECD DAC 평가기준, 동티모르 보건 전략, KOICA 보건 분야 전략)·kordoc 파싱본 | 정성 검증 |
+| ③ LLM 위키 | 강사 제작 `wiki/` + 위키의 원자료 `근거/`(아이나로 종료평가보고서, OECD DAC 평가기준, 동티모르 보건 전략, KOICA 보건 분야 전략의 원문·kordoc 파싱본). 검증 대상은 위키에 넣지 않음 | 정성 검증 |
 | ④ 사업 데이터 | `실습자료/데이터/`: 실제 수치 `observations.csv`(173행, 쪽 번호) + **가상** 월별 실적 `monthly_service_가상.csv`(576행) + 지표 정의·점검 규칙 + `데이터_설명.md`. 심화: 같은 내용의 `심화/project.db` | 종적 검증 (내적 일관성) |
 | ⑤ 스킬·안내 파일 | `skills/plan-review/` (SKILL.md 점검 항목·근거 우선순위, 판정기준.md v1.0) + 폴더 자원 안내 `AGENTS.md` | 역검증 |
-| ⑥ 실습 문서 | 딜리 예비조사 결과보고서 원문 + kordoc 파싱본 | 전 실습 |
+| ⑥ 실습 문서 | `검증대상/`: 딜리 예비조사 결과보고서 원문 + kordoc 파싱본 | 전 실습 |
 
 작업 환경별 설치
 

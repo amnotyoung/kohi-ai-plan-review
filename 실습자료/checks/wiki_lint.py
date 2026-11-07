@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "파싱본" / "아이나로_모성보건_종료평가_결과보고서_2020.md"
+SRC = ROOT / "근거" / "아이나로_모성보건_종료평가_결과보고서_2020.md"
 WIKI = ROOT / "wiki"
 
 CITE = re.compile(r"\(아이나로 종료평가 ((?:p\.\d+(?:~p\.\d+)?(?:, )?)+)\)")
