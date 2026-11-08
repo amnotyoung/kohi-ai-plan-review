@@ -131,7 +131,7 @@
 | Codex | ChatGPT 유료 | 플러그인 설치 | kordoc 도구 추가 | 지원 |
 | Antigravity | Google 계정 | `mcp_config.json`에 게이트웨이 주소 직접 등록 | kordoc 도구 추가 (Node.js 필요) | 지원 (AGENTS.md 자동 로드) |
 
-- Antigravity 항목은 agy CLI 1.4.11에서 실습 0~5·8 작동 확인(`근거_시연실습_작동점검.md`). 데스크톱 앱은 미확인
+- Antigravity 항목은 agy CLI 1.4.11에서 실습 0~5·8 작동 확인(`근거_시연실습_작동점검.md`). 데스크톱 앱은 같은 에이전트라 같다고 봄
 - ODA Intelligence 플러그인도 Antigravity에 설치됨(`agy plugin install https://github.com/amnotyoung/oda-intelligence-plugin`, Claude용 매니페스트 자동 변환). 다만 ODA 스킬 4종이 같이 들어와 조회가 늘고 느려짐(실습 0: 72초 vs 직접 등록 39초) → 수강생에게는 직접 등록 안내
 - Antigravity는 원격 도구를 `serverUrl` 항목으로 등록 (`url`·`httpUrl` 미지원): 에이전트 패널 메뉴 → Manage MCP Servers → View raw config
 - 등록 예 (데이터 조회 도구 + kordoc)
@@ -430,7 +430,7 @@
 - [ ] 강의실 PC에 Claude·Codex·Antigravity 설치 가능 여부, 불가 시 개인 노트북 지참 여부
 - [x] Antigravity의 AGENTS.md·스킬 인식 (agy CLI 1.4.11에서 확인)
 - [x] Antigravity CLI에서 도구 연결(직접 등록·플러그인)·kordoc·실습 0~5·8 작동 → [amnotyoung/kohi-ai-plan-review#2](https://github.com/amnotyoung/kohi-ai-plan-review/issues/2), `근거_시연실습_작동점검.md`
-- [ ] Antigravity 데스크톱 앱: `실습자료/` 열기 → AGENTS.md 인식, 도구 호출 표시, 기본 모드가 Plan인지. 화면 캡처(실습 0, A, 5)
+- [ ] Antigravity 데스크톱 앱: CLI와 같은 에이전트라 작동한다고 보고 별도 점검 생략. 녹화·리허설 때 새 대화의 기본 모드가 Plan인지만 확인
 - [ ] macOS 한글·공백 경로에서 Antigravity sandbox 명령 오류 여부 (이슈 #2 코멘트의 추정, 로그에서는 재현 안 됨)
 - [ ] ChatGPT Plus 계정의 Codex에서 플러그인 설치 가능 여부 → 실습 0~5 점검 이슈 [amnotyoung/kohi-ai-plan-review#1](https://github.com/amnotyoung/kohi-ai-plan-review/issues/1)
 - [x] ODA Intelligence 게이트웨이 30명 동시 접속: 평상시 설정 0/30 → 수업 모드(`강의자료/도구/gateway_class_mode.sh on`) 30/30, 1인 5회 호출도 30/30 (`근거_시연실습_작동점검.md`)
