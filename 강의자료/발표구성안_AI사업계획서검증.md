@@ -422,8 +422,8 @@
 - [x] 딜리 예비조사 보고서 이용 조건: 공공누리 제4유형, 원문 그대로 배포 가능
 - [ ] 강의실 PC에 Claude·Codex·Antigravity 설치 가능 여부, 불가 시 개인 노트북 지참 여부
 - [x] Antigravity의 AGENTS.md·스킬 인식 (agy CLI 1.4.11에서 확인)
-- [ ] Antigravity에서 ODA Intelligence 플러그인(PR #64) 설치 후 실제 호출 시험, Antigravity IDE 동작
-- [ ] ChatGPT Plus 계정의 Codex에서 플러그인 설치 가능 여부
+- [ ] Antigravity에서 ODA Intelligence 플러그인(PR #64) 설치 후 실제 호출 시험, Antigravity IDE 동작 → 실습 0~5 점검 이슈 [amnotyoung/kohi-ai-plan-review#2](https://github.com/amnotyoung/kohi-ai-plan-review/issues/2)
+- [ ] ChatGPT Plus 계정의 Codex에서 플러그인 설치 가능 여부 → 실습 0~5 점검 이슈 [amnotyoung/kohi-ai-plan-review#1](https://github.com/amnotyoung/kohi-ai-plan-review/issues/1)
 - [x] ODA Intelligence 게이트웨이 30명 동시 접속: 평상시 설정 0/30 → 수업 모드(`강의자료/도구/gateway_class_mode.sh on`) 30/30, 1인 5회 호출도 30/30 (`근거_시연실습_작동점검.md`)
 - [ ] 게이트웨이 수업 모드: 2026-11-08부터 켜 둠(수업 끝까지 유지). 수업 후 `gateway_class_mode.sh off`. 그 사이 `fly deploy` 하면 `on` 다시 실행, 수업 전날 `status`로 확인
 - [ ] KOHI에 강의실 PC 공인 IP 공유 여부 확인
