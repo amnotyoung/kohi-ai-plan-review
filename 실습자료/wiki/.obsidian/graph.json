@@ -27,6 +27,20 @@
         "a": 1,
         "rgb": 15241530
       }
+    },
+    {
+      "query": "file:NHSSP_ OR file:KOICA중기전략_",
+      "color": {
+        "a": 1,
+        "rgb": 3055211
+      }
+    },
+    {
+      "query": "file:DAC평가기준_ OR file:DHS2016_ OR file:WHO2017_ OR file:WHO2020_",
+      "color": {
+        "a": 1,
+        "rgb": 9662683
+      }
     }
   ],
   "collapse-display": false,
