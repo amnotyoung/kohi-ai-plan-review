@@ -1,4 +1,4 @@
-# AI 사업계획서 검증 및 실무 감수 — 발표 구성안 v0.11
+# AI 사업계획서 검증 및 실무 감수 — 발표 구성안 v0.12
 
 - 과정: 제2기 국제보건복지분야 AI활용실무교육 (KOHI)
 - 일시: 2026. 12. 2. 15:00~16:50 (휴식 10분 포함)
@@ -10,6 +10,7 @@
 - 시연: 라이브 최소화, 녹화 영상 8개를 슬라이드에 삽입 — `시연영상_구성.md`
 
 변경 이력
+- v0.12: Antigravity 점검(이슈 #2, agy CLI) 반영 — 설치표 확정(직접 등록 권장, 플러그인도 설치됨, kordoc 작동), Plan 모드 주의, 실습 2·5 소요 시간
 - v0.11: 시연·실습 작동 점검(`근거_시연실습_작동점검.md`) 반영 — 13장을 측정값 기준으로 수정(여러 문서를 잇는 질문에서 약 25% 빠름), 12장에 #1 확인 결과, 검증거리 #8~#11 추가, 실습 5 소요 시간 반영
 - v0.10: 위키를 두 문서·판정 없는 정리로 재구축하고 스킬 유무 실험을 다시 돌려 19장 표 교체(도구 권한 오류 바로잡음)
 - v0.9: 19장을 "구슬 서 말도 꿰어야 보배"(스킬 + AGENTS.md가 도구를 꿰는 표)로, 실습 5는 스킬 이름 없이 요청, 스킬 v1.0·AGENTS.md 작성
@@ -128,21 +129,27 @@
 |---|---|---|---|---|
 | Claude (Claude Code·Cowork) | Claude 유료 | 플러그인 설치 | kordoc 도구 추가 | 지원 |
 | Codex | ChatGPT 유료 | 플러그인 설치 | kordoc 도구 추가 | 지원 |
-| Antigravity | Google 계정 | `mcp_config.json`에 게이트웨이 주소 직접 등록 (연결 시험 필요) | kordoc 도구 추가 (확인 필요) | 확인 필요 |
+| Antigravity | Google 계정 | `mcp_config.json`에 게이트웨이 주소 직접 등록 | kordoc 도구 추가 (Node.js 필요) | 지원 (AGENTS.md 자동 로드) |
 
-- ODA Intelligence 플러그인 패키지는 Claude·Codex·ChatGPT용. Antigravity용 패키지는 없음
+- Antigravity 항목은 agy CLI 1.4.11에서 실습 0~5·8 작동 확인(`근거_시연실습_작동점검.md`). 데스크톱 앱은 미확인
+- ODA Intelligence 플러그인도 Antigravity에 설치됨(`agy plugin install https://github.com/amnotyoung/oda-intelligence-plugin`, Claude용 매니페스트 자동 변환). 다만 ODA 스킬 4종이 같이 들어와 조회가 늘고 느려짐(실습 0: 72초 vs 직접 등록 39초) → 수강생에게는 직접 등록 안내
 - Antigravity는 원격 도구를 `serverUrl` 항목으로 등록 (`url`·`httpUrl` 미지원): 에이전트 패널 메뉴 → Manage MCP Servers → View raw config
-- 등록 예
+- 등록 예 (데이터 조회 도구 + kordoc)
 
 ```json
 {
   "mcpServers": {
     "oda-intelligence": {
       "serverUrl": "https://oda-mcp.fly.dev/oda-intelligence/v2/mcp"
-    }
+    },
+    "kordoc": { "command": "npx", "args": ["-y", "kordoc", "mcp"] }
   }
 }
 ```
+
+- CLI로는 `agy mcp add oda-intelligence https://oda-mcp.fly.dev/oda-intelligence/v2/mcp`, `agy mcp add kordoc -- npx -y kordoc mcp`
+- 작업 폴더는 `실습자료/`를 직접 열기 (AGENTS.md가 그 안에 있음)
+- Plan 모드에서는 파일 저장이 막힘 → 실습 4b·5·8은 기본(에이전트) 모드로
 
 ---
 
@@ -270,7 +277,7 @@
   2. 일치·불일치·확인 불가 판정 확인
   3. 불일치·확인 불가 항목만 직접 검토
 - 완료 결과: 수치 대조표 1개
-- 노트: 추가 과제로 타 공여기관 현황 서술을 IATI로 확인. 실습 폴더에서는 AI가 `자료/`의 DHS·WHO 문서를 먼저 쓰고 공식 데이터 조회로 보완함(점검 시 #1 일치 판정, #6 출처 표기 차이 발견, 약 1분 30초). 도구 범위 밖 지표는 확인 불가로 남음.
+- 노트: 추가 과제로 타 공여기관 현황 서술을 IATI로 확인. 실습 폴더에서는 AI가 `자료/`의 DHS·WHO 문서를 먼저 쓰고 공식 데이터 조회로 보완함(점검 시 #1 일치 판정, #6 출처 표기 차이 발견, 약 1분 30초). 도구 범위 밖 지표는 확인 불가로 남음. Antigravity는 약 12분(711초) → 요청 후 12장 설명을 먼저 진행.
 
 ### 12. 데이터
 - 제목: 공식 데이터도 범위·시점 확인
@@ -358,7 +365,7 @@
   2. AI가 읽은 파일·호출한 도구 관찰
   3. 지적사항별 근거·심각도 확인
 - 완료 결과: 근거가 붙은 지적사항 목록
-- 노트: 실행에 4~5분 걸림(점검 시 252·297초) → 요청을 넣고 21장 설명을 먼저 진행한 뒤 결과 확인. 지적 20건 안팎, 판정·심각도 표. 실행마다 지적 일부가 달라짐(CRS 코드 오기는 3회 중 2회).
+- 노트: 실행에 4~5분 걸림(점검 시 252·297초) → 요청을 넣고 21장 설명을 먼저 진행한 뒤 결과 확인. 지적 20건 안팎, 판정·심각도 표. 실행마다 지적 일부가 달라짐(CRS 코드 오기는 3회 중 2회). Antigravity는 약 12분(726초, 지적 22건)이라 수업 중 완료되지 않음 → 진행 과정만 보고 강사가 미리 실행한 결과로 이어서 설명.
 
 ### 21. 표
 - 제목: AI 지적사항의 3가지 처리
@@ -422,7 +429,9 @@
 - [x] 딜리 예비조사 보고서 이용 조건: 공공누리 제4유형, 원문 그대로 배포 가능
 - [ ] 강의실 PC에 Claude·Codex·Antigravity 설치 가능 여부, 불가 시 개인 노트북 지참 여부
 - [x] Antigravity의 AGENTS.md·스킬 인식 (agy CLI 1.4.11에서 확인)
-- [ ] Antigravity에서 ODA Intelligence 플러그인(PR #64) 설치 후 실제 호출 시험, Antigravity IDE 동작 → 실습 0~5 점검 이슈 [amnotyoung/kohi-ai-plan-review#2](https://github.com/amnotyoung/kohi-ai-plan-review/issues/2)
+- [x] Antigravity CLI에서 도구 연결(직접 등록·플러그인)·kordoc·실습 0~5·8 작동 → [amnotyoung/kohi-ai-plan-review#2](https://github.com/amnotyoung/kohi-ai-plan-review/issues/2), `근거_시연실습_작동점검.md`
+- [ ] Antigravity 데스크톱 앱: `실습자료/` 열기 → AGENTS.md 인식, 도구 호출 표시, 기본 모드가 Plan인지. 화면 캡처(실습 0, A, 5)
+- [ ] macOS 한글·공백 경로에서 Antigravity sandbox 명령 오류 여부 (이슈 #2 코멘트의 추정, 로그에서는 재현 안 됨)
 - [ ] ChatGPT Plus 계정의 Codex에서 플러그인 설치 가능 여부 → 실습 0~5 점검 이슈 [amnotyoung/kohi-ai-plan-review#1](https://github.com/amnotyoung/kohi-ai-plan-review/issues/1)
 - [x] ODA Intelligence 게이트웨이 30명 동시 접속: 평상시 설정 0/30 → 수업 모드(`강의자료/도구/gateway_class_mode.sh on`) 30/30, 1인 5회 호출도 30/30 (`근거_시연실습_작동점검.md`)
 - [ ] 게이트웨이 수업 모드: 2026-11-08부터 켜 둠(수업 끝까지 유지). 수업 후 `gateway_class_mode.sh off`. 그 사이 `fly deploy` 하면 `on` 다시 실행, 수업 전날 `status`로 확인
