@@ -424,7 +424,7 @@
 - [x] Antigravity의 AGENTS.md·스킬 인식 (agy CLI 1.4.11에서 확인)
 - [ ] Antigravity에서 ODA Intelligence 플러그인(PR #64) 설치 후 실제 호출 시험, Antigravity IDE 동작
 - [ ] ChatGPT Plus 계정의 Codex에서 플러그인 설치 가능 여부
-- [ ] 30명 동시 호출 시 ODA Intelligence 게이트웨이 부하
+- [ ] ODA Intelligence 게이트웨이 30명 동시 접속: 현재 설정에서 한 IP 30명 동시 0/30 성공(IP당 60회/분 한도, `근거_시연실습_작동점검.md`) → 강의 당일 한도 상향 후 재시험 필요, KOHI에 강의실 공인 IP 공유 여부 확인
 - [ ] Claude·ChatGPT·Gemini에 PDF·HWP를 직접 올렸을 때의 표 인식 실제 비교 (5장 노트 근거)
 - [ ] 강의실 PC에서 HTML 슬라이드의 영상 재생 확인
 - [ ] 오전 과목과 사례(동티모르 모자보건) 공유 여부 — 정재인 사무국장과 상의
