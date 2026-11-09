@@ -303,6 +303,10 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 #demo-rows { font-size: 19px; }
 #demo-rows th, #demo-rows td { padding: 4px 6px; }
 #demo-status { margin-top: 14px; font-size: 20px; color: var(--text-muted); }
+.api-table td, .api-table th { padding: 12px 10px; font-size: 23px; }
+.fork-steps { font-size: 26px; }
+.fork-steps li { margin-bottom: 16px; }
 @media (max-width: 760px), (orientation: portrait) {
   .sql-grid { grid-template-columns: minmax(0,1fr); }
+  .api-table td, .api-table th { padding: 6px 3px; font-size: 16px; overflow-wrap: anywhere; }
 }

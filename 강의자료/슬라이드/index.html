@@ -247,8 +247,8 @@
       <g class="ts"><text x="1128" y="84" text-anchor="end">보건 통계</text><text x="1128" y="122" text-anchor="end">개발 지표</text><text x="1128" y="160" text-anchor="end">원조 통계·CRS</text><text x="1128" y="198" text-anchor="end">공여기관 사업</text></g>
     </svg>
   </div>
-  <footer><span><a href="https://github.com/amnotyoung/oda-intelligence-plugin">github.com/amnotyoung/oda-intelligence-plugin</a> (만드는 방법 예시)</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">국제개발협력 분야는 World Bank·OECD·WHO 등이 이미 다양한 API를 공개하고 있음. LLM에 이 API를 도구로 연결하면 보고서의 수치를 공신력 있는 데이터와 바로 대조할 수 있어 정량 검증이 강력해짐. 강의 때는 시간 절약을 위해 여러 API를 하나로 묶은 ODA Intelligence를 쓰지만 장기 제공 서비스가 아님. 바람직한 것은 수강생 각자가 원 API를 이용해 자기 도구를 개발하는 것(31장). 플러그인 저장소는 만드는 방법의 예시. 기술적으로는 MCP 서버. Claude는 플러그인으로, Codex는 플러그인과 주소 등록으로, Antigravity는 설정 파일에 주소를 넣어 연결.</aside>
+  <footer><span><a href="https://github.com/amnotyoung/oda-intelligence-plugin">github.com/amnotyoung/oda-intelligence-plugin</a> · API 키 신청처는 31장, 포크 절차는 32장</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">국제개발협력 분야는 World Bank·OECD·WHO 등이 이미 다양한 API를 공개하고 있음. LLM에 이 API를 도구로 연결하면 보고서의 수치를 공신력 있는 데이터와 바로 대조할 수 있어 정량 검증이 강력해짐. 강의 때는 시간 절약을 위해 여러 API를 하나로 묶은 ODA Intelligence를 쓰지만 장기 제공 서비스가 아님. 바람직한 것은 수강생 각자가 원 API를 이용해 자기 도구를 개발하는 것(31~33장). 플러그인 저장소는 만드는 방법의 예시. 기술적으로는 MCP 서버. Claude는 플러그인으로, Codex는 플러그인과 주소 등록으로, Antigravity는 설정 파일에 주소를 넣어 연결.</aside>
 </section>
 
 <!-- 12 -->
@@ -671,6 +671,35 @@
 </section>
 
 <!-- 31 -->
+<section class="slide" data-layout="table" aria-labelledby="api-keys" hidden>
+  <h1 id="api-keys">원 API를 직접 연결할 때 필요한 키와 신청처</h1>
+  <div class="content"><table class="api-table"><colgroup><col style="width:25%"><col style="width:22%"><col></colgroup>
+    <thead><tr><th>데이터 제공처</th><th>인증 방식</th><th>신청 또는 조회 방법</th></tr></thead><tbody>
+    <tr><td>IATI Datastore</td><td>구독 키</td><td><a href="https://developer.iatistandard.org/subscriptions">IATI 개발자 포털</a> 가입·이메일 인증 → Exploratory 구독 → Profile에서 키 복사</td></tr>
+    <tr><td>HDX HAPI</td><td>앱 식별자</td><td><a href="https://hdx-hapi.readthedocs.io/en/latest/getting-started/#generating-a-key">식별자 생성 안내</a>에서 앱 이름과 이메일로 생성</td></tr>
+    <tr><td>ReliefWeb 문서 검색</td><td>승인된 앱 이름</td><td><a href="https://docs.google.com/forms/d/e/1FAIpQLScR5EE_SBhweLLg_2xMCnXNbT6md4zxqIB00OL0yZWyrqX_Nw/viewform">공식 신청서</a>에 기관 이메일·사용 목적·앱 이름 제출</td></tr>
+    <tr><td>보건·개발·원조 통계</td><td>공개 조회 · 키 불필요</td><td><a href="https://www.who.int/data/gho/info/gho-odata-api">WHO GHO</a> · <a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/889392">World Bank Indicators</a> · <a href="https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html">OECD SDMX</a></td></tr>
+    </tbody></table>
+    <p class="bottom-note">강의용 게이트웨이는 개인 키 없이 사용합니다. 자기 서버를 만들 때 필요한 키만 발급받으세요.</p>
+  </div>
+  <footer><span>신청·조회 링크는 각 기관의 공식 안내입니다.</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">IATI는 개발자 포털에서 가입과 이메일 확인을 마친 뒤 구독을 만들고 Profile의 Primary Key를 서버 환경 변수 IATI_API_KEY에 저장한다. 요청 헤더는 Ocp-Apim-Subscription-Key다. HDX HAPI는 앱 식별자, ReliefWeb 읽기 API는 사전 승인된 appname을 쓴다. 강의 V2의 HDX 호출은 식별자가 설정되지 않아 비활성으로 표시됐다. WHO는 강의 게이트웨이가 사용한 GHO 조회 경로 기준이다. 개인 키는 서버의 환경 변수로 관리한다.</aside>
+</section>
+
+<!-- 32 -->
+<section class="slide" data-layout="process" aria-labelledby="fork-title" hidden>
+  <h1 id="fork-title">GitHub에서 내 업무용 플러그인 만들기</h1>
+  <div class="content"><ol class="steps fork-steps">
+    <li><a href="https://github.com/amnotyoung/oda-intelligence-plugin">ODA Intelligence 저장소</a>를 열고 GitHub에 로그인한 뒤 <b>Fork</b>를 누릅니다.</li>
+    <li><b>Owner</b>에서 내 계정을 고르고 이름을 정한 뒤 <b>Create fork</b>를 누릅니다.</li>
+    <li>내 저장소의 <b>Code → HTTPS</b> 주소를 복사해 <code>git clone &lt;복사한 주소&gt;</code>로 내려받습니다.</li>
+    <li><code>skills/</code>에 내 검토 기준을 적고, <code>.mcp.json</code>에 사용할 서버 주소를 지정합니다. 같은 업무 질문으로 조회 결과와 출처를 확인합니다.</li>
+  </ol><p class="bottom-note">첫 과제 예시 · “대상국의 모성사망비를 조회하고, 값·기준연도·출처를 함께 반환해 줘.”</p></div>
+  <footer><span><a href="https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo">GitHub 공식 포크 안내</a></span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">포크하면 내 계정에 플러그인 코드 사본이 생긴다. 수정 경로는 plugins/oda-intelligence/skills/와 plugins/oda-intelligence/.mcp.json이다. 처음에는 기존 공개 서버에 연결해 한 업무를 시험할 수 있다. 직접 운영하려면 원 API를 호출하는 MCP 서버를 별도로 구현·실행하고 그 주소를 지정한다. API 키는 서버 환경 변수에 설정한다. 내 환경에서 수정한 플러그인을 다시 불러온 뒤 결과를 원자료와 대조하고 변경을 내 포크에 커밋한다.</aside>
+</section>
+
+<!-- 33 -->
 <section class="slide" data-layout="closing" aria-labelledby="t30" hidden>
   <h1 id="t30">현업 확인 작업 하나를 도구로</h1>
   <div class="content">
@@ -696,7 +725,7 @@
 <aside id="notes-panel" aria-live="polite" hidden></aside>
 <nav id="controls" aria-label="슬라이드 이동">
   <button id="prev" type="button" aria-label="이전 슬라이드">이전</button>
-  <span id="counter" aria-live="polite">1 / 30</span>
+  <span id="counter" aria-live="polite">1 / 33</span>
   <button id="next" type="button" aria-label="다음 슬라이드">다음</button>
   <button id="notes-toggle" type="button" aria-pressed="false">노트</button>
   <button id="fullscreen" type="button">전체화면</button>
