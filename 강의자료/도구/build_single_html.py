@@ -28,6 +28,10 @@ html = html.replace(link, f"<style>\n{css}</style>")
 MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml"}
 for name in sorted(set(re.findall(r'src="assets/([^"]+\.(?:jpg|jpeg|png|svg))"', html))):
     html = html.replace(f'src="assets/{name}"', f'src="{data_uri(SRC / "assets" / name, MIME[Path(name).suffix])}"')
+# 원본 HTML도 file://로 열 수 있도록 실제 배포 DB를 브라우저용 사본으로 저장한다.
+db = SRC.parents[1] / "실습자료/데이터/심화/project.db"
+db64 = base64.b64encode(db.read_bytes()).decode("ascii")
+(SRC / "assets/sqlite/project-db.js").write_text(f'window.classDatabase="{db64}";\n')
 # 스크립트: <script src="assets/x.js"></script> 를 인라인으로
 for name in sorted(set(re.findall(r'<script src="assets/([^"]+\.js)"></script>', html))):
     code = (SRC / "assets" / name).read_text(encoding="utf-8")

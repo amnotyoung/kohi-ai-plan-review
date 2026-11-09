@@ -492,43 +492,17 @@
 </section>
 
 <!-- 22 -->
-<section class="slide" data-layout="compare" aria-labelledby="t21" hidden>
-  <h1 id="t21">CSV로 시작, 쌓이고 공유되면 DB</h1>
-  <div class="content cols">
-    <div class="before">
-      <h2>CSV·엑셀 (오늘)</h2>
-      <svg class="dg" viewBox="0 0 544 140" role="img" aria-label="사본 파일이 늘어나는 모습: 보고서.xlsx, 보고서_최종.xlsx, 최종_v3_수정.xlsx">
-        <rect class="box-m" x="0" y="0" width="300" height="44"/><text class="t" x="16" y="22" font-size="20">보고서.xlsx</text>
-        <rect class="box-m" x="40" y="48" width="300" height="44"/><text class="t" x="56" y="70" font-size="20">보고서_최종.xlsx</text>
-        <rect class="box" x="80" y="96" width="300" height="44"/><text class="t" x="96" y="118" font-size="20">최종_v3_수정.xlsx</text>
-      </svg>
-      <ul class="points" style="margin-top:24px">
-        <li>사업 1~2개, 혼자 분석</li>
-        <li>필터·복사 과정은 기록 안 됨</li>
-        <li>사본이 늘면 어느 것이 최신인지 모름</li>
-      </ul>
-    </div>
-    <div class="after">
-      <h2>DB</h2>
-      <svg class="dg" viewBox="0 0 544 140" role="img" aria-label="DB 하나를 쿼리 파일, AI, 동료가 함께 조회">
-        <rect class="box-m" x="0" y="48" width="130" height="44"/><text class="t" x="65" y="70" text-anchor="middle" font-size="20">쿼리 파일</text>
-        <path class="ln" d="M130 70 H188" marker-end="url(#arw)"/>
-        <path class="focus" d="M192 22 V112 A80 16 0 0 0 352 112 V22"/>
-        <ellipse class="focus" cx="272" cy="22" rx="80" ry="16"/>
-        <text class="tb" x="272" y="74" text-anchor="middle">project.db</text>
-        <rect class="box-m" x="430" y="4" width="114" height="44"/><text class="t" x="487" y="26" text-anchor="middle" font-size="20">AI</text>
-        <rect class="box-m" x="430" y="92" width="114" height="44"/><text class="t" x="487" y="114" text-anchor="middle" font-size="20">동료</text>
-        <path class="ln" d="M430 26 L356 52" marker-end="url(#arw)"/><path class="ln" d="M430 114 L356 92" marker-end="url(#arw)"/>
-      </svg>
-      <ul class="points" style="margin-top:24px">
-        <li>추출 과정 = 쿼리, 기록·재실행</li>
-        <li>수백 개 사업·수년치 누적</li>
-        <li>원본 하나를 AI·동료가 도구로 조회</li>
-      </ul>
+<section class="slide" data-layout="data" aria-labelledby="sql-heading" hidden>
+  <h1 id="sql-heading">강사 시연 · SQLite로 딜리 합계율 다시 계산하기</h1>
+  <div class="content">
+    <p class="src-label">딜리 예비조사 49쪽 표 26 · 2022년 산전진찰 1회 이상(ANC1) · <code>project.db</code></p>
+    <div class="sql-actions"><button type="button" data-query="rows">① 보건소별 건수 조회</button><button type="button" data-query="total">② 합계율 재계산</button></div>
+    <div class="sql-grid"><div><h2>실행할 SQL</h2><pre id="demo-query"></pre></div>
+      <div><h2>조회 결과</h2><table id="demo-rows" aria-label="SQLite 조회 결과"></table><p id="demo-status" aria-live="polite">①을 눌러 보건소 5곳과 보고서 합계 행을 확인하세요.</p></div>
     </div>
   </div>
-  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">유효성 검사·수식은 엑셀도 되므로 기능 비교로는 차이가 안 보임. 차이는 과정 기록·규모·공유에서 생김. ⓪ 과정 기록: 엑셀에서 필터·피벗·복사로 뽑은 값은 어떻게 나왔는지 남지 않음. 쿼리는 어떤 표에서 어떤 조건으로 어떻게 계산했는지가 텍스트로 남아 다시 실행하고, 남이 검토하고, git으로 버전 관리할 수 있음(29장). 원칙은 "과정을 코드로 남기기" — CSV를 쓰더라도 AI가 짠 분석 코드를 파일로 저장하면 같은 효과. ① 누적: "KOICA 모자보건 사업 전체에서 기초선과 종료선이 어긋난 사업" 같은 질문은 수백 개 보고서의 수치가 한곳에 쌓여 있어야 답할 수 있음 — 강사가 만든 KOICA 평가보고서 329건 SQLite가 그 예. ② 원본 하나: 엑셀은 사람마다 사본이 생기고 어느 것이 최신인지 모름. ③ 도구화: DB는 AI와 동료가 질의하는 도구로 연결할 수 있음 — ODA Intelligence도 데이터 저장소를 AI가 호출할 수 있게 열어 둔 것. Supabase 같은 클라우드 DB는 만들자마자 조회용 API가 생김. 오늘 배포한 심화/project.db는 같은 데이터를 SQLite로 담은 것. 클라우드 DB는 개인정보·비공개 자료 업로드 기준을 먼저 정할 것.</aside>
+  <footer><span>수강생 실습 4에서는 같은 관측자료를 observations.csv로 점검합니다.</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">①을 누르면 HTML에 담긴 실제 SQLite 데이터베이스에서 보건소별 분자·분모·보고율과 DILI 합계 행을 조회한다. ②에서는 DILI를 제외해 이중 합산을 막고, 보건소 분자 합 11,949를 분모 합 10,975로 나눈다. 보고서의 113.4%는 5개 비율의 단순평균, 108.9%는 건수를 합산한 비율이다. 100% 초과의 이유는 기대 임신부 수의 추계와 실제 이용 집단을 확인해야 한다. 버튼을 다시 누르면 같은 SQL을 다시 실행한다. 다음 장의 수강생 실습은 CSV로 진행한다.</aside>
 </section>
 
 <!-- 23 -->
@@ -728,6 +702,9 @@
   <button id="fullscreen" type="button">전체화면</button>
 </nav>
 <script id="embedded-videos" type="application/json">{}</script>
+<script src="assets/sqlite/sql-asm.js"></script>
+<script src="assets/sqlite/project-db.js"></script>
+<script src="assets/sqlite-demo.js"></script>
 <script src="assets/wiki-graph.js"></script>
 <script>
 (() => {
