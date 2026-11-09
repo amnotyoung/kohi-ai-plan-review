@@ -5,7 +5,7 @@
 - 강사: 김우영 (KOICA 인공지능전환·정보화팀)
 - 장소: KOHI 강남교육관 9층 강의실1 (30석, PC 30대)
 - 분량: 24장 (KOHI 기준 1시간당 10매 내외)
-- 슬라이드 제작: HTML, [any-branding](https://github.com/amnotyoung/any-branding) 명세 준용 — 별도 지시 후 제작
+- 슬라이드 제작: HTML, [any-branding](https://github.com/amnotyoung/any-branding) 명세 준용(3983e33) — `강의자료/슬라이드/index.html` (v0.15 기준 1차본, 영상은 `슬라이드/media/V1.mp4`~`V8.mp4`에 넣으면 해당 장에서 재생)
 - 작성 원칙: 설명 간결성 최대화, 장식적 텍스트 금지, 화면 문구는 명사종결형
 - 시연: 라이브 최소화, 녹화 영상 8개를 슬라이드에 삽입 — `시연영상_구성.md`
 
