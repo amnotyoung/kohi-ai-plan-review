@@ -1,0 +1,29 @@
+[
+  {
+    "version": "Codex 수정본",
+    "change": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "test_pooled_counts_and_rate (__main__.OverallRateTest.test_pooled_counts_and_rate) ... ok\ntest_unavailable_denominator (__main__.OverallRateTest.test_unavailable_denominator) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n"
+  },
+  {
+    "version": "기관별 비율 단순평균 사용",
+    "change": [
+      "rate = 100 * numerator / denominator",
+      "rate = sum(100 * number(row, \"numerator\") / number(row, \"denominator\") for row in rows) / len(rows)"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "test_pooled_counts_and_rate (__main__.OverallRateTest.test_pooled_counts_and_rate) ... FAIL\ntest_unavailable_denominator (__main__.OverallRateTest.test_unavailable_denominator) ... ok\n\n======================================================================\nFAIL: test_pooled_counts_and_rate (__main__.OverallRateTest.test_pooled_counts_and_rate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private[시험 사본]/checks/test_consistency.py\", line 39, in test_pooled_counts_and_rate\n    self.assertEqual(row[\"재계산(%)\"], format(100 * Decimal(n) / d, \".2f\"))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '70.00' != '83.33'\n- 70.00\n+ 83.33\n\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "version": "합계 행까지 중복 합산",
+    "change": [
+      "rows = [group[c] for c in clinics]",
+      "rows = [group[c] for c in clinics] + [total]"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "test_pooled_counts_and_rate (__main__.OverallRateTest.test_pooled_counts_and_rate) ... ERROR\ntest_unavailable_denominator (__main__.OverallRateTest.test_unavailable_denominator) ... ok\n\n======================================================================\nERROR: test_pooled_counts_and_rate (__main__.OverallRateTest.test_pooled_counts_and_rate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private[시험 사본]/checks/test_consistency.py\", line 37, in test_pooled_counts_and_rate\n    row, n, d, average = self.report(\"10\")\n                         ~~~~~~~~~~~^^^^^^\n  File \"/private[시험 사본]/checks/test_consistency.py\", line 32, in report\n    consistency.main()\n    ~~~~~~~~~~~~~~~~^^\n  File \"/private[시험 사본]/checks/consistency.py\", line 61, in main\n    raise ValueError(f\"{table} {indicator}: 총합 건수 불일치 ({field})\")\nValueError: 실습 TEST: 총합 건수 불일치 (numerator)\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (errors=1)\n"
+  }
+]

@@ -1,0 +1,45 @@
+"""딜리 2022년 지표별 합계 비율을 5개 보건소 실적으로 재계산한다."""
+import csv
+from collections import defaultdict
+from decimal import Decimal
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parents[1] / "데이터"
+
+
+def read(name):
+    with (DATA / name).open(encoding="utf-8-sig", newline="") as source:
+        return list(csv.DictReader(source))
+
+
+def main():
+    clinics = {r["geo_id"] for r in read("geographies.csv")
+               if r["parent_id"] == "DILI" and r["level"] == "보건소 관할"}
+    groups = defaultdict(dict)
+    for row in read("observations.csv"):
+        if (row["doc_id"], row["year"], row["is_synthetic"]) != ("DILI_PRE", "2022", "0"):
+            continue
+        key = row["page"], row["table_label"], row["indicator_id"]
+        geo = row["geo_id"]
+        if geo in groups[key]:
+            raise ValueError(f"중복 행: {key}, {geo}")
+        groups[key][geo] = row
+
+    print("PDF쪽\t지표\t분자 합\t분모 합\t원문(%)\t재계산(%)\t차이(%p)\t단순평균(%)")
+    for (page, table, indicator), group in groups.items():
+        if set(group) != clinics | {"DILI"}:
+            raise ValueError(f"{table} {indicator}: 보건소 또는 총합 행 확인 필요")
+        total = group["DILI"]
+        numerator = sum(Decimal(group[c]["numerator"]) for c in clinics)
+        denominator = sum(Decimal(group[c]["denominator"]) for c in clinics)
+        if (numerator, denominator) != (Decimal(total["numerator"]), Decimal(total["denominator"])):
+            raise ValueError(f"{table} {indicator}: 총합 건수 불일치")
+        rate = 100 * numerator / denominator
+        reported = Decimal(total["value"])
+        average = sum(Decimal(group[c]["value"]) for c in clinics) / len(clinics)
+        print(page, indicator, int(numerator), int(denominator), reported,
+              f"{rate:.2f}", f"{rate-reported:+.2f}", average, sep="\t")
+
+
+if __name__ == "__main__":
+    main()
