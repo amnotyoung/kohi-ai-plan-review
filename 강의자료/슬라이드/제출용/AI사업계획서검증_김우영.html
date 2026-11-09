@@ -273,6 +273,35 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
 .lrow .tool { margin-top: 6px; font-size: var(--text-caption); color: var(--text-muted); }
 .lens-base { margin-top: 28px; padding: 12px 20px; background: #e6ebe5; font-size: var(--text-label); }
 @media screen and (max-width: 760px), screen and (orientation: portrait) { .lenses { grid-template-columns: 1fr; gap: 28px; } }
+
+/* 실습 장 2단: 단계 + 시연 영상 칸 (v0.20) */
+.content.ex-grid { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 48px; align-items: center; }
+.ex-grid .completion { margin-top: 36px; }
+.demo { margin: 0; }
+.demo-box { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: var(--any-white); overflow: hidden; }
+.demo-still { position: absolute; inset: 0; padding: 14px 18px; display: flex; flex-direction: column; }
+.demo-head { margin: 0 0 8px; font-size: var(--text-source); color: var(--text-muted); }
+table.demo-table { table-layout: auto; font-size: var(--text-source); line-height: 1.3; }
+table.demo-table th, table.demo-table td { padding: 7px 6px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+table.demo-table th { font-weight: 600; border-bottom: 2px solid var(--any-forest); }
+table.demo-table tr.ok td { background: #eef3d2; }
+.demo-card { display: flex; align-items: center; gap: 22px; margin-top: 18px; }
+.demo-num { font-size: 80px; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.demo-card span:last-child { font-size: var(--text-caption); line-height: 1.5; }
+.demo-tool { margin: auto 0 0; font-size: var(--text-source); }
+.demo-tool i { display: inline-block; width: 11px; height: 11px; margin-right: 8px; background: var(--any-lime); border: 1px solid var(--any-forest); vertical-align: -1px; }
+.demo figcaption { margin-top: 8px; font-size: var(--text-source); color: var(--text-muted); }
+.demo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--any-forest); display: none; cursor: zoom-in; }
+.demo.has-video video { display: block; }
+.demo.has-video .demo-still { display: none; }
+.demo .demo-play { position: absolute; top: 10px; right: 10px; z-index: 2; }
+@media print { .demo video { display: none !important; } .demo .demo-still { display: flex !important; } }
+@media screen and (max-width: 760px), screen and (orientation: portrait) { .content.ex-grid { grid-template-columns: 1fr; gap: 28px; } }
+table.demo-table td:last-child, table.demo-table th:last-child { white-space: nowrap; }
+.demo .cap-video { display: none; }
+.demo.has-video .cap-still { display: none; }
+.demo.has-video .cap-video { display: inline; }
+@media print { .demo .cap-still { display: inline !important; } .demo .cap-video { display: none !important; } }
 </style>
 </head>
 <body>
@@ -385,13 +414,19 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
 <!-- 5 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t5" hidden>
   <h1 id="t5">실습 0 · 작업 환경과 도구 연결 확인</h1>
-  <div class="content">
+  <div class="content ex-grid">
+    <div>
     <ol class="steps">
       <li>실습 폴더를 작업 환경에서 열기</li>
       <li>"동티모르 모성사망비 조회" 요청</li>
       <li>도구 호출 표시와 WHO 값 확인</li>
     </ol>
     <p class="completion"><span>완료 결과</span>출처·연도가 붙은 모성사망비 1개</p>
+    </div>
+    <figure class="demo">
+      <div class="demo-box"><div class="demo-still"><p class="demo-head">완료 결과 예시</p><div class="demo-card"><span class="demo-num">192</span><span>출생아 10만 명당 · 2023<br>WHO GHO · 범위 125~288</span></div><p class="demo-tool"><i></i>도구 호출: ODA Intelligence</p></div></div>
+      <figcaption><span class="cap-still">강사 시험 실행 · Claude Code 20초</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
+    </figure>
   </div>
   <footer><span>작업 환경: Claude · Codex · Antigravity 중 하나</span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">도구 호출이 보이지 않으면 연결 실패로 보고 보조 인력에게 요청. Codex가 웹검색부터 쓰던 문제는 AGENTS.md 한 줄로 해소(2026-11-09 시험). 그래도 안 보이면 "ODA Intelligence로 TL, sampleSize=10을 조회해줘"를 덧붙임.</aside>
@@ -516,7 +551,7 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
       <g class="ts"><text x="1128" y="84" text-anchor="end">보건 통계</text><text x="1128" y="122" text-anchor="end">개발 지표</text><text x="1128" y="160" text-anchor="end">원조 통계·CRS</text><text x="1128" y="198" text-anchor="end">공여기관 사업</text></g>
     </svg>
   </div>
-  <footer><span><a href="https://github.com/amnotyoung/oda-intelligence-plugin">github.com/amnotyoung/oda-intelligence-plugin</a> (만드는 방법 예시)</span><span class="right"><button class="play" type="button" data-video="V3">V3</button><span class="pg"></span></span></footer>
+  <footer><span><a href="https://github.com/amnotyoung/oda-intelligence-plugin">github.com/amnotyoung/oda-intelligence-plugin</a> (만드는 방법 예시)</span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">국제개발협력 분야는 World Bank·OECD·WHO 등이 이미 다양한 API를 공개하고 있음. LLM에 이 API를 도구로 연결하면 보고서의 수치를 공신력 있는 데이터와 바로 대조할 수 있어 정량 검증이 강력해짐. 강의 때는 시간 절약을 위해 여러 API를 하나로 묶은 ODA Intelligence를 쓰지만 장기 제공 서비스가 아님. 바람직한 것은 수강생 각자가 원 API를 이용해 자기 도구를 개발하는 것(31장). 플러그인 저장소는 만드는 방법의 예시. 기술적으로는 MCP 서버. Claude는 플러그인으로, Codex는 플러그인과 주소 등록으로, Antigravity는 설정 파일에 주소를 넣어 연결.</aside>
 </section>
 
@@ -550,14 +585,15 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
     <div class="rerun"><button type="button" id="rerun-btn">다시 실행</button><span id="rerun-count">실행 1회째</span></div>
     <p class="bottom-note">API 키가 필요한 데이터: AI 혼자 접근 불가, 사람이 도구로 연결</p>
   </div>
-  <footer><span>값: WHO 모성사망 추정 2000–2017판·2000–2020판, WHO GHO (15장)</span><span class="right"><button class="play" type="button" data-video="V2">V2</button><span class="pg"></span></span></footer>
+  <footer><span>값: WHO 모성사망 추정 2000–2017판·2000–2020판, WHO GHO (15장)</span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">'다시 실행'을 누르면 왼쪽은 실행마다 다른 자료가 골라지고(예시 시뮬레이션), 오른쪽은 늘 같은 값 — 재현성 차이를 보여주는 장치. 네 자료의 값은 모두 실제 WHO 추정(15장). 요즘 AI는 도구가 없어도 웹검색으로 출처를 붙여 옴. 문제는 재현성 — 같은 질문에도 실행마다 다른 자료(WHO 추정 판, World Bank, 뉴스 기사)와 다른 기준 연도를 가져올 수 있어, AI가 어떤 수치를 골라 어떻게 썼는지 매번 다시 검증해야 함. 도구는 조회할 데이터와 기준을 고정해 같은 질문에 같은 근거를 돌려줌. 둘째, 인증이 필요한 데이터(API 키, 기관 내부 DB)는 AI가 스스로 열 수 없음 — 키를 발급받아 도구로 연결하는 일은 사람 몫. 오늘 쓰는 ODA Intelligence는 공개 게이트웨이라 수강생은 키 없이 사용.</aside>
 </section>
 
 <!-- 13 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t11" hidden>
   <h1 id="t11">실습 1 · 도구 없는 답과 도구 있는 답 비교</h1>
-  <div class="content">
+  <div class="content ex-grid">
+    <div>
     <ol class="steps">
       <li>보고서 [표8]의 수치 2개 선택</li>
       <li>도구 없이 같은 질문을 새 대화에서 2번</li>
@@ -565,24 +601,35 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
       <li>네 답의 값·출처·기준 연도 비교</li>
     </ol>
     <p class="completion"><span>완료 결과</span>실행별 값·출처 비교표</p>
+    </div>
+    <figure class="demo" data-video="V2">
+      <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V2">V2 크게</button><div class="demo-still"><p class="demo-head">완료 결과 예시</p><table class="demo-table"><thead><tr><th>실행</th><th>답</th><th>출처</th></tr></thead><tbody><tr><td>도구 끔 1</td><td>출처 확인 실패</td><td>2차 사이트</td></tr><tr><td>도구 끔 2</td><td>204 / 192</td><td>WHO 2020판 · WB 포털</td></tr><tr class="ok"><td>도구 켬 1·2</td><td>192 [125~288]</td><td>WHO GHO 2023</td></tr></tbody></table></div></div>
+      <figcaption><span class="cap-still">강사 시험 실행 · Claude Code (2026-11-08)</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
+    </figure>
   </div>
-  <footer><span>딜리 예비조사 결과보고서 PDF 29쪽 [표8]</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">Codex 점검에서 끔은 웹 1회, 켬은 ODA 1회, 각 30~40초(codex-class.sh, 기록용).</aside>
+  <footer><span>딜리 예비조사 결과보고서 PDF 29쪽 [표8] · 요청문: 실습_요청문.md</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">영상 V2: 실습 전에 한 번 크게(오른쪽 칸 누르기 또는 V 키), 실습 중에는 작은 칸에서 소리 없이 반복. 영상 파일이 없으면 칸에 강사 시험 실행의 결과 예시가 보임. Codex 점검에서 끔은 웹 1회, 켬은 ODA 1회, 각 30~40초(codex-class.sh, 기록용).</aside>
 </section>
 
 <!-- 14 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t15" hidden>
   <h1 id="t15">실습 2 · 보고서 수치 전수 대조</h1>
-  <div class="content">
+  <div class="content ex-grid">
+    <div>
     <ol class="steps">
       <li>"모든 수치를 공식 데이터와 대조해 표로" 요청</li>
       <li>일치·불일치·확인 불가 판정 확인</li>
       <li>불일치·확인 불가 항목만 직접 검토</li>
     </ol>
     <p class="completion"><span>완료 결과</span>수치 대조표 1개</p>
+    </div>
+    <figure class="demo" data-video="V3">
+      <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V3">V3 크게</button><div class="demo-still"><p class="demo-head">완료 결과 예시</p><table class="demo-table"><thead><tr><th>보고서 수치</th><th>대조</th><th>판정</th></tr></thead><tbody><tr><td>모성사망비 142 (p.29)</td><td>WHO 2017판 p.91</td><td>일치 · 판 미기재</td></tr><tr><td>ANC4 77% (p.29)</td><td>DHS 2016</td><td>출처 표기 차이</td></tr><tr><td>원화 1,448백만원 (p.6)</td><td>재계산 14,448</td><td>불일치</td></tr></tbody></table></div></div>
+      <figcaption><span class="cap-still">강사 시험 실행 · Claude Code·Antigravity</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
+    </figure>
   </div>
-  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">추가 과제로 타 공여기관 현황 서술을 IATI로 확인. 실습 폴더에서는 AI가 자료/의 DHS·WHO 문서를 먼저 쓰고 공식 데이터 조회로 보완함(점검 시 #1 일치 판정, #6 출처 표기 차이 발견, 약 1분 30초). 도구 범위 밖 지표는 확인 불가로 남음. Antigravity는 약 12분, Codex는 약 9분 → 요청 후 15장 설명을 먼저 진행.</aside>
+  <footer><span>요청문: 실습_요청문.md</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">영상 V3: 실습 전에 한 번 크게(오른쪽 칸 누르기 또는 V 키), 실습 중에는 작은 칸에서 소리 없이 반복. 영상 파일이 없으면 칸에 강사 시험 실행의 결과 예시가 보임. 추가 과제로 타 공여기관 현황 서술을 IATI로 확인. 실습 폴더에서는 AI가 자료/의 DHS·WHO 문서를 먼저 쓰고 공식 데이터 조회로 보완함(점검 시 #1 일치 판정, #6 출처 표기 차이 발견, 약 1분 30초). 도구 범위 밖 지표는 확인 불가로 남음. Antigravity는 약 12분, Codex는 약 9분 → 요청 후 15장 설명을 먼저 진행.</aside>
 </section>
 
 <!-- 15 -->
@@ -676,16 +723,22 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
 <!-- 18 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t18" hidden>
   <h1 id="t18">실습 3 · 기준 문서와의 정합성 검토</h1>
-  <div class="content">
+  <div class="content ex-grid">
+    <div>
     <ol class="steps">
-      <li>"보고서의 정책 부합성 서술을 위키의 KOICA 보건 중기전략·국가지원계획 2022·NHSSP와 대조해 표로, 위키 페이지·원문 쪽 병기" 요청</li>
+      <li>요청문 3 붙여넣기: 정책 부합성 서술 ↔ 중기전략·CP 2022·NHSSP</li>
       <li>판정이 '부합'이 아닌 항목 확인</li>
       <li>1건을 원문 쪽에서 직접 대조</li>
     </ol>
     <p class="completion"><span>완료 결과</span>정책 정합성 대조표</p>
+    </div>
+    <figure class="demo" data-video="V9">
+      <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V9">V9 크게</button><div class="demo-still"><p class="demo-head">완료 결과 예시</p><table class="demo-table"><thead><tr><th>보고서 서술</th><th>기준 문서</th><th>판정</th></tr></thead><tbody><tr><td>중기전략 연계 (p.23·26)</td><td>모자보건 = SO1</td><td>설명 필요</td></tr><tr><td>"CP에 부합" (p.24)</td><td>CP 지표에 모성보건 없음</td><td>설명 필요</td></tr><tr><td>신남방 추진 (p.24)</td><td>같은 보고서 p.9 "X"</td><td>불일치</td></tr></tbody></table></div></div>
+      <figcaption><span class="cap-still">강사 시험 실행 · Claude Code 92초</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
+    </figure>
   </div>
-  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">요청 원문: "보고서의 정책 부합성 서술을 위키의 KOICA 보건 중기전략·국가지원계획 2022·동티모르 국가보건전략(NHSSP)과 대조해 표로 정리해줘. 위키 페이지와 원문 쪽을 같이 적어줘." 정답지 근거_정성검증_정합성.md: Q1 보건 중기전략 SO1 미명시, Q2 CP 성과지표 연계 없음, Q3 경영목표 기간 혼용, Q4 SDG 3.2 단위, Q5 NHSSP 모성보건 전략 미인용, Q6·Q7 보고서 안 정책 서술 모순(신남방정책 p.24 ↔ p.9, CPS 부합 p.22 ↔ p.9). 실행 시험(2026-11-09): Claude Code 92초 — Q1·Q2·Q5·Q6·Q7 / Codex 95초 — Q1·Q2·Q5. 둘 다 Q3·Q4는 놓침. 1분 30초 안팎이라 수업 중 기다릴 수 있음. 3단계에서는 Q1(보고서 p.23 그림 ↔ 중기전략 p.23)을 함께 확인.</aside>
+  <footer><span>요청문: 실습_요청문.md</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">영상 V9: 실습 전에 한 번 크게(오른쪽 칸 누르기 또는 V 키), 실습 중에는 작은 칸에서 소리 없이 반복. 영상 파일이 없으면 칸에 강사 시험 실행의 결과 예시가 보임. 요청 원문: "보고서의 정책 부합성 서술을 위키의 KOICA 보건 중기전략·국가지원계획 2022·동티모르 국가보건전략(NHSSP)과 대조해 표로 정리해줘. 위키 페이지와 원문 쪽을 같이 적어줘." 정답지 근거_정성검증_정합성.md: Q1 보건 중기전략 SO1 미명시, Q2 CP 성과지표 연계 없음, Q3 경영목표 기간 혼용, Q4 SDG 3.2 단위, Q5 NHSSP 모성보건 전략 미인용, Q6·Q7 보고서 안 정책 서술 모순(신남방정책 p.24 ↔ p.9, CPS 부합 p.22 ↔ p.9). 실행 시험(2026-11-09): Claude Code 92초 — Q1·Q2·Q5·Q6·Q7 / Codex 95초 — Q1·Q2·Q5. 둘 다 Q3·Q4는 놓침. 1분 30초 안팎이라 수업 중 기다릴 수 있음. 3단계에서는 Q1(보고서 p.23 그림 ↔ 중기전략 p.23)을 함께 확인.</aside>
 </section>
 
 <!-- 19 간지 3 -->
@@ -785,24 +838,30 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
       </ul>
     </div>
   </div>
-  <footer><span></span><span class="right"><button class="play" type="button" data-video="V5">V5</button><span class="pg"></span></span></footer>
+  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">유효성 검사·수식은 엑셀도 되므로 기능 비교로는 차이가 안 보임. 차이는 과정 기록·규모·공유에서 생김. ⓪ 과정 기록: 엑셀에서 필터·피벗·복사로 뽑은 값은 어떻게 나왔는지 남지 않음. 쿼리는 어떤 표에서 어떤 조건으로 어떻게 계산했는지가 텍스트로 남아 다시 실행하고, 남이 검토하고, git으로 버전 관리할 수 있음(29장). 원칙은 "과정을 코드로 남기기" — CSV를 쓰더라도 AI가 짠 분석 코드를 파일로 저장하면 같은 효과. ① 누적: "KOICA 모자보건 사업 전체에서 기초선과 종료선이 어긋난 사업" 같은 질문은 수백 개 보고서의 수치가 한곳에 쌓여 있어야 답할 수 있음 — 강사가 만든 KOICA 평가보고서 329건 SQLite가 그 예. ② 원본 하나: 엑셀은 사람마다 사본이 생기고 어느 것이 최신인지 모름. ③ 도구화: DB는 AI와 동료가 질의하는 도구로 연결할 수 있음 — ODA Intelligence도 데이터 저장소를 AI가 호출할 수 있게 열어 둔 것. Supabase 같은 클라우드 DB는 만들자마자 조회용 API가 생김. 오늘 배포한 심화/project.db는 같은 데이터를 SQLite로 담은 것. 클라우드 DB는 개인정보·비공개 자료 업로드 기준을 먼저 정할 것.</aside>
 </section>
 
 <!-- 23 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t22" hidden>
   <h1 id="t22">실습 4 · 실제 사업 데이터의 내적 일관성 점검</h1>
-  <div class="content">
+  <div class="content ex-grid">
+    <div>
     <ol class="steps">
-      <li>"<code>데이터_설명.md</code>를 읽고 데이터 구조 요약" 요청</li>
-      <li>"<code>observations.csv</code>를 점검 규칙으로 점검, 위반을 쪽 번호와 함께 표로" 요청</li>
+      <li>요청문 4-1: 데이터 구조 요약</li>
+      <li>요청문 4-2: 규칙 위반을 쪽 번호와 함께 표로</li>
       <li>위반 1건을 원문 PDF 쪽에서 직접 확인</li>
-      <li>"점검에 쓴 코드를 파일로 저장" 요청</li>
+      <li>요청문 4-3: 점검 코드를 파일로 저장</li>
     </ol>
     <p class="completion"><span>완료 결과</span>일관성 문제 목록 + 점검 코드 파일</p>
+    </div>
+    <figure class="demo" data-video="V5">
+      <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V5">V5 크게</button><div class="demo-still"><p class="demo-head">완료 결과 예시</p><table class="demo-table"><thead><tr><th>위반 (쪽)</th><th>내용</th><th>판정</th></tr></thead><tbody><tr><td>합계 행 (p.49)</td><td>ANC1 113.4 → 108.9%</td><td>불일치</td></tr><tr><td>철분제 열 (p.49)</td><td>= ANC4 열</td><td>설명 필요</td></tr><tr><td>아이나로 ANC1 (p.34)</td><td>2019년 111%</td><td>설명 필요</td></tr></tbody></table><p class="demo-tool"><i></i>checks/consistency.py 저장</p></div></div>
+      <figcaption><span class="cap-still">강사 시험 실행 · Claude Code</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
+    </figure>
   </div>
-  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">모두 실제 KOICA 보고서의 문제 — 딜리 2022 합계 행이 비율의 단순평균(ANC1 113.4% vs 재계산 108.9%), 철분제 열 = ANC4 열, 조력분만 = 가정+시설분만, 아이나로 조력분만율 기초선·종료선이 표마다 다름(48.10 vs 42.00, 75.90 vs 63.00), ANC1 111%. 판정은 "오류"보다 "설명 필요"부터. 가상 월별 실적(monthly_service_가상.csv)은 추가 과제에서만 사용하고, 가상임을 반드시 밝힐 것. 정답은 근거_DB_정답지.md.</aside>
+  <footer><span>요청문: 실습_요청문.md</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">영상 V5: 실습 전에 한 번 크게(오른쪽 칸 누르기 또는 V 키), 실습 중에는 작은 칸에서 소리 없이 반복. 영상 파일이 없으면 칸에 강사 시험 실행의 결과 예시가 보임. 모두 실제 KOICA 보고서의 문제 — 딜리 2022 합계 행이 비율의 단순평균(ANC1 113.4% vs 재계산 108.9%), 철분제 열 = ANC4 열, 조력분만 = 가정+시설분만, 아이나로 조력분만율 기초선·종료선이 표마다 다름(48.10 vs 42.00, 75.90 vs 63.00), ANC1 111%. 판정은 "오류"보다 "설명 필요"부터. 가상 월별 실적(monthly_service_가상.csv)은 추가 과제에서만 사용하고, 가상임을 반드시 밝힐 것. 정답은 근거_DB_정답지.md.</aside>
 </section>
 
 <!-- 24 -->
@@ -837,23 +896,29 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
     <svg class="dg" id="hits" viewBox="0 0 1152 290" role="img" aria-label="검증거리 10건 발견: '검증해줘'만 1회 5건, 2회 3건 / 스킬 + AGENTS.md 1회 7건, 2회 7건. 공식 데이터 조회 0회 대 매번, 점검 범위 표 수치만 대 7개 항목, 새 오류 없음 대 CRS 코드 라벨"><text class="ts" x="267" y="18" text-anchor="middle">#1</text><text class="ts" x="311" y="18" text-anchor="middle">#2</text><text class="ts" x="355" y="18" text-anchor="middle">#3</text><text class="ts" x="399" y="18" text-anchor="middle">#4</text><text class="ts" x="443" y="18" text-anchor="middle">#5</text><text class="ts" x="487" y="18" text-anchor="middle">#6</text><text class="ts" x="531" y="18" text-anchor="middle">#7</text><text class="ts" x="575" y="18" text-anchor="middle">A7</text><text class="ts" x="619" y="18" text-anchor="middle">A8</text><text class="ts" x="663" y="18" text-anchor="middle">A9</text><line class="grid" x1="0" y1="134" x2="1152" y2="134"/><text class="tb" x="0" y="79">‘검증해줘’만</text><text class="ts" x="214" y="57">1회</text><rect x="250" y="40" width="34" height="34" fill="#101d14"/><rect class="box-m" x="294" y="40" width="34" height="34"/><rect x="338" y="40" width="34" height="34" fill="#101d14"/><rect class="box-m" x="382" y="40" width="34" height="34"/><rect class="box-m" x="426" y="40" width="34" height="34"/><rect class="box-m" x="470" y="40" width="34" height="34"/><rect class="box-m" x="514" y="40" width="34" height="34"/><rect x="558" y="40" width="34" height="34" fill="#101d14"/><rect x="602" y="40" width="34" height="34" fill="#101d14"/><rect x="646" y="40" width="34" height="34" fill="#101d14"/><text class="tb" x="700" y="57">5건</text><text class="ts" x="214" y="101">2회</text><rect x="250" y="84" width="34" height="34" fill="#101d14"/><rect class="box-m" x="294" y="84" width="34" height="34"/><rect class="box-m" x="338" y="84" width="34" height="34"/><rect class="box-m" x="382" y="84" width="34" height="34"/><rect class="box-m" x="426" y="84" width="34" height="34"/><rect class="box-m" x="470" y="84" width="34" height="34"/><rect class="box-m" x="514" y="84" width="34" height="34"/><rect x="558" y="84" width="34" height="34" fill="#101d14"/><rect x="602" y="84" width="34" height="34" fill="#101d14"/><rect class="box-m" x="646" y="84" width="34" height="34"/><text class="tb" x="700" y="101">3건</text><g data-build="1"><text class="ts" x="214" y="167">1회</text><rect class="focus" x="250" y="150" width="34" height="34"/><rect class="focus" x="294" y="150" width="34" height="34"/><rect class="focus" x="338" y="150" width="34" height="34"/><rect class="box-m" x="382" y="150" width="34" height="34"/><rect class="box-m" x="426" y="150" width="34" height="34"/><rect class="box-m" x="470" y="150" width="34" height="34"/><rect class="focus" x="514" y="150" width="34" height="34"/><rect class="focus" x="558" y="150" width="34" height="34"/><rect class="focus" x="602" y="150" width="34" height="34"/><rect class="focus" x="646" y="150" width="34" height="34"/><text class="tb" x="700" y="167">7건</text></g><g data-build="1"><text class="ts" x="214" y="211">2회</text><rect class="focus" x="250" y="194" width="34" height="34"/><rect class="focus" x="294" y="194" width="34" height="34"/><rect class="focus" x="338" y="194" width="34" height="34"/><rect class="focus" x="382" y="194" width="34" height="34"/><rect class="box-m" x="426" y="194" width="34" height="34"/><rect class="box-m" x="470" y="194" width="34" height="34"/><rect class="focus" x="514" y="194" width="34" height="34"/><rect class="focus" x="558" y="194" width="34" height="34"/><rect class="focus" x="602" y="194" width="34" height="34"/><rect class="box-m" x="646" y="194" width="34" height="34"/><text class="tb" x="700" y="211">7건</text></g><text class="t" x="800" y="64">공식 데이터 조회 0회</text><text class="t" x="800" y="96">점검 범위: 표 수치만</text><g data-build="1"><text class="tb" x="0" y="189">스킬 + AGENTS.md</text><text class="t" x="800" y="160">공식 데이터 조회 매번</text><text class="t" x="800" y="190">점검 범위: 7개 항목</text><text class="t" x="800" y="220">새 오류: CRS 코드 라벨</text></g><rect x="0" y="262" width="16" height="16" fill="#101d14"/><text class="ts" x="24" y="271">발견</text><rect class="box-m" x="84" y="262" width="16" height="16"/><text class="ts" x="108" y="271">놓침</text><text class="ts" x="180" y="271">검증거리 10건: #1~#7 예비조사, A7~A9 사업 데이터</text></svg>
     <p class="bottom-note" data-build="1">스킬 = 기준 (어디서나 같음) · AGENTS.md = 이 폴더의 자원 (사업마다 교체)</p>
   </div>
-  <footer><span>Claude Code 실험, 2026-11-08, 조건별 2회 · 근거_스킬유무_실험.md</span><span class="right"><button class="play" type="button" data-video="V7">V7</button><span class="pg"></span></span></footer>
+  <footer><span>Claude Code 실험, 2026-11-08, 조건별 2회 · 근거_스킬유무_실험.md</span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">도구를 아무리 만들어도 AI는 연결돼 있고 존재를 아는 것만, 그때그때 다르게 씀. 스킬과 안내 파일이 도구를 꿰어 사용자가 기대한 방식으로 매번 같게 쓰게 함 — 4장 "스킬 = 수행의 표준화"의 실제. 스킬에는 도구 이름·호출 순서 없이 기준과 근거 우선순위만, AGENTS.md에는 이 폴더에 무엇이 있는지만. AGENTS.md는 Claude Code·Codex·Antigravity가 대화 시작 때 자동으로 읽음. 안내 없이도 AI는 데이터를 찾아 쓰지만 '검증'을 표 수치 재계산으로 좁혀 이해함 — 차이는 '찾느냐'가 아니라 '매번 같은 범위·같은 근거·같은 형식으로 하느냐'. 도구가 연결돼 있어도 스킬이 시키지 않으면 조회하지 않음: CRS 코드 12220 라벨 오기(p.6, 공식 코드표상 12230이 기초 의료 설비)는 공식 코드표를 조회한 쪽만 찾음. 강사가 놓친 실제 오류를 AI가 찾은 사례 2건(#7 원화 환산, #8 CRS 코드). 검증거리 10건 = 예비조사 #1~#7 + 사업 데이터 A7~A9. 7개 항목은 스킬 파일의 점검 항목 표(정량·횡적, 정량·종적, 정량·내부, 정성·종적, 정성·횡적, 논리, 기준). external_ref.csv의 저장값 때문에 Codex가 공식 데이터를 다시 조회하지 않던 문제는 AGENTS.md에 "현재 값은 도구로 조회, 이 파일은 기록" 한 줄로 해소.</aside>
 </section>
 
 <!-- 27 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t26" hidden>
   <h1 id="t26">실습 5 · 스킬로 보고서 역검증</h1>
-  <div class="content">
+  <div class="content ex-grid">
+    <div>
     <ol class="steps">
       <li>"보고서 검증해줘" 요청 (스킬 언급 없이)</li>
       <li>AI가 읽은 파일·호출한 도구 관찰</li>
       <li>지적사항별 근거·심각도 확인</li>
     </ol>
     <p class="completion"><span>완료 결과</span>근거가 붙은 지적사항 목록</p>
+    </div>
+    <figure class="demo" data-video="V7">
+      <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V7">V7 크게</button><div class="demo-still"><p class="demo-head">완료 결과 예시</p><table class="demo-table"><thead><tr><th>지적 (쪽)</th><th>판정</th><th>심각도</th></tr></thead><tbody><tr><td>원화 환산 1,448백만원 (p.6)</td><td>불일치</td><td>높음</td></tr><tr><td>철분 = ANC4 (p.49)</td><td>설명 필요</td><td>중간</td></tr><tr><td>신남방·CPS 서술 충돌 (p.9·22·24)</td><td>불일치</td><td>중간</td></tr></tbody></table></div></div>
+      <figcaption><span class="cap-still">스킬 실험 B1 · 지적 26건 중 3건</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
+    </figure>
   </div>
-  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">AGENTS.md가 스킬로 안내함. 실행에 4~5분 걸림 → 요청을 넣고 28장 설명을 먼저 진행한 뒤 결과 확인. 지적 20건 안팎, 판정·심각도 표. 실행마다 지적 일부가 달라짐(CRS 코드 오기는 3회 중 2회). Antigravity는 약 12분이라 수업 중 완료되지 않음 → 진행 과정만 보고 강사가 미리 실행한 결과로 이어서 설명. 대화가 길어지면 자동 요약 단계에서 개인 사용 한도에 걸릴 수 있음. Codex는 약 6분, 지적 21건, 공식 데이터 4~6회 조회. #11(p.58 기자재 교훈)은 놓침 → 28장 사례로.</aside>
+  <footer><span>요청문: 실습_요청문.md</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">영상 V7: 실습 전에 한 번 크게(오른쪽 칸 누르기 또는 V 키), 실습 중에는 작은 칸에서 소리 없이 반복. 영상 파일이 없으면 칸에 강사 시험 실행의 결과 예시가 보임. AGENTS.md가 스킬로 안내함. 실행에 4~5분 걸림 → 요청을 넣고 28장 설명을 먼저 진행한 뒤 결과 확인. 지적 20건 안팎, 판정·심각도 표. 실행마다 지적 일부가 달라짐(CRS 코드 오기는 3회 중 2회). Antigravity는 약 12분이라 수업 중 완료되지 않음 → 진행 과정만 보고 강사가 미리 실행한 결과로 이어서 설명. 대화가 길어지면 자동 요약 단계에서 개인 사용 한도에 걸릴 수 있음. Codex는 약 6분, 지적 21건, 공식 데이터 4~6회 조회. #11(p.58 기자재 교훈)은 놓침 → 28장 사례로.</aside>
 </section>
 
 <!-- 28 -->
@@ -1006,6 +1071,7 @@ window.WIKI_GRAPH = {"nodes":[[-0.2536,0.7416,0.588,"ref",""],[-0.2404,0.6713,0.
       slide.inert = !allVisible && i !== index;
     });
     applyBuild();
+    syncDemos();
     counter.textContent = `${index + 1} / ${slides.length}`;
     document.querySelector('#prev').disabled = index === 0 && build === 0;
     document.querySelector('#next').disabled = index === slides.length - 1 && build >= maxBuild(slides[index]);
@@ -1016,12 +1082,35 @@ window.WIKI_GRAPH = {"nodes":[[-0.2536,0.7416,0.588,"ref",""],[-0.2404,0.6713,0.
       deck.style.transform = `translate(-50%, -50%) scale(${scale})`;
     }
   }
+  // 실습 장 영상 칸: 그 장에 있을 때만 소리 없이 반복 재생, 파일이 없으면 결과 예시를 그대로 둠
+  const demos = [...document.querySelectorAll('figure.demo[data-video]')];
+  function syncDemos() {
+    demos.forEach(fig => {
+      const v = fig.querySelector('video');
+      const active = fig.closest('.slide') === slides[index] && !printing.matches && !reading.matches;
+      if (!active) { if (!v.paused) v.pause(); return; }
+      if (!fig.dataset.tried) {
+        fig.dataset.tried = '1';
+        v.addEventListener('loadeddata', () => {
+          fig.classList.add('has-video');
+          if (fig.closest('.slide') === slides[index] && !reduced.matches) v.play().catch(() => {});
+        }, { once: true });
+        v.preload = 'auto';
+        v.src = `media/${fig.dataset.video}.mp4`;
+      } else if (fig.classList.contains('has-video') && !reduced.matches) {
+        v.play().catch(() => {});
+      }
+    });
+  }
+  demos.forEach(fig => fig.querySelector('video').addEventListener('click', () => openVideo(fig.dataset.video)));
   function closeVideo() {
     if (player.hidden) return;
     video.pause(); video.removeAttribute('src'); video.load();
     player.hidden = true;
+    syncDemos();
   }
   function openVideo(id) {
+    demos.forEach(fig => fig.querySelector('video').pause());
     missing.hidden = true; video.hidden = false;
     player.hidden = false;
     video.src = `media/${id}.mp4`;

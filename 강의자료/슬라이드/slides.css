@@ -264,3 +264,32 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
 .lrow .tool { margin-top: 6px; font-size: var(--text-caption); color: var(--text-muted); }
 .lens-base { margin-top: 28px; padding: 12px 20px; background: #e6ebe5; font-size: var(--text-label); }
 @media screen and (max-width: 760px), screen and (orientation: portrait) { .lenses { grid-template-columns: 1fr; gap: 28px; } }
+
+/* 실습 장 2단: 단계 + 시연 영상 칸 (v0.20) */
+.content.ex-grid { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 48px; align-items: center; }
+.ex-grid .completion { margin-top: 36px; }
+.demo { margin: 0; }
+.demo-box { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: var(--any-white); overflow: hidden; }
+.demo-still { position: absolute; inset: 0; padding: 14px 18px; display: flex; flex-direction: column; }
+.demo-head { margin: 0 0 8px; font-size: var(--text-source); color: var(--text-muted); }
+table.demo-table { table-layout: auto; font-size: var(--text-source); line-height: 1.3; }
+table.demo-table th, table.demo-table td { padding: 7px 6px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+table.demo-table th { font-weight: 600; border-bottom: 2px solid var(--any-forest); }
+table.demo-table tr.ok td { background: #eef3d2; }
+.demo-card { display: flex; align-items: center; gap: 22px; margin-top: 18px; }
+.demo-num { font-size: 80px; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.demo-card span:last-child { font-size: var(--text-caption); line-height: 1.5; }
+.demo-tool { margin: auto 0 0; font-size: var(--text-source); }
+.demo-tool i { display: inline-block; width: 11px; height: 11px; margin-right: 8px; background: var(--any-lime); border: 1px solid var(--any-forest); vertical-align: -1px; }
+.demo figcaption { margin-top: 8px; font-size: var(--text-source); color: var(--text-muted); }
+.demo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--any-forest); display: none; cursor: zoom-in; }
+.demo.has-video video { display: block; }
+.demo.has-video .demo-still { display: none; }
+.demo .demo-play { position: absolute; top: 10px; right: 10px; z-index: 2; }
+@media print { .demo video { display: none !important; } .demo .demo-still { display: flex !important; } }
+@media screen and (max-width: 760px), screen and (orientation: portrait) { .content.ex-grid { grid-template-columns: 1fr; gap: 28px; } }
+table.demo-table td:last-child, table.demo-table th:last-child { white-space: nowrap; }
+.demo .cap-video { display: none; }
+.demo.has-video .cap-still { display: none; }
+.demo.has-video .cap-video { display: inline; }
+@media print { .demo .cap-still { display: inline !important; } .demo .cap-video { display: none !important; } }
