@@ -389,36 +389,29 @@
 
 <!-- 17 -->
 <section class="slide" data-layout="compare" aria-labelledby="t18" hidden>
-  <h1 id="t18">LLM 위키 — 문서 관계를 미리 정의</h1>
+  <h1 id="t18">LLM 위키에 문서 간 연결과 원문 위치를 저장</h1>
   <div class="content cols">
     <div>
       <div class="graph-wrap"><canvas id="wiki-graph" width="1088" height="720" role="img" aria-label="LLM 위키 3D 링크 그래프: 페이지 161개, 링크 504개, 문서 카드 9개. 라임색은 검증 대상인 딜리 예비조사 페이지"></canvas><span class="graph-hint">끌어서 회전</span></div>
       <div class="legend"><span><i class="lt"></i>검증 대상 (딜리)</span><span><i class="lr"></i>근거 문서</span><span>큰 점 = 문서 카드</span></div>
     </div>
     <div>
-      <p class="src-label">문서 4종을 잇는 질문 · 소요 시간 (초)</p>
-      <svg class="dg" viewBox="0 0 544 250" role="img" aria-label="소요 시간: 위키 없음 427초, 376초 / 위키 있음 321초, 285초">
-        <line class="ln-m" x1="170" y1="6" x2="170" y2="218"/>
-        <g class="ts"><text x="170" y="238" text-anchor="middle">0</text><text x="310" y="238" text-anchor="middle">200</text><text x="450" y="238" text-anchor="middle">400</text></g>
-        <text class="tb" x="0" y="54">위키 없음</text>
-        <text class="ts" x="118" y="30">1회</text><rect x="170" y="13" width="298.9" height="34" fill="#c4ccc3"/><text class="t" x="477" y="30" font-size="20">427</text>
-        <text class="ts" x="118" y="78">2회</text><rect x="170" y="61" width="263.2" height="34" fill="#c4ccc3"/><text class="t" x="441" y="78" font-size="20">376</text>
-        <g data-build="1">
-          <text class="tb" x="0" y="170">위키 있음</text>
-          <text class="ts" x="118" y="146">1회</text><rect class="focus" x="170" y="129" width="224.7" height="34"/><text class="t" x="403" y="146" font-size="20">321</text>
-          <text class="ts" x="118" y="194">2회</text><rect class="focus" x="170" y="177" width="199.5" height="34"/><text class="t" x="378" y="194" font-size="20">285</text>
-        </g>
-      </svg>
-      <p class="fig-cap" data-build="1">평균 402초 → 303초 (약 25% 단축)</p>
+      <h2>Obsidian에서 근거 노트 찾기</h2>
+      <ul class="points">
+        <li>딜리 전략 노트에서 로컬 그래프 열기</li>
+        <li>연결된 국가지원계획(CP) 노드에서 보건 지표와 원문 4쪽 확인</li>
+        <li>모성보건 노드에서 국가보건전략(NHSSP)의 응급산과 근거 58쪽 찾기</li>
+      </ul>
+      <p class="bottom-note">V4 실측 · 원문만 96.7초, 위키 포함 77.3초<br><small>같은 모델·질문, 조건별 1회</small></p>
     </div>
   </div>
-  <footer><span>위키: 실습자료/wiki (페이지 161 · 링크 504) · 시간: Claude Code 실측, 2026-11-08, 조건별 2회</span><span class="right"><button class="play" type="button" data-video="V4">V4</button><span class="pg"></span></span></footer>
-  <aside class="notes">정성 검증의 도구. 위키에는 기준 문서(KOICA 중기전략·CP 2022·NHSSP·DAC 기준)와 선행 사업 평가가 함께 있어 정성(16장)과 종적(20장) 둘 다에 쓰임. 왼쪽: 실제 배포 위키의 링크 구조(README·log 제외 161쪽, 링크 504개). 끌어서 돌려볼 수 있음. 라임색 28쪽이 검증 대상(딜리 예비조사), 회색이 근거 문서(아이나로 종료평가, DAC 평가기준, DHS 2016, NHSSP, KOICA 중기전략·CP, WHO 추정 2판). LLM 위키는 AI가 참고문서를 미리 읽고 주제별 페이지와 페이지 간 관계(어느 교훈이 어느 제언에서 왔는지, 어느 기준이 어느 지표에 적용되는지)를 정의해 둔 폴더. 반복 작업마다 관계를 제각각 해석하지 않게 하고, 매번 원문을 처음부터 읽는 단계를 줄여 빠름. 위키는 강사가 미리 만들어 배포. 오른쪽(클릭): 위키 없음 427·376초, 있음 321·285초. 두 문서·쪽을 질문에 다 적은 좁은 질문에서는 차이 없음 — 위키의 이득은 문서가 많고 어디를 봐야 할지 모를 때. 위키에는 판정을 넣지 않으므로 AI는 위키로 위치를 찾고 원문에서 확인함(스킬 원칙 6).</aside>
+  <footer><span>위키: 실습자료/wiki (페이지 161 · 링크 504) · V4 · Codex Terra High, 2026-11-09</span><span class="right"><button class="play" type="button" data-video="V4">V4</button><span class="pg"></span></span></footer>
+  <aside class="notes">그래프의 링크는 강사가 배포한 위키 파일에 저장돼 있다. V4의 첫 47.5초는 실제 Obsidian 조작이다. 전체 그래프에서 딜리 전략 노트를 열고 로컬 그래프로 전환한다. 연결된 국가지원계획 노드를 선택하면 옆에 보건 지표와 원문 4쪽 인용이 뜬다. 모성보건 노트에서도 같은 방식으로 NHSSP 노트를 열어 응급산과 근거 58쪽을 확인한다. 검토자는 다음 질문에서도 이 경로를 열 수 있다. V4에서는 동일한 원문 9종을 주고 한쪽에 위키를 추가했다. 두 대화 모두 지표 선택의 정책 근거와 목표치 산출 근거를 구분했다. 응답 시간은 96.740초와 77.264초였고 정확도나 반복 실행 간 판정 일관성은 측정하지 않았다. 위키 구축 시간은 이 응답 시간에 포함되지 않는다.</aside>
 </section>
 
 <!-- 18 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t18" hidden>
-  <h1 id="t18">실습 3 · 기준 문서와의 정합성 검토</h1>
+  <h1 id="t18">실습 3 · 정책 정합성 대조표 작성</h1>
   <div class="content ex-grid">
     <div>
     <ol class="steps">
@@ -434,7 +427,7 @@
     </figure>
   </div>
   <footer><span>요청문: 실습_요청문.md</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">영상 V9: 실습 전에 한 번 크게(오른쪽 칸 누르기 또는 V 키), 실습 중에는 작은 칸에서 소리 없이 반복. 영상 파일이 없으면 칸에 강사 시험 실행의 결과 예시가 보임. 요청 원문: "보고서의 정책 부합성 서술을 위키의 KOICA 보건 중기전략·국가지원계획 2022·동티모르 국가보건전략(NHSSP)과 대조해 표로 정리해줘. 위키 페이지와 원문 쪽을 같이 적어줘." 정답지 근거_정성검증_정합성.md: Q1 보건 중기전략 SO1 미명시, Q2 CP 성과지표 연계 없음, Q3 경영목표 기간 혼용, Q4 SDG 3.2 단위, Q5 NHSSP 모성보건 전략 미인용, Q6·Q7 보고서 안 정책 서술 모순(신남방정책 p.24 ↔ p.9, CPS 부합 p.22 ↔ p.9). 실행 시험(2026-11-09): Claude Code 92초 — Q1·Q2·Q5·Q6·Q7 / Codex 95초 — Q1·Q2·Q5. 둘 다 Q3·Q4는 놓침. 1분 30초 안팎이라 수업 중 기다릴 수 있음. 3단계에서는 Q1(보고서 p.23 그림 ↔ 중기전략 p.23)을 함께 확인.</aside>
+  <aside class="notes">V9에서는 딜리 사업이 측정하는 첫 진찰 시점과 중기전략이 측정하는 진찰 횟수를 대조한다. 산전진찰이라는 주제는 같아도 지표가 다르다는 점을 표에 기록한다. 영상 V9: 실습 전에 한 번 크게(오른쪽 칸 누르기 또는 V 키), 실습 중에는 작은 칸에서 소리 없이 반복. 영상 파일이 없으면 칸에 강사 시험 실행의 결과 예시가 보임. 요청 원문: "보고서의 정책 부합성 서술을 위키의 KOICA 보건 중기전략·국가지원계획 2022·동티모르 국가보건전략(NHSSP)과 대조해 표로 정리해줘. 위키 페이지와 원문 쪽을 같이 적어줘." 정답지 근거_정성검증_정합성.md: Q1 보건 중기전략 SO1 미명시, Q2 CP 성과지표 연계 없음, Q3 경영목표 기간 혼용, Q4 SDG 3.2 단위, Q5 NHSSP 모성보건 전략 미인용, Q6·Q7 보고서 안 정책 서술 모순(신남방정책 p.24 ↔ p.9, CPS 부합 p.22 ↔ p.9). 실행 시험(2026-11-09): Claude Code 92초 — Q1·Q2·Q5·Q6·Q7 / Codex 95초 — Q1·Q2·Q5. 둘 다 Q3·Q4는 놓침. 1분 30초 안팎이라 수업 중 기다릴 수 있음. 3단계에서는 Q1(보고서 p.23 그림 ↔ 중기전략 p.23)을 함께 확인.</aside>
 </section>
 
 <!-- 19 간지 3 -->
