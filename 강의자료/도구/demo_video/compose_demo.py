@@ -68,7 +68,8 @@ def font(size, idx=BOLD):
 
 
 date = datetime.datetime.strptime(timing["stamp"][:8], "%Y%m%d").strftime("%Y-%m-%d")
-label = f"{CFG.get('_label', 'Claude 데스크톱 앱 실제 실행')} · {date}"
+app_label = cfg.get("label", CFG.get("_label", "Claude 데스크톱 앱 실제 실행"))
+label = f"{app_label} · {date}"
 
 
 def band(text=None, source_label=label):
