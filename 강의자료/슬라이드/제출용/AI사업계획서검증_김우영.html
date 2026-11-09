@@ -251,6 +251,28 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
   .matrix .base { grid-column: auto; }
 }
 .section-sub { margin: 18px 0 0 72px; font-size: var(--text-body); color: var(--text-muted); }
+
+/* 10장 두 기준 */
+.lenses { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.lens h2 { font-size: var(--text-body); padding-bottom: 12px; border-bottom: 2px solid var(--any-forest); margin: 0; }
+.lens.now h2::before { content: ""; display: inline-block; width: 12px; height: 12px; margin: 0 12px 4px 0; background: var(--any-lime); border: 1px solid var(--any-forest); vertical-align: middle; }
+.lrow { display: grid; grid-template-columns: 80px 1fr; gap: 8px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.lrow b { font-size: var(--text-body); font-weight: 700; line-height: 1.3; }
+.lrow .what { font-size: var(--text-label); line-height: 1.35; }
+.lrow .tool { margin-top: 6px; font-size: var(--text-caption); color: var(--text-muted); }
+.lens-base { margin-top: 28px; padding: 12px 20px; background: #e6ebe5; font-size: var(--text-label); }
+@media screen and (max-width: 760px), screen and (orientation: portrait) { .lenses { grid-template-columns: 1fr; gap: 28px; } }
+
+/* 10장 두 기준 */
+.lenses { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.lens h2 { font-size: var(--text-body); padding-bottom: 12px; border-bottom: 2px solid var(--any-forest); margin: 0; }
+.lens.now h2::before { content: ""; display: inline-block; width: 12px; height: 12px; margin: 0 12px 4px 0; background: var(--any-lime); border: 1px solid var(--any-forest); vertical-align: middle; }
+.lrow { display: grid; grid-template-columns: 80px 1fr; gap: 8px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.lrow b { font-size: var(--text-body); font-weight: 700; line-height: 1.3; }
+.lrow .what { font-size: var(--text-label); line-height: 1.35; }
+.lrow .tool { margin-top: 6px; font-size: var(--text-caption); color: var(--text-muted); }
+.lens-base { margin-top: 28px; padding: 12px 20px; background: #e6ebe5; font-size: var(--text-label); }
+@media screen and (max-width: 760px), screen and (orientation: portrait) { .lenses { grid-template-columns: 1fr; gap: 28px; } }
 </style>
 </head>
 <body>
@@ -274,14 +296,14 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
 <section class="slide" data-layout="process" aria-labelledby="t2" hidden>
   <h1 id="t2">검증 흐름과 진행 순서</h1>
   <div class="content">
-    <svg class="dg" viewBox="0 0 1152 345" role="img" aria-label="15:00 도입(계획서, 도구·스킬 원칙, 실습 0) 뒤 4단계: 15:13 전처리 — 파싱(kordoc), 15:19 정량 검증 — 공식 데이터 API·사업 데이터 DB(실습 1·2·4), 휴식 뒤 16:10 정성 검증 — LLM 위키·에이전틱 브라우저(실습 3), 16:25 역검증·고도화 — 스킬·git(실습 5)">
+    <svg class="dg" viewBox="0 0 1152 345" role="img" aria-label="15:00 도입 뒤 4단계: 15:12 전처리(파싱), 15:18 기준 ① 무엇으로 검증하나(정량 공신력 데이터 API, 정성 가이드라인·LLM 위키, 실습 1·2·3), 휴식 뒤 16:10 기준 ② 무엇과 비교하나(종적 위키·사업 데이터 DB, 횡적 에이전틱 브라우저·IATI, 실습 4), 16:26 역검증·고도화(스킬·git, 실습 5)">
       <rect class="soft" x="0" y="0" width="1152" height="48"/>
       <text class="t" x="20" y="25"><tspan font-weight="600">15:00 도입</tspan><tspan fill="#566151">  오늘 검증할 계획서 · 도구·스킬 원칙 · 실습 0 도구 연결 확인</tspan></text>
-      <text class="ts" x="0" y="88">15:13</text><rect class="box" x="0" y="104" width="255" height="200"/><text class="tl" x="18" y="136"><tspan fill="#566151">1</tspan> 전처리</text><text class="t" x="18" y="172" font-size="20">AI가 읽을 수 있게,</text><text class="t" x="18" y="198" font-size="20">표 구조 보존</text><line class="grid" x1="18" y1="222" x2="237" y2="222" stroke="#d9dfda"/><rect class="focus" x="18" y="244" width="11" height="11"/><text class="tb" x="38" y="250">파싱 (kordoc)</text><text class="ts" x="0" y="330">영상 V1</text><g data-build="1"><path class="ln" d="M259 204 H295" marker-end="url(#arw)"/><text class="ts" x="299" y="88">15:19</text><rect class="box" x="299" y="104" width="255" height="200"/><text class="tl" x="317" y="136"><tspan fill="#566151">2</tspan> 정량 검증</text><text class="t" x="317" y="172" font-size="20">수치를 공식 데이터·</text><text class="t" x="317" y="198" font-size="20">사업 데이터와 대조</text><line class="grid" x1="317" y1="222" x2="536" y2="222" stroke="#d9dfda"/><rect class="focus" x="317" y="244" width="11" height="11"/><text class="tb" x="337" y="250">공식 데이터 API</text><rect class="focus" x="317" y="274" width="11" height="11"/><text class="tb" x="337" y="280">사업 데이터 DB</text><text class="ts" x="299" y="330">실습 1·2·4</text></g><g data-build="2"><path class="ln" d="M558 204 H594" marker-end="url(#arw)"/><text class="ts" x="576" y="184" text-anchor="middle">휴식</text><text class="ts" x="598" y="88">16:10</text><rect class="box" x="598" y="104" width="255" height="200"/><text class="tl" x="616" y="136"><tspan fill="#566151">3</tspan> 정성 검증</text><text class="t" x="616" y="172" font-size="20">서술을 기준 문서·</text><text class="t" x="616" y="198" font-size="20">타 기관 사업과 대조</text><line class="grid" x1="616" y1="222" x2="835" y2="222" stroke="#d9dfda"/><rect class="focus" x="616" y="244" width="11" height="11"/><text class="tb" x="636" y="250">LLM 위키</text><rect class="focus" x="616" y="274" width="11" height="11"/><text class="tb" x="636" y="280">에이전틱 브라우저</text><text class="ts" x="598" y="330">실습 3 · 영상 V6</text></g><g data-build="3"><path class="ln" d="M857 204 H893" marker-end="url(#arw)"/><text class="ts" x="897" y="88">16:25</text><rect class="box" x="897" y="104" width="255" height="200"/><text class="tl" x="915" y="136"><tspan fill="#566151">4</tspan> 역검증·고도화</text><text class="t" x="915" y="172" font-size="20">기준으로 전체 점검,</text><text class="t" x="915" y="198" font-size="20">쓰면서 고쳐 나가기</text><line class="grid" x1="915" y1="222" x2="1134" y2="222" stroke="#d9dfda"/><rect class="focus" x="915" y="244" width="11" height="11"/><text class="tb" x="935" y="250">스킬 · AGENTS.md</text><rect class="focus" x="915" y="274" width="11" height="11"/><text class="tb" x="935" y="280">git</text><text class="ts" x="897" y="330">실습 5 · 영상 V8</text></g>
+      <text class="ts" x="0" y="88">15:12</text><rect class="box-m" x="0" y="104" width="220" height="200"/><text class="tl" x="18" y="136"><tspan fill="#566151">1</tspan> 전처리</text><text class="t" x="18" y="170" font-size="19">문서를 AI가 읽게</text><text class="t" x="18" y="196" font-size="19">표 구조 보존</text><line x1="18" y1="222" x2="202" y2="222" stroke="#d9dfda"/><rect class="focus" x="18" y="246" width="11" height="11"/><text class="tb" x="38" y="252" font-size="20">파싱 (kordoc)</text><text class="ts" x="0" y="330">영상 V1</text><g data-build="1"><path class="ln" d="M224 204 H246" marker-end="url(#arw)"/><text class="ts" x="250" y="88">15:18</text><rect class="box" x="250" y="104" width="310" height="200" stroke-width="2.5"/><text class="tl" x="268" y="136"><tspan fill="#566151">2</tspan> 기준 ①</text><text class="t" x="268" y="170" font-size="19">무엇으로 검증하나</text><line x1="268" y1="222" x2="542" y2="222" stroke="#d9dfda"/><text class="tb" x="268" y="252" font-size="20">정량</text><text class="t" x="320" y="252" font-size="19">공신력 데이터 API</text><text class="tb" x="268" y="282" font-size="20">정성</text><text class="t" x="320" y="282" font-size="19">가이드라인 · LLM 위키</text><text class="ts" x="250" y="330">실습 1·2·3</text></g><g data-build="2"><path class="ln" d="M564 204 H586" marker-end="url(#arw)"/><text class="ts" x="590" y="88">휴식 → 16:10</text><rect class="box" x="590" y="104" width="310" height="200" stroke-width="2.5"/><text class="tl" x="608" y="136"><tspan fill="#566151">3</tspan> 기준 ②</text><text class="t" x="608" y="170" font-size="19">무엇과 비교하나</text><line x1="608" y1="222" x2="882" y2="222" stroke="#d9dfda"/><text class="tb" x="608" y="252" font-size="20">종적</text><text class="t" x="660" y="252" font-size="19">위키 · 사업 데이터 DB</text><text class="tb" x="608" y="282" font-size="20">횡적</text><text class="t" x="660" y="282" font-size="19">에이전틱 브라우저 · IATI</text><text class="ts" x="590" y="330">실습 4 · 영상 V6</text></g><g data-build="3"><path class="ln" d="M904 204 H926" marker-end="url(#arw)"/><text class="ts" x="930" y="88">16:26</text><rect class="box-m" x="930" y="104" width="220" height="200"/><text class="tl" x="948" y="136"><tspan fill="#566151">4</tspan> 역검증·고도화</text><text class="t" x="948" y="170" font-size="19">전체 역검증,</text><text class="t" x="948" y="196" font-size="19">쓰면서 고쳐 나가기</text><line x1="948" y1="222" x2="1132" y2="222" stroke="#d9dfda"/><rect class="focus" x="948" y="246" width="11" height="11"/><text class="tb" x="968" y="252" font-size="19">스킬·AGENTS.md</text><rect class="focus" x="948" y="276" width="11" height="11"/><text class="tb" x="968" y="282" font-size="20">git</text><text class="ts" x="930" y="330">실습 5 · 영상 V8</text></g>
     </svg>
   </div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">강의 주제가 'AI 사업계획서 검증 및 실무 감수'라서 검증 작업의 순서대로 배치함. 클릭마다 다음 단계. 문서를 AI가 읽게 하는 전처리(파싱) → 수치를 공식 데이터·사업 데이터와 대조하는 정량 검증(API·DB) → 서술을 기준 문서·타 기관 사업과 대조하는 정성 검증(LLM 위키·에이전틱 브라우저) → 스킬로 전체를 역검증하고 git으로 고쳐 나가는 지속 고도화. 단계마다 도구를 하나씩 AI에게 연결하는 것이 4장의 원칙. 정량·정성 두 단계는 10장 검증 프레임의 두 행과 같음. 휴식은 정량 검증이 끝난 16:00.</aside>
+  <aside class="notes">검증은 두 기준으로 봄. 첫째는 무엇으로 검증하나 — 수치는 공신력 있는 데이터와(정량), 서술은 참고문서·업무 가이드라인과(정성). 둘째는 무엇과 비교하나 — 같은 사업의 과거·현재·미래(종적), 당대 타 기관 유사사업(횡적). 가운데 두 상자가 이 두 기준. 앞에는 문서를 AI가 읽게 하는 전처리, 뒤에는 스킬로 전체를 역검증하고 git으로 고쳐 나가는 지속 고도화. 단계마다 도구를 하나씩 AI에게 연결하는 것이 4장의 원칙. 클릭마다 다음 단계.</aside>
 </section>
 
 <!-- 3 -->
@@ -448,27 +470,57 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
 
 <!-- 9 간지 2 -->
 <section class="slide" data-layout="section" aria-labelledby="s2" hidden>
-  <div class="content"><h1 id="s2" class="section-title"><span class="section-no">2</span>정량 검증</h1><p class="section-sub">공식 데이터 API · 사업 데이터 DB</p></div>
+  <div class="content"><h1 id="s2" class="section-title"><span class="section-no">2</span>기준 ① 무엇으로 검증하나</h1><p class="section-sub">정량 — 공신력 데이터 API · 정성 — 가이드라인과 LLM 위키</p></div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes"></aside>
 </section>
 
 <!-- 10 -->
-<section class="slide" data-layout="table" aria-labelledby="t13" hidden>
-  <h1 id="t13">무엇과, 어느 방향으로 대조하나</h1>
+<section class="slide" data-layout="table" aria-labelledby="t10" hidden>
+  <h1 id="t10">검증의 두 기준</h1>
   <div class="content">
-    <div class="matrix" role="table" aria-labelledby="t13">
-      <div role="columnheader"></div><div class="ch" role="columnheader">종적: 같은 사업의 과거·현재·미래</div><div class="ch" role="columnheader">횡적: 같은 시기 타 기관 사업</div>
-      <div class="rh" role="rowheader">정량: 수치 대조</div><div class="cell now" role="cell"><b>사업 데이터 (CSV)</b><span>실습 4</span></div><div class="cell now" role="cell"><b>국제 데이터</b><span>WHO·World Bank·OECD·IATI · 실습 2</span></div>
-      <div class="rh" role="rowheader">정성: 서술 대조</div><div class="cell" role="cell"><b>LLM 위키</b><span>실습 3</span></div><div class="cell" role="cell"><b>에이전틱 브라우저</b><span>영상</span></div>
-      <div></div><div class="base">전제: 표 구조를 보존한 파싱 (kordoc)</div>
+    <div class="lenses">
+      <div class="lens now">
+        <h2>① 무엇으로 검증하나</h2>
+        <div class="lrow"><b>정량</b><div><p class="what">공신력 데이터와 수치 대조</p><p class="tool">공식 데이터 API · WHO·World Bank·OECD</p></div></div>
+        <div class="lrow"><b>정성</b><div><p class="what">참고문서·업무 가이드라인과 정합성</p><p class="tool">LLM 위키 · KOICA 중기전략·CP·NHSSP</p></div></div>
+      </div>
+      <div class="lens" data-build="1">
+        <h2>② 무엇과 비교하나</h2>
+        <div class="lrow"><b>종적</b><div><p class="what">같은 사업의 과거·현재·미래</p><p class="tool">LLM 위키(서술) · 사업 데이터 DB(수치)</p></div></div>
+        <div class="lrow"><b>횡적</b><div><p class="what">당대 타 기관 유사사업</p><p class="tool">에이전틱 브라우저 · IATI</p></div></div>
+      </div>
     </div>
+    <p class="lens-base">전제: 표 구조를 보존한 파싱 (kordoc)</p>
   </div>
-  <footer><span>OECD DAC, <a href="https://www.oecd.org/en/publications/better-criteria-for-better-evaluation_15a9c26b-en.html">Better Criteria for Better Evaluation</a> (2019) 8쪽 · WHO, <a href="https://cdn.who.int/media/docs/default-source/data-quality-pages/2021_dqa_module-1-framework-and-metrics-19-04-21.pdf">Data Quality Review Module 1</a> (2017, 2020 개정) 18–19쪽</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">강사가 실무용으로 묶은 프레임(표준으로 확립된 2×2는 아님). OECD DAC의 정합성(coherence)은 내부(같은 기관의 다른 사업) / 외부(같은 맥락 다른 행위자 사업)로 나뉨 → 종적 / 횡적. WHO 데이터 품질 점검의 내적 일관성(같은 지표의 시점 간·관련 지표 간)과 외부 비교(설문조사 등 다른 자료원) → 정량의 종적 / 횡적. 정량·정성을 함께 쓰는 것은 삼각검증. 이번 섹션(정량 검증)은 위 행 두 칸 — 국제 데이터(실습 2)와 사업 데이터(실습 4). 다음 섹션(정성 검증)은 아래 행 두 칸. OECD 문서는 실습 키트 자료/OECD_DAC_평가기준_2019.pdf에 있음. WHO 문서는 PDF 26~27쪽(인쇄 18~19쪽).</aside>
+  <footer><span>OECD DAC, <a href="https://www.oecd.org/en/publications/better-criteria-for-better-evaluation_15a9c26b-en.html">Better Criteria for Better Evaluation</a> (2019) 7~8쪽 · WHO, <a href="https://cdn.who.int/media/docs/default-source/data-quality-pages/2021_dqa_module-1-framework-and-metrics-19-04-21.pdf">Data Quality Review Module 1</a> (2017, 2020 개정) 18~19쪽</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">기준 ①은 근거의 종류, 기준 ②는 비교 대상. 같은 도구가 두 기준에 다 쓰일 수 있음(위키는 정성에도 종적에도). 기존 기준과의 대응: 정량(공신력 데이터 대조) ↔ WHO 데이터 품질 점검 차원 3 외부 비교. 정성(가이드라인 정합성) ↔ OECD DAC 적절성, 내부 정합성 중 '기관이 따르는 규범·기준'. 종적 ↔ DAC 내부 정합성(같은 기관의 다른 개입), WHO 차원 2 내적 일관성(시점 간·지표 간). 횡적 ↔ DAC 외부 정합성(같은 맥락 다른 행위자, 중복 회피). 이번 섹션은 기준 ①, 휴식 뒤 섹션은 기준 ②(클릭). 강사가 실무용으로 묶은 틀이며 표준으로 확립된 분류는 아님.</aside>
 </section>
 
 <!-- 11 -->
+<section class="slide" data-layout="concept" aria-labelledby="t11" hidden>
+  <h1 id="t11">공신력 데이터는 이미 API로 공개</h1>
+  <div class="content">
+    <p class="key-message mid">공신력 데이터 API + LLM = 정량 검증</p>
+    <svg class="dg" viewBox="0 0 1152 250" role="img" aria-label="AI가 원 API(WHO GHO, World Bank, OECD, IATI)에 닿는 두 길: 바람직한 것은 원 API를 직접 연결한 자기 도구, 오늘은 시간 절약용으로 여러 API를 묶은 ODA Intelligence">
+      <rect class="box" x="0" y="95" width="150" height="60"/><text class="tl" x="75" y="116" text-anchor="middle">AI</text><text class="ts" x="75" y="139" text-anchor="middle">작업 환경</text>
+      <path class="ln" d="M150 115 L296 66" marker-end="url(#arw)"/>
+      <path class="ln-m" d="M150 135 L296 184" marker-end="url(#arw-m)"/>
+      <rect class="focus" x="300" y="22" width="320" height="76"/><text class="tb" x="460" y="48" text-anchor="middle">자기 도구 · 바람직</text><text x="460" y="76" text-anchor="middle" font-size="19">원 API를 직접 연결해 각자 개발</text>
+      <rect class="box-d" x="300" y="148" width="320" height="76"/><text class="tb" x="460" y="174" text-anchor="middle">ODA Intelligence · 오늘</text><text class="ts" x="460" y="202" text-anchor="middle">시간 절약용 묶음 · 장기 제공 아님</text>
+      <path class="ln" d="M620 60 L756 92" marker-end="url(#arw)"/>
+      <path class="ln-m" d="M620 186 L756 156" marker-end="url(#arw-m)"/>
+      <rect class="box" x="760" y="10" width="392" height="230"/>
+      <text class="tb" x="784" y="40">원 API (공개)</text>
+      <g font-size="20"><text x="784" y="84">WHO GHO</text><text x="784" y="122">World Bank</text><text x="784" y="160">OECD</text><text x="784" y="198">IATI</text></g>
+      <g class="ts"><text x="1128" y="84" text-anchor="end">보건 통계</text><text x="1128" y="122" text-anchor="end">개발 지표</text><text x="1128" y="160" text-anchor="end">원조 통계·CRS</text><text x="1128" y="198" text-anchor="end">공여기관 사업</text></g>
+    </svg>
+  </div>
+  <footer><span><a href="https://github.com/amnotyoung/oda-intelligence-plugin">github.com/amnotyoung/oda-intelligence-plugin</a> (만드는 방법 예시)</span><span class="right"><button class="play" type="button" data-video="V3">V3</button><span class="pg"></span></span></footer>
+  <aside class="notes">국제개발협력 분야는 World Bank·OECD·WHO 등이 이미 다양한 API를 공개하고 있음. LLM에 이 API를 도구로 연결하면 보고서의 수치를 공신력 있는 데이터와 바로 대조할 수 있어 정량 검증이 강력해짐. 강의 때는 시간 절약을 위해 여러 API를 하나로 묶은 ODA Intelligence를 쓰지만 장기 제공 서비스가 아님. 바람직한 것은 수강생 각자가 원 API를 이용해 자기 도구를 개발하는 것(31장). 플러그인 저장소는 만드는 방법의 예시. 기술적으로는 MCP 서버. Claude는 플러그인으로, Codex는 플러그인과 주소 등록으로, Antigravity는 설정 파일에 주소를 넣어 연결.</aside>
+</section>
+
+<!-- 12 -->
 <section class="slide" data-layout="compare" aria-labelledby="t10" hidden>
   <h1 id="t10">도구가 있어야 매번 같은 근거</h1>
   <div class="content">
@@ -502,7 +554,7 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
   <aside class="notes">'다시 실행'을 누르면 왼쪽은 실행마다 다른 자료가 골라지고(예시 시뮬레이션), 오른쪽은 늘 같은 값 — 재현성 차이를 보여주는 장치. 네 자료의 값은 모두 실제 WHO 추정(15장). 요즘 AI는 도구가 없어도 웹검색으로 출처를 붙여 옴. 문제는 재현성 — 같은 질문에도 실행마다 다른 자료(WHO 추정 판, World Bank, 뉴스 기사)와 다른 기준 연도를 가져올 수 있어, AI가 어떤 수치를 골라 어떻게 썼는지 매번 다시 검증해야 함. 도구는 조회할 데이터와 기준을 고정해 같은 질문에 같은 근거를 돌려줌. 둘째, 인증이 필요한 데이터(API 키, 기관 내부 DB)는 AI가 스스로 열 수 없음 — 키를 발급받아 도구로 연결하는 일은 사람 몫. 오늘 쓰는 ODA Intelligence는 공개 게이트웨이라 수강생은 키 없이 사용.</aside>
 </section>
 
-<!-- 12 -->
+<!-- 13 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t11" hidden>
   <h1 id="t11">실습 1 · 도구 없는 답과 도구 있는 답 비교</h1>
   <div class="content">
@@ -516,34 +568,6 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
   </div>
   <footer><span>딜리 예비조사 결과보고서 PDF 29쪽 [표8]</span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">Codex 점검에서 끔은 웹 1회, 켬은 ODA 1회, 각 30~40초(codex-class.sh, 기록용).</aside>
-</section>
-
-<!-- 13 -->
-<section class="slide" data-layout="concept" aria-labelledby="t14" hidden>
-  <h1 id="t14">수치는 생성 대신 조회</h1>
-  <div class="content">
-    <svg class="dg" viewBox="0 0 1152 250" role="img" aria-label="AI가 실습용 데이터 조회 도구 ODA Intelligence로 WHO GHO, World Bank, OECD CRS, IATI, 한국 ODA 사업을 조회하고 값과 출처·연도를 받음">
-      <rect class="box" x="0" y="95" width="180" height="60"/><text class="tl" x="90" y="115" text-anchor="middle">AI</text><text class="ts" x="90" y="139" text-anchor="middle">작업 환경</text>
-      <path class="ln" d="M180 110 H326" marker-end="url(#arw)"/><text class="ts" x="255" y="92" text-anchor="middle">조회</text>
-      <path class="ln" d="M330 140 H184" marker-end="url(#arw)"/><text class="ts" x="255" y="162" text-anchor="middle">값 + 출처·연도</text>
-      <rect class="box-d" x="330" y="95" width="280" height="60"/><text class="tb" x="470" y="115" text-anchor="middle">ODA Intelligence</text><text class="ts" x="470" y="139" text-anchor="middle">데이터 조회 도구 · 실습용</text>
-      <g class="ln-m"><path d="M610 125 L760 25"/><path d="M610 125 L760 75"/><path d="M610 125 L760 125"/><path d="M610 125 L760 175"/><path d="M610 125 L760 225"/></g>
-      <g font-size="20">
-        <rect class="box-m" x="760" y="5" width="240" height="40"/><text x="880" y="25" text-anchor="middle">WHO GHO</text>
-        <rect class="box-m" x="760" y="55" width="240" height="40"/><text x="880" y="75" text-anchor="middle">World Bank</text>
-        <rect class="box-m" x="760" y="105" width="240" height="40"/><text x="880" y="125" text-anchor="middle">OECD CRS</text>
-        <rect class="box-m" x="760" y="155" width="240" height="40"/><text x="880" y="175" text-anchor="middle">IATI</text>
-        <rect class="box-m" x="760" y="205" width="240" height="40"/><text x="880" y="225" text-anchor="middle">한국 ODA 사업</text>
-      </g>
-      <text class="ts" x="1016" y="125">공식 데이터</text>
-    </svg>
-    <ul class="points" style="margin-top:32px">
-      <li>오늘 실습용, 장기 제공 서비스 아님</li>
-      <li>실무: 필요한 데이터 조회 도구를 직접 구축</li>
-    </ul>
-  </div>
-  <footer><span><a href="https://github.com/amnotyoung/oda-intelligence-plugin">github.com/amnotyoung/oda-intelligence-plugin</a></span><span class="right"><button class="play" type="button" data-video="V3">V3</button><span class="pg"></span></span></footer>
-  <aside class="notes">AI + 공식 데이터 = 출처가 남는 수치. 점선 상자는 오늘만 쓰는 실습용이라는 뜻. ODA Intelligence는 오늘 실습해 보라고 가져온 도구이고 장기적으로 제공하는 서비스가 아님. 실무에서는 각자 필요한 데이터를 이런 도구로 만들어 써야 함(29장). 플러그인 저장소는 만드는 방법의 예시로 참고. 실제 연결 데이터에는 KOICA 규정도 있음. 기술적으로는 MCP 서버. Claude는 플러그인으로, Codex는 플러그인과 주소 등록으로, Antigravity는 설정 파일에 주소를 넣어 연결.</aside>
 </section>
 
 <!-- 14 -->
@@ -604,6 +628,106 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
 </section>
 
 <!-- 16 -->
+<section class="slide" data-layout="concept" aria-labelledby="t16" hidden>
+  <h1 id="t16">정성 검증: 계획서와 기준 문서의 정합성</h1>
+  <div class="content">
+    <svg class="dg" viewBox="0 0 1152 300" role="img" aria-label="보고서의 정책 부합성 서술을 KOICA 보건 중기전략, 국가지원계획 2022 동티모르, 동티모르 국가보건전략 NHSSP와 대조">
+      <g class="ln-m"><path d="M320 66 L396 122"/><path d="M832 66 L756 122"/><path d="M576 180 V218"/></g>
+      <rect class="box" x="0" y="20" width="320" height="92"/><text class="tb" x="20" y="50">KOICA 보건 중기전략</text><text class="ts" x="20" y="84">전략목표(SO1~3)와 맞나</text>
+      <rect class="box" x="832" y="20" width="320" height="92"/><text class="tb" x="852" y="50">국가지원계획 2022</text><text class="ts" x="852" y="84">CP 프로그램·성과지표와 이어지나</text>
+      <rect class="box" x="396" y="218" width="360" height="80"/><text class="tb" x="416" y="244">NHSSP 2011–2030</text><text class="ts" x="416" y="274">수원국 모성보건 전략과 맞나</text>
+      <rect class="focus" x="396" y="100" width="360" height="80"/><text class="tb" x="576" y="128" text-anchor="middle">보고서 정책 부합성 서술</text><text x="576" y="156" text-anchor="middle" font-size="19">"정책에 부합함" · p.18~25</text>
+    </svg>
+    <p class="bottom-note" data-build="1">실제 사례: 모자보건 사업인데 보건 중기전략 SO2·SO3만 표시 (p.23) ↔ 모자보건은 SO1 (중기전략 p.23)</p>
+  </div>
+  <footer><span>딜리 예비조사 PDF 18~25쪽 · KOICA 보건 중기전략 p.23 · CP 2022 p.4 · NHSSP p.58~59</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">정성 검증은 서술이 참고문서·업무 가이드라인과 맞는지 보는 일. 계획서는 대개 "정책에 부합함"이라고 쓰지만, 기준 문서의 구조(전략목표·프로그램·성과지표)와 실제로 이어지는지는 따로 봐야 함. 클릭: 실제 사례 — 보고서 23쪽 그림은 보건 칸을 빨간 상자로 표시하며 중기전략 SO2(보건안보)·SO3(디지털보건)만 연결. 모자보건은 SO1(생애주기 건강증진, 성생식모자청소년보건). 정답지 근거_정성검증_정합성.md Q1~Q7. 기준 문서가 많을수록 근거 위치를 매번 찾는 비용이 커짐 → 다음 장 LLM 위키.</aside>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-layout="compare" aria-labelledby="t18" hidden>
+  <h1 id="t18">LLM 위키 — 문서 관계를 미리 정의</h1>
+  <div class="content cols">
+    <div>
+      <div class="graph-wrap"><canvas id="wiki-graph" width="1088" height="720" role="img" aria-label="LLM 위키 3D 링크 그래프: 페이지 161개, 링크 504개, 문서 카드 9개. 라임색은 검증 대상인 딜리 예비조사 페이지"></canvas><span class="graph-hint">끌어서 회전</span></div>
+      <div class="legend"><span><i class="lt"></i>검증 대상 (딜리)</span><span><i class="lr"></i>근거 문서</span><span>큰 점 = 문서 카드</span></div>
+    </div>
+    <div>
+      <p class="src-label">문서 4종을 잇는 질문 · 소요 시간 (초)</p>
+      <svg class="dg" viewBox="0 0 544 250" role="img" aria-label="소요 시간: 위키 없음 427초, 376초 / 위키 있음 321초, 285초">
+        <line class="ln-m" x1="170" y1="6" x2="170" y2="218"/>
+        <g class="ts"><text x="170" y="238" text-anchor="middle">0</text><text x="310" y="238" text-anchor="middle">200</text><text x="450" y="238" text-anchor="middle">400</text></g>
+        <text class="tb" x="0" y="54">위키 없음</text>
+        <text class="ts" x="118" y="30">1회</text><rect x="170" y="13" width="298.9" height="34" fill="#c4ccc3"/><text class="t" x="477" y="30" font-size="20">427</text>
+        <text class="ts" x="118" y="78">2회</text><rect x="170" y="61" width="263.2" height="34" fill="#c4ccc3"/><text class="t" x="441" y="78" font-size="20">376</text>
+        <g data-build="1">
+          <text class="tb" x="0" y="170">위키 있음</text>
+          <text class="ts" x="118" y="146">1회</text><rect class="focus" x="170" y="129" width="224.7" height="34"/><text class="t" x="403" y="146" font-size="20">321</text>
+          <text class="ts" x="118" y="194">2회</text><rect class="focus" x="170" y="177" width="199.5" height="34"/><text class="t" x="378" y="194" font-size="20">285</text>
+        </g>
+      </svg>
+      <p class="fig-cap" data-build="1">평균 402초 → 303초 (약 25% 단축)</p>
+    </div>
+  </div>
+  <footer><span>위키: 실습자료/wiki (페이지 161 · 링크 504) · 시간: Claude Code 실측, 2026-11-08, 조건별 2회</span><span class="right"><button class="play" type="button" data-video="V4">V4</button><span class="pg"></span></span></footer>
+  <aside class="notes">정성 검증의 도구. 위키에는 기준 문서(KOICA 중기전략·CP 2022·NHSSP·DAC 기준)와 선행 사업 평가가 함께 있어 정성(16장)과 종적(20장) 둘 다에 쓰임. 왼쪽: 실제 배포 위키의 링크 구조(README·log 제외 161쪽, 링크 504개). 끌어서 돌려볼 수 있음. 라임색 28쪽이 검증 대상(딜리 예비조사), 회색이 근거 문서(아이나로 종료평가, DAC 평가기준, DHS 2016, NHSSP, KOICA 중기전략·CP, WHO 추정 2판). LLM 위키는 AI가 참고문서를 미리 읽고 주제별 페이지와 페이지 간 관계(어느 교훈이 어느 제언에서 왔는지, 어느 기준이 어느 지표에 적용되는지)를 정의해 둔 폴더. 반복 작업마다 관계를 제각각 해석하지 않게 하고, 매번 원문을 처음부터 읽는 단계를 줄여 빠름. 위키는 강사가 미리 만들어 배포. 오른쪽(클릭): 위키 없음 427·376초, 있음 321·285초. 두 문서·쪽을 질문에 다 적은 좁은 질문에서는 차이 없음 — 위키의 이득은 문서가 많고 어디를 봐야 할지 모를 때. 위키에는 판정을 넣지 않으므로 AI는 위키로 위치를 찾고 원문에서 확인함(스킬 원칙 6).</aside>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-layout="exercise" aria-labelledby="t18" hidden>
+  <h1 id="t18">실습 3 · 기준 문서와의 정합성 검토</h1>
+  <div class="content">
+    <ol class="steps">
+      <li>"보고서의 정책 부합성 서술을 위키의 KOICA 보건 중기전략·국가지원계획 2022·NHSSP와 대조해 표로, 위키 페이지·원문 쪽 병기" 요청</li>
+      <li>판정이 '부합'이 아닌 항목 확인</li>
+      <li>1건을 원문 쪽에서 직접 대조</li>
+    </ol>
+    <p class="completion"><span>완료 결과</span>정책 정합성 대조표</p>
+  </div>
+  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">요청 원문: "보고서의 정책 부합성 서술을 위키의 KOICA 보건 중기전략·국가지원계획 2022·동티모르 국가보건전략(NHSSP)과 대조해 표로 정리해줘. 위키 페이지와 원문 쪽을 같이 적어줘." 정답지 근거_정성검증_정합성.md: Q1 보건 중기전략 SO1 미명시, Q2 CP 성과지표 연계 없음, Q3 경영목표 기간 혼용, Q4 SDG 3.2 단위, Q5 NHSSP 모성보건 전략 미인용, Q6·Q7 보고서 안 정책 서술 모순(신남방정책 p.24 ↔ p.9, CPS 부합 p.22 ↔ p.9). 실행 시험(2026-11-09): Claude Code 92초 — Q1·Q2·Q5·Q6·Q7 / Codex 95초 — Q1·Q2·Q5. 둘 다 Q3·Q4는 놓침. 1분 30초 안팎이라 수업 중 기다릴 수 있음. 3단계에서는 Q1(보고서 p.23 그림 ↔ 중기전략 p.23)을 함께 확인.</aside>
+</section>
+
+<!-- 19 간지 3 -->
+<section class="slide" data-layout="section" aria-labelledby="s3" hidden>
+  <div class="content"><h1 id="s3" class="section-title"><span class="section-no">3</span>기준 ② 무엇과 비교하나</h1><p class="section-sub">종적 — LLM 위키 · 사업 데이터 DB · 횡적 — 에이전틱 브라우저</p></div>
+  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">휴식 시간 동안 이 장을 띄워 둠.</aside>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-layout="compare" aria-labelledby="t20" hidden>
+  <h1 id="t20">종적 검증: 서술은 위키로, 수치는 DB로</h1>
+  <div class="content">
+    <svg class="dg" viewBox="0 0 1152 104" role="img" aria-label="과거 아이나로 사업과 종료평가(2020), 현재 딜리 예비조사(2023.2), 미래 딜리 사업(2024–2030)">
+      <g class="ts"><text x="256" y="12" text-anchor="middle">과거</text><text x="582" y="12" text-anchor="middle">현재</text><text x="864" y="12" text-anchor="middle">미래</text></g>
+      <rect class="soft-l" x="64" y="30" width="384" height="30"/><text class="t" x="78" y="45" font-size="19">아이나로 사업 2015–2020</text>
+      <rect class="soft-l" x="640" y="30" width="448" height="30"/><text class="t" x="654" y="45" font-size="19">딜리 사업 2024–2030 (목표)</text>
+      <rect x="432" y="80" width="16" height="16" fill="#101d14"/><text class="t" x="422" y="88" font-size="19" text-anchor="end">종료평가 2020</text>
+      <rect class="focus" x="572" y="78" width="20" height="20"/><text class="tb" x="604" y="88" font-size="19">예비조사 2023.2</text>
+    </svg>
+    <div class="cols" style="margin-top:22px">
+      <div class="before">
+        <h2>서술 — LLM 위키</h2>
+        <ul class="points">
+          <li>"모성사망률 감소에 구조적으로 기여" (p.57) ↔ 종료평가에 측정 지표 없음</li>
+          <li>기자재 교훈을 아이나로 교훈으로 서술 (p.58) ↔ 종료평가에 해당 서술 없음</li>
+        </ul>
+      </div>
+      <div class="after" data-build="1">
+        <h2>수치 — 사업 데이터 DB</h2>
+        <ul class="points">
+          <li>아이나로 조력분만율 기초선 48.10 (p.19) vs 42.00 (p.27)</li>
+          <li>목표치 "매년 5%·10% 향상" 등차 설계 반복 (p.10~11)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer><span>딜리 예비조사 PDF 10~11·57~58쪽 · 아이나로 종료평가 PDF 19·27쪽</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">종적 기준은 같은 사업의 과거(아이나로 종료평가)·현재(딜리 예비조사)·미래(딜리 사업 목표)가 일관된 진술을 하는지 봄. 서술 관계는 LLM 위키로(검증거리 #4 선행 성과 과대 서술, #11 기자재 교훈 출처), 수치 관계는 사업 데이터를 DB로 쌓아 두면 쿼리로 검토(#3 목표치 설계, 아이나로 기초선 불일치). 과거사업 교훈 검토가 이 장의 왼쪽 칸(v0.18까지의 실습 3). 위키 실측 영상 V4도 이 대조를 다룸. 클릭: 수치 쪽. 다음 장부터 수치 쪽을 실제 데이터로.</aside>
+</section>
+
+<!-- 21 -->
 <section class="slide" data-layout="table" aria-labelledby="t20" hidden>
   <h1 id="t20">선행 보고서 안에서 어긋나는 수치</h1>
   <div class="content">
@@ -625,7 +749,7 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
   <aside class="notes">일부러 심은 오류가 아닌 실제 보고서 내용. 측정 범위·시점이 달랐을 가능성도 있으므로 "오류"가 아니라 "설명 필요"로 판정하는 것이 감수자의 태도. 후속 사업 예비조사가 이 중 어느 값을 기준으로 삼았는지가 종적 검증의 질문.</aside>
 </section>
 
-<!-- 17 -->
+<!-- 22 -->
 <section class="slide" data-layout="compare" aria-labelledby="t21" hidden>
   <h1 id="t21">CSV로 시작, 쌓이고 공유되면 DB</h1>
   <div class="content cols">
@@ -662,10 +786,10 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
     </div>
   </div>
   <footer><span></span><span class="right"><button class="play" type="button" data-video="V5">V5</button><span class="pg"></span></span></footer>
-  <aside class="notes">유효성 검사·수식은 엑셀도 되므로 기능 비교로는 차이가 안 보임. 차이는 과정 기록·규모·공유에서 생김. ⓪ 과정 기록: 엑셀에서 필터·피벗·복사로 뽑은 값은 어떻게 나왔는지 남지 않음. 쿼리는 어떤 표에서 어떤 조건으로 어떻게 계산했는지가 텍스트로 남아 다시 실행하고, 남이 검토하고, git으로 버전 관리할 수 있음(27장). 원칙은 "과정을 코드로 남기기" — CSV를 쓰더라도 AI가 짠 분석 코드를 파일로 저장하면 같은 효과. ① 누적: "KOICA 모자보건 사업 전체에서 기초선과 종료선이 어긋난 사업" 같은 질문은 수백 개 보고서의 수치가 한곳에 쌓여 있어야 답할 수 있음 — 강사가 만든 KOICA 평가보고서 329건 SQLite가 그 예. ② 원본 하나: 엑셀은 사람마다 사본이 생기고 어느 것이 최신인지 모름. ③ 도구화: DB는 AI와 동료가 질의하는 도구로 연결할 수 있음 — ODA Intelligence도 데이터 저장소를 AI가 호출할 수 있게 열어 둔 것. Supabase 같은 클라우드 DB는 만들자마자 조회용 API가 생김. 오늘 배포한 심화/project.db는 같은 데이터를 SQLite로 담은 것. 클라우드 DB는 개인정보·비공개 자료 업로드 기준을 먼저 정할 것.</aside>
+  <aside class="notes">유효성 검사·수식은 엑셀도 되므로 기능 비교로는 차이가 안 보임. 차이는 과정 기록·규모·공유에서 생김. ⓪ 과정 기록: 엑셀에서 필터·피벗·복사로 뽑은 값은 어떻게 나왔는지 남지 않음. 쿼리는 어떤 표에서 어떤 조건으로 어떻게 계산했는지가 텍스트로 남아 다시 실행하고, 남이 검토하고, git으로 버전 관리할 수 있음(29장). 원칙은 "과정을 코드로 남기기" — CSV를 쓰더라도 AI가 짠 분석 코드를 파일로 저장하면 같은 효과. ① 누적: "KOICA 모자보건 사업 전체에서 기초선과 종료선이 어긋난 사업" 같은 질문은 수백 개 보고서의 수치가 한곳에 쌓여 있어야 답할 수 있음 — 강사가 만든 KOICA 평가보고서 329건 SQLite가 그 예. ② 원본 하나: 엑셀은 사람마다 사본이 생기고 어느 것이 최신인지 모름. ③ 도구화: DB는 AI와 동료가 질의하는 도구로 연결할 수 있음 — ODA Intelligence도 데이터 저장소를 AI가 호출할 수 있게 열어 둔 것. Supabase 같은 클라우드 DB는 만들자마자 조회용 API가 생김. 오늘 배포한 심화/project.db는 같은 데이터를 SQLite로 담은 것. 클라우드 DB는 개인정보·비공개 자료 업로드 기준을 먼저 정할 것.</aside>
 </section>
 
-<!-- 18 -->
+<!-- 23 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t22" hidden>
   <h1 id="t22">실습 4 · 실제 사업 데이터의 내적 일관성 점검</h1>
   <div class="content">
@@ -681,60 +805,9 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
   <aside class="notes">모두 실제 KOICA 보고서의 문제 — 딜리 2022 합계 행이 비율의 단순평균(ANC1 113.4% vs 재계산 108.9%), 철분제 열 = ANC4 열, 조력분만 = 가정+시설분만, 아이나로 조력분만율 기초선·종료선이 표마다 다름(48.10 vs 42.00, 75.90 vs 63.00), ANC1 111%. 판정은 "오류"보다 "설명 필요"부터. 가상 월별 실적(monthly_service_가상.csv)은 추가 과제에서만 사용하고, 가상임을 반드시 밝힐 것. 정답은 근거_DB_정답지.md.</aside>
 </section>
 
-<!-- 19 간지 3 -->
-<section class="slide" data-layout="section" aria-labelledby="s3" hidden>
-  <div class="content"><h1 id="s3" class="section-title"><span class="section-no">3</span>정성 검증</h1><p class="section-sub">LLM 위키 · 에이전틱 브라우저</p></div>
-  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">휴식 시간 동안 이 장을 띄워 둠.</aside>
-</section>
-
-<!-- 20 -->
-<section class="slide" data-layout="compare" aria-labelledby="t18" hidden>
-  <h1 id="t18">LLM 위키 — 문서 관계를 미리 정의</h1>
-  <div class="content cols">
-    <div>
-      <div class="graph-wrap"><canvas id="wiki-graph" width="1088" height="720" role="img" aria-label="LLM 위키 3D 링크 그래프: 페이지 161개, 링크 504개, 문서 카드 9개. 라임색은 검증 대상인 딜리 예비조사 페이지"></canvas><span class="graph-hint">끌어서 회전</span></div>
-      <div class="legend"><span><i class="lt"></i>검증 대상 (딜리)</span><span><i class="lr"></i>근거 문서</span><span>큰 점 = 문서 카드</span></div>
-    </div>
-    <div>
-      <p class="src-label">문서 4종을 잇는 질문 · 소요 시간 (초)</p>
-      <svg class="dg" viewBox="0 0 544 250" role="img" aria-label="소요 시간: 위키 없음 427초, 376초 / 위키 있음 321초, 285초">
-        <line class="ln-m" x1="170" y1="6" x2="170" y2="218"/>
-        <g class="ts"><text x="170" y="238" text-anchor="middle">0</text><text x="310" y="238" text-anchor="middle">200</text><text x="450" y="238" text-anchor="middle">400</text></g>
-        <text class="tb" x="0" y="54">위키 없음</text>
-        <text class="ts" x="118" y="30">1회</text><rect x="170" y="13" width="298.9" height="34" fill="#c4ccc3"/><text class="t" x="477" y="30" font-size="20">427</text>
-        <text class="ts" x="118" y="78">2회</text><rect x="170" y="61" width="263.2" height="34" fill="#c4ccc3"/><text class="t" x="441" y="78" font-size="20">376</text>
-        <g data-build="1">
-          <text class="tb" x="0" y="170">위키 있음</text>
-          <text class="ts" x="118" y="146">1회</text><rect class="focus" x="170" y="129" width="224.7" height="34"/><text class="t" x="403" y="146" font-size="20">321</text>
-          <text class="ts" x="118" y="194">2회</text><rect class="focus" x="170" y="177" width="199.5" height="34"/><text class="t" x="378" y="194" font-size="20">285</text>
-        </g>
-      </svg>
-      <p class="fig-cap" data-build="1">평균 402초 → 303초 (약 25% 단축)</p>
-    </div>
-  </div>
-  <footer><span>위키: 실습자료/wiki (페이지 161 · 링크 504) · 시간: Claude Code 실측, 2026-11-08, 조건별 2회</span><span class="right"><button class="play" type="button" data-video="V4">V4</button><span class="pg"></span></span></footer>
-  <aside class="notes">왼쪽: 실제 배포 위키의 링크 구조(README·log 제외 161쪽, 링크 504개). 끌어서 돌려볼 수 있음. 라임색 28쪽이 검증 대상(딜리 예비조사), 회색이 근거 문서(아이나로 종료평가, DAC 평가기준, DHS 2016, NHSSP, KOICA 중기전략·CP, WHO 추정 2판). LLM 위키는 AI가 참고문서를 미리 읽고 주제별 페이지와 페이지 간 관계(어느 교훈이 어느 제언에서 왔는지, 어느 기준이 어느 지표에 적용되는지)를 정의해 둔 폴더. 반복 작업마다 관계를 제각각 해석하지 않게 하고, 매번 원문을 처음부터 읽는 단계를 줄여 빠름. 위키는 강사가 미리 만들어 배포. 오른쪽(클릭): 위키 없음 427·376초, 있음 321·285초. 두 문서·쪽을 질문에 다 적은 좁은 질문에서는 차이 없음 — 위키의 이득은 문서가 많고 어디를 봐야 할지 모를 때. 위키에는 판정을 넣지 않으므로 AI는 위키로 위치를 찾고 원문에서 확인함(스킬 원칙 6).</aside>
-</section>
-
-<!-- 21 -->
-<section class="slide" data-layout="exercise" aria-labelledby="t19" hidden>
-  <h1 id="t19">실습 3 · LLM 위키로 정합성 검토</h1>
-  <div class="content">
-    <ol class="steps">
-      <li>배포한 <code>wiki</code> 폴더 열기</li>
-      <li>"위키 기준으로 보고서 과거사업 교훈 검토, 위키 페이지·원문 위치 병기" 요청</li>
-      <li>지적 1건을 위키 페이지·원문과 직접 대조</li>
-    </ol>
-    <p class="completion"><span>완료 결과</span>정합성 검토 메모</p>
-  </div>
-  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">Codex는 점검 때 원래 문장으로 실행한 2회 모두 딜리 p.58 기자재 교훈을 "일치"로 봄(#11을 놓침). Codex 수강생에게는 3단계에서 이 항목을 대조하게 함.</aside>
-</section>
-
-<!-- 22 -->
+<!-- 24 -->
 <section class="slide" data-layout="concept" aria-labelledby="t23" hidden>
-  <h1 id="t23">같은 시기 타 기관 사업과 비교</h1>
+  <h1 id="t23">횡적 검증: 당대 타 기관 유사사업과 비교</h1>
   <div class="content">
     <svg class="dg" viewBox="0 0 1152 220" role="img" aria-label="에이전틱 브라우저와 IATI로 타 기관 사업 비교표를 만들고 보고서의 타 기관 서술과 대조">
       <rect class="box" x="0" y="0" width="260" height="66"/><text class="tb" x="130" y="22" text-anchor="middle">에이전틱 브라우저</text><text class="ts" x="130" y="48" text-anchor="middle">기관 누리집·보고서 탐색</text>
@@ -750,14 +823,14 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
   <aside class="notes">영상만. 에이전틱 브라우저(Aside 등)는 여러 기관 누리집·보고서를 열고 읽어 비교표를 만들고, IATI는 기관들이 공개한 사업 목록. IATI 결과에는 여러 나라에 걸친 사업이 섞여 있어 그대로 세면 안 됨(동티모르 13020 분야 2020년 이후 91건 조회, 2026-11-09). 클릭: 실제 사례(검증거리 #10) — 같은 보고서 6쪽의 유사·중복 검토는 "해당없음"인데 56쪽 표34는 JICA 병원 건립 검토와 조율 필요를 적음. 오늘 실습 문서도 Aside로 찾았음. 수강생은 수업 후 과제로 시도.</aside>
 </section>
 
-<!-- 23 간지 4 -->
+<!-- 25 간지 4 -->
 <section class="slide" data-layout="section" aria-labelledby="s4" hidden>
   <div class="content"><h1 id="s4" class="section-title"><span class="section-no">4</span>역검증·지속 고도화</h1><p class="section-sub">스킬 · git</p></div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes"></aside>
 </section>
 
-<!-- 24 -->
+<!-- 26 -->
 <section class="slide" data-layout="data" aria-labelledby="t25" hidden>
   <h1 id="t25">구슬 서 말도 꿰어야 보배</h1>
   <div class="content">
@@ -768,7 +841,7 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
   <aside class="notes">도구를 아무리 만들어도 AI는 연결돼 있고 존재를 아는 것만, 그때그때 다르게 씀. 스킬과 안내 파일이 도구를 꿰어 사용자가 기대한 방식으로 매번 같게 쓰게 함 — 4장 "스킬 = 수행의 표준화"의 실제. 스킬에는 도구 이름·호출 순서 없이 기준과 근거 우선순위만, AGENTS.md에는 이 폴더에 무엇이 있는지만. AGENTS.md는 Claude Code·Codex·Antigravity가 대화 시작 때 자동으로 읽음. 안내 없이도 AI는 데이터를 찾아 쓰지만 '검증'을 표 수치 재계산으로 좁혀 이해함 — 차이는 '찾느냐'가 아니라 '매번 같은 범위·같은 근거·같은 형식으로 하느냐'. 도구가 연결돼 있어도 스킬이 시키지 않으면 조회하지 않음: CRS 코드 12220 라벨 오기(p.6, 공식 코드표상 12230이 기초 의료 설비)는 공식 코드표를 조회한 쪽만 찾음. 강사가 놓친 실제 오류를 AI가 찾은 사례 2건(#7 원화 환산, #8 CRS 코드). 검증거리 10건 = 예비조사 #1~#7 + 사업 데이터 A7~A9. 7개 항목은 스킬 파일의 점검 항목 표(정량·횡적, 정량·종적, 정량·내부, 정성·종적, 정성·횡적, 논리, 기준). external_ref.csv의 저장값 때문에 Codex가 공식 데이터를 다시 조회하지 않던 문제는 AGENTS.md에 "현재 값은 도구로 조회, 이 파일은 기록" 한 줄로 해소.</aside>
 </section>
 
-<!-- 25 -->
+<!-- 27 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t26" hidden>
   <h1 id="t26">실습 5 · 스킬로 보고서 역검증</h1>
   <div class="content">
@@ -780,10 +853,10 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
     <p class="completion"><span>완료 결과</span>근거가 붙은 지적사항 목록</p>
   </div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">AGENTS.md가 스킬로 안내함. 실행에 4~5분 걸림 → 요청을 넣고 26장 설명을 먼저 진행한 뒤 결과 확인. 지적 20건 안팎, 판정·심각도 표. 실행마다 지적 일부가 달라짐(CRS 코드 오기는 3회 중 2회). Antigravity는 약 12분이라 수업 중 완료되지 않음 → 진행 과정만 보고 강사가 미리 실행한 결과로 이어서 설명. 대화가 길어지면 자동 요약 단계에서 개인 사용 한도에 걸릴 수 있음. Codex는 약 6분, 지적 21건, 공식 데이터 4~6회 조회. #11(p.58 기자재 교훈)은 놓침 → 26장 사례로.</aside>
+  <aside class="notes">AGENTS.md가 스킬로 안내함. 실행에 4~5분 걸림 → 요청을 넣고 28장 설명을 먼저 진행한 뒤 결과 확인. 지적 20건 안팎, 판정·심각도 표. 실행마다 지적 일부가 달라짐(CRS 코드 오기는 3회 중 2회). Antigravity는 약 12분이라 수업 중 완료되지 않음 → 진행 과정만 보고 강사가 미리 실행한 결과로 이어서 설명. 대화가 길어지면 자동 요약 단계에서 개인 사용 한도에 걸릴 수 있음. Codex는 약 6분, 지적 21건, 공식 데이터 4~6회 조회. #11(p.58 기자재 교훈)은 놓침 → 28장 사례로.</aside>
 </section>
 
-<!-- 26 -->
+<!-- 28 -->
 <section class="slide" data-layout="process" aria-labelledby="t27" hidden>
   <h1 id="t27">AI 지적사항의 3가지 처리</h1>
   <div class="content">
@@ -817,7 +890,7 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
   <aside class="notes">클릭할 때마다 처리 1가지씩. 수용은 스킬을 고치지 않고, 기각·추가 확인은 스킬 버전 업으로 이어짐. 평가 결과도 환각 가능. 놓침도 생김: 같은 스킬·같은 문장으로 Codex는 딜리 인구 대조와 #11을 놓침(점검 2회 모두) → AI 지적사항 표에 없는 것도 사람이 확인해야 하고, 놓친 항목은 "추가 확인"으로 스킬의 확인 방법에 반영. 기각·추가 확인이 나올 때마다 스킬이 고쳐짐 = 스킬 버전 업. 버전이 쌓이면 무엇을 왜 바꿨는지 관리할 도구가 필요 → 다음 장 git.</aside>
 </section>
 
-<!-- 27 -->
+<!-- 29 -->
 <section class="slide" data-layout="concept" aria-labelledby="t28" hidden>
   <h1 id="t28">스킬 버전 관리는 git으로</h1>
   <div class="content">
@@ -847,10 +920,10 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
     </ul>
   </div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">26장의 지적사항 처리가 곧 스킬 버전 업. 클릭 1: v1.1 — 딜리 인구(센서스 324,269 vs 보건국 351,907)를 '불일치'로 잡던 지적을 기각하고 판정기준에 한 줄 추가(28장 영상). 클릭 2: 다음 버전과 되돌리기 — 고친 것이 결과를 나쁘게 하면 이전 버전으로 돌아감. 문서의 "최종_진짜최종_수정3.hwp" 문제를 해결하는 도구. 스킬·위키·CSV 같은 검증 도구는 텍스트 파일이라 git과 잘 맞음. GitHub는 git 이력을 온라인에 두고 공유하는 서비스(선택).</aside>
+  <aside class="notes">28장의 지적사항 처리가 곧 스킬 버전 업. 클릭 1: v1.1 — 딜리 인구(센서스 324,269 vs 보건국 351,907)를 '불일치'로 잡던 지적을 기각하고 판정기준에 한 줄 추가(30장 영상). 클릭 2: 다음 버전과 되돌리기 — 고친 것이 결과를 나쁘게 하면 이전 버전으로 돌아감. 문서의 "최종_진짜최종_수정3.hwp" 문제를 해결하는 도구. 스킬·위키·CSV 같은 검증 도구는 텍스트 파일이라 git과 잘 맞음. GitHub는 git 이력을 온라인에 두고 공유하는 서비스(선택).</aside>
 </section>
 
-<!-- 28 -->
+<!-- 30 -->
 <section class="slide" data-layout="process" aria-labelledby="t29" hidden>
   <h1 id="t29">검증 도구는 쓰면서 다듬음</h1>
   <div class="content">
@@ -869,7 +942,7 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
   <aside class="notes">검증 도구는 한 번에 완성되지 않음. 기각한 지적사항, 놓친 오류가 다음 버전의 기준이 됨. 고칠 때는 한 번에 하나만 바꾸고, 같은 과제(검증거리 10건)로 다시 돌려 전후를 비교한 뒤 나아진 것만 남김 — Anthropic이 에이전트 구조를 바꿀 때 권하는 방식(작은 평가 세트, 10개 예시로도 시작 가능, 4장 출처)과 같음. 결과가 실행마다 달라질 수 있으므로 2회 이상 돌림. git 이력이 있으면 어떤 수정이 결과를 좋게 또는 나쁘게 했는지 비교하고 되돌릴 수 있음. 영상: 출처가 다른 딜리 인구(센서스 324,269 vs 보건국 351,907)를 "불일치"로 잡던 스킬에 기준 1줄 추가 → 커밋 → 재실행 시 "설명 필요"로 바뀜(2026-11-08 점검에서 확인). 영상은 Claude Code로 녹화.</aside>
 </section>
 
-<!-- 29 -->
+<!-- 31 -->
 <section class="slide" data-layout="closing" aria-labelledby="t30" hidden>
   <h1 id="t30">현업 확인 작업 하나를 도구로</h1>
   <div class="content">
@@ -878,10 +951,10 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
       <li>필요한 데이터·문서를 파싱해 도구로 연결</li>
       <li>스킬·AGENTS.md로 꿰고, git으로 이력 관리</li>
     </ol>
-    <p class="bottom-note">오늘 데이터 조회 도구는 실습용 → 현업 도구는 직접 구축</p>
+    <p class="bottom-note">오늘 도구는 시간 절약용 → 원 API로 자기 도구 개발</p>
   </div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">ODA Intelligence는 장기 제공 서비스가 아님(13장). 오늘 써 본 방식 그대로 각 기관 데이터로 직접 만들어 쓰는 것이 이 강의의 결론. 실습 키트는 그대로 가져가 각 기관 문서로 교체해 사용. 스킬은 그대로, AGENTS.md만 자기 폴더에 맞게 고치면 됨. 만드는 것은 도구와 스킬, 조율은 AI.</aside>
+  <aside class="notes">강의 때는 시간 절약을 위해 여러 API를 묶은 ODA Intelligence를 썼지만 장기 제공 서비스가 아님(11장). 바람직한 것은 각자 원 API(World Bank·OECD·WHO 등)를 이용해 자기 도구를 개발하는 것 — 이 강의의 결론. 실습 키트는 그대로 가져가 각 기관 문서로 교체해 사용. 스킬은 그대로, AGENTS.md만 자기 폴더에 맞게 고치면 됨. 만드는 것은 도구와 스킬, 조율은 AI.</aside>
 </section>
 
 <div id="player" hidden>
@@ -1006,7 +1079,7 @@ window.WIKI_GRAPH = {"nodes":[[-0.2536,0.7416,0.588,"ref",""],[-0.2404,0.6713,0.
     if (event.key === 'End') { event.preventDefault(); move(slides.length - 1, true); }
   });
 
-  // 11장: 다시 실행 (웹검색은 실행마다 다른 자료, 도구는 같은 값 — 예시 시뮬레이션)
+  // 12장: 다시 실행 (웹검색은 실행마다 다른 자료, 도구는 같은 값 — 예시 시뮬레이션)
   const picks = [...document.querySelectorAll('#web-runs .pick')];
   const toolRun = document.querySelector('#tool-run');
   let runs = 1, last = 0;
@@ -1019,7 +1092,7 @@ window.WIKI_GRAPH = {"nodes":[[-0.2536,0.7416,0.588,"ref",""],[-0.2404,0.6713,0.
     if (!reduced.matches) toolRun.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 300 });
   });
 
-  // 20장: 3D 위키 그래프 (실제 링크 구조, 배치는 build_wiki_graph.py에서 미리 계산)
+  // 17장: 3D 위키 그래프 (실제 링크 구조, 배치는 build_wiki_graph.py에서 미리 계산)
   const cv = document.querySelector('#wiki-graph');
   const G = window.WIKI_GRAPH;
   if (cv && G) {

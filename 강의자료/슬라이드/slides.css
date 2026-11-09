@@ -242,3 +242,25 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
   .matrix .base { grid-column: auto; }
 }
 .section-sub { margin: 18px 0 0 72px; font-size: var(--text-body); color: var(--text-muted); }
+
+/* 10장 두 기준 */
+.lenses { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.lens h2 { font-size: var(--text-body); padding-bottom: 12px; border-bottom: 2px solid var(--any-forest); margin: 0; }
+.lens.now h2::before { content: ""; display: inline-block; width: 12px; height: 12px; margin: 0 12px 4px 0; background: var(--any-lime); border: 1px solid var(--any-forest); vertical-align: middle; }
+.lrow { display: grid; grid-template-columns: 80px 1fr; gap: 8px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.lrow b { font-size: var(--text-body); font-weight: 700; line-height: 1.3; }
+.lrow .what { font-size: var(--text-label); line-height: 1.35; }
+.lrow .tool { margin-top: 6px; font-size: var(--text-caption); color: var(--text-muted); }
+.lens-base { margin-top: 28px; padding: 12px 20px; background: #e6ebe5; font-size: var(--text-label); }
+@media screen and (max-width: 760px), screen and (orientation: portrait) { .lenses { grid-template-columns: 1fr; gap: 28px; } }
+
+/* 10장 두 기준 */
+.lenses { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.lens h2 { font-size: var(--text-body); padding-bottom: 12px; border-bottom: 2px solid var(--any-forest); margin: 0; }
+.lens.now h2::before { content: ""; display: inline-block; width: 12px; height: 12px; margin: 0 12px 4px 0; background: var(--any-lime); border: 1px solid var(--any-forest); vertical-align: middle; }
+.lrow { display: grid; grid-template-columns: 80px 1fr; gap: 8px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.lrow b { font-size: var(--text-body); font-weight: 700; line-height: 1.3; }
+.lrow .what { font-size: var(--text-label); line-height: 1.35; }
+.lrow .tool { margin-top: 6px; font-size: var(--text-caption); color: var(--text-muted); }
+.lens-base { margin-top: 28px; padding: 12px 20px; background: #e6ebe5; font-size: var(--text-label); }
+@media screen and (max-width: 760px), screen and (orientation: portrait) { .lenses { grid-template-columns: 1fr; gap: 28px; } }
