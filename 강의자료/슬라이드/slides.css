@@ -43,6 +43,14 @@ code { font-family: var(--font-mono); font-size: .9em; }
 /* 로고: 실제 도형 폭 80px(JPG 360px 중 도형 245px → 이미지 폭 118px), 도형 좌하단을 안전 여백에 맞춤 */
 .logo-cover { position: absolute; width: 118px; height: 118px; left: 46px; bottom: 7px; object-fit: contain; mix-blend-mode: multiply; }
 
+.cover-contact { margin-top: 12px; font-size: var(--text-label); color: var(--text-muted); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--any-forest); outline-offset: 2px; }
+
+/* 섹션 구분 */
+.section-title { margin: 0; font-size: 56px; line-height: 1.2; }
+.section-no { display: inline-block; min-width: 72px; color: var(--text-muted); font-weight: 600; }
+
 /* 개념 */
 .key-message { font-size: 64px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 40px; }
 .key-message.long { font-size: 48px; }
@@ -90,6 +98,7 @@ th { font-weight: 600; border-bottom: 2px solid var(--any-forest); }
 tbody th { border-bottom: 1px solid var(--line); }
 td.num, th.num { text-align: right; }
 th.focus::before { content: ""; display: inline-block; width: 10px; height: 10px; margin: 0 10px 3px 0; background: var(--any-lime); border: 1px solid var(--any-forest); vertical-align: middle; }
+td.muted { color: var(--text-muted); }
 td small { display: block; font-size: var(--text-caption); color: var(--text-muted); margin-top: 4px; }
 .table-wrap { max-width: 100%; }
 

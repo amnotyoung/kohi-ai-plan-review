@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:,">
-  <title>AI 사업계획서 검증과 실무 감수</title>
+  <title>AI 사업계획서 검증 및 실무 감수</title>
   <style>
 /* any-branding design.md (3983e33) 기준. 출처 글자만 KOHI 원고 기준(14pt 이상)에 맞춰 19px */
 @font-face {
@@ -51,6 +51,14 @@ code { font-family: var(--font-mono); font-size: .9em; }
 .cover-meta { font-size: var(--text-body); color: var(--text-muted); }
 /* 로고: 실제 도형 폭 80px(JPG 360px 중 도형 245px → 이미지 폭 118px), 도형 좌하단을 안전 여백에 맞춤 */
 .logo-cover { position: absolute; width: 118px; height: 118px; left: 46px; bottom: 7px; object-fit: contain; mix-blend-mode: multiply; }
+
+.cover-contact { margin-top: 12px; font-size: var(--text-label); color: var(--text-muted); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--any-forest); outline-offset: 2px; }
+
+/* 섹션 구분 */
+.section-title { margin: 0; font-size: 56px; line-height: 1.2; }
+.section-no { display: inline-block; min-width: 72px; color: var(--text-muted); font-weight: 600; }
 
 /* 개념 */
 .key-message { font-size: 64px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 40px; }
@@ -99,6 +107,7 @@ th { font-weight: 600; border-bottom: 2px solid var(--any-forest); }
 tbody th { border-bottom: 1px solid var(--line); }
 td.num, th.num { text-align: right; }
 th.focus::before { content: ""; display: inline-block; width: 10px; height: 10px; margin: 0 10px 3px 0; background: var(--any-lime); border: 1px solid var(--any-forest); vertical-align: middle; }
+td.muted { color: var(--text-muted); }
 td small { display: block; font-size: var(--text-caption); color: var(--text-muted); margin-top: 4px; }
 .table-wrap { max-width: 100%; }
 
@@ -165,32 +174,63 @@ button:disabled { opacity: .45; cursor: default; }
 <main id="viewport" aria-label="발표 슬라이드">
 <div id="deck">
 
-<!-- 1 -->
+<!-- 1 표지 -->
 <section class="slide" data-layout="cover" aria-labelledby="t1">
-  <h1 id="t1" class="cover-title">AI 사업계획서 검증과 실무 감수</h1>
+  <h1 id="t1" class="cover-title">AI 사업계획서 검증 및 실무 감수</h1>
   <p class="cover-meta">김우영 · KOICA 인공지능전환·정보화팀 · 2026. 12. 2.</p>
+  <p class="cover-contact"><a href="mailto:kwy@koica.go.kr">kwy@koica.go.kr</a> · Threads <a href="https://www.threads.com/@amnotyoung.k">@amnotyoung.k</a></p>
   <img class="logo-cover" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAABaKADAAQAAAABAAABaAAAAAD/wAARCAFoAWgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwACAgICAgIDAgIDBAMDAwQGBAQEBAYHBgYGBgYHCAcHBwcHBwgICAgICAgICgoKCgoKDAwMDAwNDQ0NDQ0NDQ0N/9sAQwECAgIDAwMGAwMGDgkICQ4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4O/90ABAAX/9oADAMBAAIRAxEAPwD9+KXNJRQAvvSUYzS4xQAGkyaKX60AA+tJS560lAC89KSlwRRwfagA7UdB9aSl4oANpxRyTR+NAoAPrRgUUmKACj/OKKKACl96SlwaAEpaSigBecUlO7YpCMUAFGT0FJRQAo4OTR2FH8qSgAoopaAEoz9aKKAF+tJS59aT6UALRR04o4oAKSl7UlAAKKKWgBKKKKADOKXOaSigAp2B60mM0YNAH//Q/fiijFFAB70UvajtQACkoooAKXvSfSigBxIIpOlFJ1oAKKKUfzoASlB6UEYpKAF7UlApaAEpe1B44pM9qAFpQRTaOM0AFFFFAC0lFKegoASjjFFFABxRRRQAtJRRQAUUY70UAGKKWk+lABS0lL2xQAZ4xSHrS/1o9qAEopaMc4oASil469qSgAo6nFFFAC9ODRx70YJowaAP/9H9+uRziko70d6AD1o7UlFAC0lFFAC8UlFLQAZJpKWkzigA7UUuc0lAB2xRSmjA9aAE49aWjkc0UAJS8UlFAC0EYpKKAFpKXr1pKAFxRQKQ0AGMUUUUAB9KBxSjrzSUAGTR1oooAKKKKACiiigAo4+tGKM4oAKXNGc0lABS55zRSGgBcUlL1pKAFFJRRQAoFLtNA9aXcKAP/9L9+SMUlL1oFACUUvakoAKXGelGO9J1oAKKXFHvQAUlL+VJQAUUtJQAUUZNFABnjmlPakooAKKPajmgApRjvSUvvQAUlGBRQAUUvaj3oASl560lFACjrR3pKXA60AHej1pKKACjOKXr3oxQAlFFFABRjNFFAC4waTvS0e/agBKWkp26gBtFA60HrQAtJSig0AFH40ucUbjQB//T/fijpRRQAUvGKOKT8aAF7UdsUlA60AFFKaSgA70tJRQAUUUUAFL06UDrSUAFB59qKX3oAQ0DjvS5pKACkyaWjJNABRRRQAUUUUAFFFFABS9e9J1pepoAMUlLSUAFL0pKU0AJS96SlOCaAAcGkpeKSgBe1HbFGRyKSgBaSjB7UUAFLxRxmk70AKaSiigBRTuab2oyaAP/1P354opKKAFNJRRQAUUUUAFFLjvSUAFFFLQAlFFFAAOaKKKACl4pKUUAHGKMZpKKAFxigY70mcUvWgBDzRRS0AJRzilzR160AJRS9KSgBelJR7UUAHHpRRRQAUfyoooAKKKPrQAUUUUAFHvS+9FAB2pKKKAAdaWkooAXtn1pKKUUAJjFFLjvRkelAH//1f3574pcD3pOaTBoAU0lFKD+VABSUUYNABRRSjjrQAnSijNFACmkoAwPSigA59KKKKACiilFACUUHpQOlABRS/rRxnmgAoHWkooADjPeilpKACijHFFABRRS9s0AJ70UUUALzRSUUALSUD86Xge9ADad296SigBeTSUYooAKKMd/WigBaKSigBaB6UlHSgB2MUZPpSHnpRg0Af/W/fnBFJk0pJNJQAZxS+1JS0AJRk0UUAFBAoAzS0AJRRRQAUUtFACUUUYoAKKXHpSUAFGaKKAAHPSigD0pc4oAQUopM0UAKO+aSiigA7YpaSlIxQAZGMUlHHpR1oAKKDiigBecUe9JS9qAEo9qO2aO+aACiiigApaSigBTRjJpKU+1ACe9GKXP5UlABRRRQAUuKAadmgD/1/35wPWkpe/FHfmgBKKUDPWlI9KAG0UUUAFFFL0oAMGg8UnJpTzQAlFFFAC9689+KnxP8JfBv4f638SvHF2LTRtBtXurhuN7kcJFGCRullchI17sR05I9AY7f6e9fzCf8FOv2wG+NXxEb4QeBL4t4I8G3TJcyxEeXqGqxkpJLkH54bbmOHsW3v8A3aAP6QPhh8SfCnxd8BaH8SvBF0LzRdfs0vLWTowDDDRyLk7ZInBSRf4WUiu847V/Mt/wS6/a8Pwk+IC/BHx1e+V4P8YXQGnSyt8lhqsm1UOTwsN3wj9hJsbjLGv6aAd319KADNLRjFFAC44zXnQ+K/w+/wCFly/CCTWIIvF8emxaumlynZLNaStIglh3YEoVo23hMsvUjBBr0TqMV/Mx/wAFZtY1Tw3+2Douv6He3FhqWn+FNNntbq1kaKaGRbm8KvG6EMrD1B9ulAH9MwJNLX4lfsVf8FS9P8XNYfDH9pa4h0vWm2W1h4pAEdrdsSAqXyj5beZuAJQBE56hD1/bGORZVDxkMrDII5GOoI9cigCSilooASiiigAqK5uILS3lubmRYYIUaSSRzhVVQSzEnoABkmpM9qRkWRCjgFWGCDzkfjQB5GP2gvgScY+IfhY55H/E0tP/AI5XQeHfiv8ADHxdqR0fwp4s0TWdQEbS/ZbC9gnl2Ljc3lxuW2jIyccV+BP/AAUs/YJh+Hd7fftBfBzSIl8LXknneJNKt0XGmzO3N5CgHFpKx/eIOInOR8jYX8lfAPjrxV8LPGGmePfAl8+ka9otwLm0uoQAysvBVh0eN1JV0bKspIPWgD+54HPI60DGK+QP2OP2tfCv7Vvw1TxBZLHp3inSRHb+ItIDZ+z3DD5ZYs8tbT4LRMeRyh+Zcn6/oAOKKKXHegBKy9Z1vRvDmmXGta/fW2m6faJ5lxd3ciwwxLkDLyOQqjJAyT14q7cXMFrBJc3UiQwxKXkkcgKqqCWLE8AAAkk9BX8un/BRT9uKf9ojxQ/wz+HN24+HGg3OfNXKjV7uMkfaXHe2jORAh+8f3hGSoAB/Rov7QfwJJIHxD8LkjqP7UtOPr+8rsPCnj/wN47S4l8FeINM15LNlW4bTbmK5WIuCVDmJmClgMgHkjnpX8ZP7PfwA8bftIfE7Tfhr4DtIftFyfOvryWMGCxs0YCW5mOPuoDhV6u5VR1Nf19fAL4D+Af2dPhxp3w2+H1osNpZrvurplUT3lyw/eXNwygbpHPboi4RcKBQB7Viijp0pc0AJRRRQAoGaXGKTpQTmgBQOKNtJk0u40Af/0P34pc8YoooAO9L1xmj8KTkUAJRRSjPSgBKX2oHrSUAFFFFABSn1o96+ff2mv2g/CX7NHwm1b4l+KWWWSBfs2l2AbEl7fSA+Rbp7EgtI38KKzdhQB8U/8FNf2yh8D/Ax+EPw/vtnjvxdbMJ54WG/TNNfKvMSD8s9wMpB3A3P2XP8xlrb3V9dw2drHJcXFxIsMUUSs7vI7BVVVGWZmY4A5JJ9TXY/Ev4i+LPi3481n4i+OL03+t69dNdXUv8ACCeEjjXPyxRIAkajhVAFfsn/AMEqf2M/7Yurb9qD4kWP+g2cjDwhY3Cf62ZDtfUmVhykZylv6tukHRSQD8O5oLixuHt7iN4Z4XMbowKOjoxBUg4ZWVgfQgj1r+pT/gmx+2EP2g/huPh943vVk8feDreOK4eRgH1CwXEcN6B3kXiOfr8+HP36+Cv+Cqn7HI8Fa7P+0t8PLEroet3Cr4otIF+W0vpThb0AcLFdHiXss2G/5aHH5T/B34seMfgb8SND+J/gW5Ntq2h3AlVCT5c8TfLNbTAfeimjyjDtkEcqCAD+4Mc0pxXjfwE+Nvg/9oL4XaN8UPBcubPVIsT2zEGW0ukwJ7aYDpJE/H+0MMOCK9joAU4xX8wX/BYEj/hqyxOP+ZP07/0pvK/p87Gv5hP+CwP/ACdVY/8AYn6d/wClN5QB+VecjBxiv1H/AGLv+ClPjf4BNZfD34qfavFXw/Vljgfd5moaWmf+XdnOZ7dc8wOcqP8AVsPun5j/AGQP2cIf2pviZqnwxfVn0O6Xw5e6pp94E8yNbq2kgWNJ0+80TiUhtpDDqM4wfOPjf8Bvih+z14zk8E/E/RpdMvOWtblcvaXkSn/XWs+AsqdMj7yk4dQaAP7NPh58RvBPxX8J2Pjj4e6xba5oeoput7u1bcp9VYfeSRTwyMAyngiu3r+L/wDZv/ao+LX7L/ixfEPw71Etp91Irapod2zNY3yDtIgPyS44WZMOvfIyD/UX+y1+2P8ACf8Aao8Ofa/Cl0NN8SWcQfVPDt46/a7Y9C6YwJ7cngTIMdmCtxQB9a0uB600etLQAvsKMGk70uTQBS1HTrDVrC40vU7aK7tLqNoZ4J1DxyRuNro6NkMrKSCCMEV/Lf8A8FBv2Fr/APZw8SS/ET4e20tx8NNZucRBdztpFxIeLWZiSTAxP+jyH/rmx3AFv6nOvvXP+K/Cnhzxx4c1Hwj4u0631fRtWt3tL2yulDxSxSDDKwP5gjkHBBBANAH8XHwE+PPj39nP4k6f8S/h/dGO6sz5V5ZyE/Z721Ygy2twvdHHRsbkYBlwRX9eP7PH7QngL9pP4b2XxG8B3H7qX9zf2EpH2ixulAMlvOo6Mucqw+V1wy8Hj+ZP9uH9i7xD+yr43+2aSLjUvAGuTsdG1N+XgY5Y2N0w4E8a/cc4EqDI+YMB5h+yh+1D44/ZX+JcHjLwwWvdIvdlvr2jM+2G+tQen91J48kwy4+U5B+RmFAH9mNKeASa8z+Evxa8D/G3wDpXxI+HmopqWjarFvRwQHikXiSCZOsc0TfK6HkH1BBr8xf+Ckv7eg+E2m3fwI+EWoD/AITXUrcprOp27c6RbyjiOMjpezIeO8KHcfmZaAPB/wDgpv8At4Lqcmo/s1/BzUc2kbG28W6xav8A6xgcPpkDqfuqRi5cHk/uhxvr8Yvh18O/GHxY8a6R8PvAenyaprmszrb2tvHwDnlnkfGI4o1y8jnAVQT6CsHQ9C1vxVrdj4e8PWVxqmq6pcrbWdrbKZJp55WwqIvJZmJ6n3JOMmv6sv2C/wBifR/2WvBP9u+Jo4L34i+IIFOr3i4dbOM/MthbP/zzQ4Mrj/WOM/dVRQB6d+x7+yX4P/ZR+G8fhzTDHqXibVAk/iHWtm1rq4A4jjzyltDkrEn1ZvmY19bgU4e1JQAuKSiigApRR1pKAF6ikoooAUU7C038aPxoA//R/fiijFFABS9qSigAooooAKKWkHNABRS9O9NPSgDP1jVtN0HSrzXNYuorKw0+3kurq5nIWOKKJS8kjseiooJJ9K/kZ/bm/a01T9qf4rSX9hJLD4J8PPJaeG7J8jchOJLyVM48652g8jKxhV65z97/APBVr9sf+0rm4/Zg+HF9m1tXVvGF5bt/rJVIaPTVZTyqcPcD+9tjPRhX40fDP4ceLfi9470b4c+B7M3+ua7dLa2sf8IJ5eWVv4YokBeRuyqfpQB9O/sN/smat+1R8WYtOvopYvBOgGO88SXycfuyT5dlG3/Pa62kcfcj3P2Gf659H0jTfD+lWehaLaxWWn6fAlta20ChY4oolCJGijgKqgACvDv2ZP2fPCv7M/wl0n4aeGFWeWFftGqagV2yX19IB51w/fBI2xqT8kaqvavoSgDB8U+GNA8aeHNS8J+KbGLUtI1e1ks720nG6OWGVSrow9weCOQeRyK/j8/bF/Zh139lr4v3nguYS3Hh3UA1/wCHNSk5NxZlseW5HHn25PlyDvw2MMK/shPTH5V8r/tf/szeH/2ovhBf+Br4xWmuWu698P6k65NrfKpC7iOfJmH7uZR1U7sZUUAfzu/8E9/2u5v2Yvih/ZXiu5f/AIQDxbJHBrKHJW0n+7DqCD/pnnZMB96I56oK/rCtLq3vraK9tJUnhnRZIpYmDo6MAysrDgqwIII4Ir+FnxZ4S8SeBvE2qeEPF1hLpmsaPdSWV9ZzjDxSxHaynsQeqsOGUgjg1++f/BKX9sUeJdJj/Zl+It9u1XSYWk8J3c7fNc2aDdJYlicmS2GWh7mLK/wDIB+3dfzBf8FgP+TrbL/sT9O/9KLyv6fAQUDDuK/mD/4LA/8AJ1ll7eD9O/8ASm8oAr/8EhWY/tZzKOn/AAiGp5/7/Wdf0Z/F74MfDj46+C7nwJ8TtFg1nS7j5kEnyzW82CFmt5h88UqZ4ZfoQQSD/OX/AMEhP+Ts5sf9Chqf/o+zr+ofk0Afyefti/8ABPb4l/syXFz4u0ATeK/h6z5XV4kH2ixDH5U1CJPugcATqPLbjdsJAr4W8I+L/E/gLxHYeMPB+qXWi6zpcoms76ykMc0TeqsOzDhlIKsCQwIr+6O8s7a/tprK9hSe3uEaKWKRQyOjDDK6nIZWBwQQQR1r8Lv20P8AglXHfNffE39mG1SC4G+4v/B+4LHJ1Zn0xjgI56/ZmO0/8s2B+UgHrf7Ff/BT3w38WfsPw3+PMlt4b8YOUt7PVxiLT9Sc4VVbJxa3Ln+EkRufukHC1+vqsrDg1/B7qWn6hpV9c6TqtrNZ3dpK8Fza3KNHJHIhw6SRuAysp6ggGv1b/Yw/4KbeKvgsLD4dfG1rvxP4Jj2wWuojM2o6WnAVQSc3Vso/5Zt+8QfcLAbCAf00UfzrlPBXjnwh8RfDNh4x8Dataa3o2pRiW1vbNxJG6ntkchh0ZWAZTwQDXVnrx6UAHSlAwOe9JS5JFAHAfE74Z+CvjB4H1b4efEDTYtV0PWIDDcW8gwR3WSNxyksbfMjryrAEV/I/+17+yf40/ZS+I8nhvWPMv/DWpl5/D2tbQFu4FPMcmOEuocgSp34dflYV/Y/yK8c+OfwM+Hn7Q3gG7+HXxJsTeabcuk0UsRCXFtOh+Se3lwTHIuSMjgqSpBBIoA/A/wD4JheEf2oZtI+IGt/CbWbfw34VvtNuLOGbV4WntZ9cEe21kto8jD2+R582CoBCsrHAX8v/AImeGvH/AIX+IuveF/iXbXsfi621CRNVS8LS3El1I24yF+TN5zNuRxkOCCvBAr+uz4B+IfhRrvw1sLH4Oxw2fh7w3NPoA06JRHJYz2MjQywTRjJEpYFyxJMm7fk5rCsvh1+zl8cvjW/jufTLTXPGvwivF0uW8UZiiupYROkMxHyXMtmG3JuB8iRiAdwICvqM+WP+Cb37B4+B+jW3xp+Ktkp8favb5sLGYBjo9pMv3TnpeTKf3p/5Zr+7HO/P61kAdKZjB9qfimISlo9qKADHajiko60AFA6mlPtRQAlGcUUUALkijJpKXA9aAP/S/fmkpc0CgBKXpR29aSgApQcGkooAXNJ+PNFL2oAQkYr4g/b0/ais/wBmf4J39/o97HD418Qo+n+GoCodhOcCW6ZCRiO1QltxyN5QYbOK+rPiH8QPC3wu8Fax8QPGt8mn6LoVq95eTufuog+6o/ikdsKijlmIA61/HZ+1H+0X4q/ac+LeqfErxCHtrRj9k0bTS25bKwQnyoR28xs75WH3nJ7BQAD58vLu5vbue/vp5Li4uJHmnnmYs8kjks7ux5ZmYksTySa/pZ/4JXfsoL8LPh2/xu8baWbfxb4xhxpyz/6200htrxjYVHlSXTASPySU2DjkV+an/BNz9joftC/EQfEPxzZl/AHg+6R545BhNRv0xJFZjsYo+JLj22p/Ecf1MxosaLGgCqowABgADpjFADun1pCyj6+g6/lWB4t1S40LwvrGtWgVprCwubqMOMqXihd1DAEZGVGeRX8ifxW/by/ar+Lhng8QeO77TdOnXadN0IDTrfYf4T5GJXH+/IxoA/qe+KH7SHwM+DEDz/Erxto+humf9HmuFe5YgZwtvHvmJ/4DXsdhfW2qWNvqNo3mW91Ek0L4I3JIoZTg46qRX8Ic1xPdTPc3MjyzSZMksjF3bPUs7EsT9TX9zfgMY8EeHsdP7KtP/REdAH45f8FbP2Uv+Eg8PW/7SfgTTN+q6Mi2visQZ3S2AGILsxhfma2b5ZHznyiCQQmR+AXh7xBrfhLXtO8TeGr2XTdW0m6jvLO7hO14Z4W3I6n2I5HcZByDX91Wo6fZarYXGl6lBHc2l3C8E8EqhkkjkUq6OpGGVlJBHcGv5KP29v2Sr39lz4ryNoUTyeBvE7y3fh+4ILCDBzLYSN/ft9w2HOWiKn+FsAH9JP7JX7RXh/8AaY+DGi/EDTbiL+1Y4lstes0GxrXUokHnoUyxCPnzIjk7kYd8gfg5/wAFgf8Ak6yzOevg/Tv/AEpvK+d/2Iv2q9V/ZW+Llvrly8k3hDXjHY+JLJOf3G75LqNf+e9qSWXj5k3J/EK92/4Kz6xpXiD9pHQ9f0O7ivtP1LwNpV3aXMBDRywyz3jRyIe6upBBoAsf8EhMj9rSX/sUdU/9H2df1D+9fy8f8Ehf+TtZf+xR1T/0dZ1/UPQAUjAMMGlooA/PL9tf9gzwN+0v4evvFPhq0ttH+JdrBmx1RW8iK9KDC2+obUfzE28JJjzEOPm25Ffy5fED4c+N/hV4svvA/wAQ9HutC1zTmC3FldLg4/hdGGVkjfqkiEqw5Br+5qvm39pH9lj4TftPeEW8OfELTgt/bRt/ZetWgVL6xkbnMMhB3IT9+F8o47A4IAP5af2W/wBrf4p/su+L49U8Iag9z4dvJ0OtaDcZktbqPPzusZdBHchfuSqynPDErkV/Vv8AAT9of4W/tH+DE8a/DLVkvYFIjvLKXEd5ZTEZ8m6gyTG47HlXHKsRX8qP7Un7HfxY/ZW8Q/YvF9sdS8O3cpXS/EdmjfZLn0STqbe4x1hc88lCw5rxz4SfGL4i/A7xlZ+O/hlrM2jara4Vmj+aKeLOWhuIT8k0TdCjDjqMHBAB/cEMUfSvzr/Y5/4KGfDn9pi2t/CXiMQ+FfiEqYfSZZP3F8V+9Lp8r4L+pgb94g6bwN1foopyM0ALzjBprcAf7w/nThjNNfnH+8P50Afxx6D+0l8XP2dvij8TZ/hbq504+JdR1axvY3XzIwTdziK6jU8JdW5JMUmOMkEEcV+wP/BGGa4u/hT8R7u7meeefxXHLJLIxZ3d7NGZnYklmZiSSepr8B/il/yUzxd/2MGp/wDpbNX75f8ABFjP/CofiDn/AKGeH/0iSiwH7R4xR2xRn0peozQA2ilpKAClzxRgetJQAvFJS5NHrQAlGfWil7UAGfSjn0oo4oA//9P9+KKKMGgAo60ZxS5JoAD1pKKXr3oAByaQ8etL9K/KH/gpt+2UvwU8EH4OfD+/C+OfFlqwupoW/eaZpsmVebj7s9xykPcLuk7LkA/PX/gp7+2T/wALi8Zt8EPh5fCTwT4Vuz/aFzA2U1LVIiVOCPvwWpyqdmk3PyFSvz+/Z/8Agd4v/aI+Kej/AAu8GptudQkMl1eMu6OztIyDPdS/7MangfxOVUcmvIrOyvNSvINP063lurq6lSCCCFS8kkkjBURFGSzuxAA5JNf1l/sAfshWn7L3wtW68RwxSePfFCR3WuzrhjbqPmhsI3/uQZ/eEcPKWPIC0AfWHwi+FHg74J/DzRfhp4EtBaaRolsII+nmSv1lnlYfflmfLu3cn0AA9LzxikpfpQBxnxFH/FA+Je//ABJ73j/t2kr+GLr19K/ud+I3/IgeJMd9Hvf/AEmkr+GE54+gzQAvt61/dH4DGPBHh7/sFWf/AKISv4W6/ul8B8+B/Dx/6hVn/wCiEoA6s814V+0f8BPCH7R3wn1f4YeLk8tLxBPY3yrmWyvYwTBcx+6McMP4kLKeDXuvAHFL9TQB/Df8U/hj4x+DPxC1r4b+PLJrHWtDuTBMg+44PzRTRE/ehmTDxsOqkd845fU9f1vXLfTLTWL2W8h0a0/s+wWY7vIthI8whQnkRrJI7KvRdxxgcV/Tj/wUu/Y8j+PHw/PxQ8C2PmePPB9q7iKFRv1LT0y8lqcfeli+aSDvncn8Yr+XhlIYrzn3GPzB5BoA/Ub/AIJDHP7WkgHbwjqn/o6zr+oftX8vP/BIQ4/a0l/7FDU//R9nX9Q1ABR1z7Uoo6dKAEowKKKAOZ8YeDPCvj/w3f8AhDxnpVrrOjapCYLuyvIxJFKh7FT3HUMMFTyCCBX84/7an/BMjxR8IXvfiN8Cbe68R+CkDT3elAGfUNLXqSo5a6tVH8QzLGPvBgN1f0vUhwRigD+DqzvbrT7mG+0+d4LiB1mhmhco6Opyro6kMrKeQQQQa/dL9iz/AIKo3EJsfhn+1BemSI7YLDxkw+YdFVNTAHI7faVH/XUdXr3b9tP/AIJh+Gvi19u+JXwGhtfD3jJ9093pHyw6fqbnLMVwNtrdMf4x+7c/fCnLV/Of4r8J+J/AviG/8JeMNLutF1rS5TBeWN7GYponHZlPZhypGQwOQSDmgD+6Owv7LU7ODUdOniurS5jWaCeB1kjkjcZV0dSVZWByCCQR0q0wPH1H8xX8mv7HH/BQH4jfswXsPhnXDP4o+Hssg83RpHzNZbj80unyOcR+rQN+7bttbmv6dvhH8aPhx8dfBdl48+GmtQ6vpd0VVtnyzQS8FoLiJvnhlXujD3BKkEgH8YHxSGfiZ4u/7GDU/wD0tmr98/8Agiyf+LQfEH/sZ4f/AEiSvwN+KeR8TPFxbgnxBqf/AKWzV++X/BFnn4P/ABB9vE8X/pFHQB+0NHtRRQAUuM0lFAC0lGaKACilHXmkoAKUelHajIzxQAd6XA9aSkoA/9T9+KMmil7GgApPej+lFABR1opfegDyD46fE+6+EPwy1jxxpuhaj4n1K0i8vT9I0uCS4nurqTiGPbErMse75pHPCoCeuK/kt+Inwy/at+LXjjWviF438BeLtQ1zW7p7q7nOlXYXc3CpGvl/JHGuEjT+FQBX9mBGec9aTb6E8+5oA/BT/gmB+w9r2meIpP2gfjToVzpc+kTNb+F9J1KExS+eBtl1CSKQAjy87LfI+8WfspP71jgYp3TgdKSgAozilxxmkoA5bxvY3mqeD9d03T4zLc3WmXcEMYwC0kkDqigkgAliBzX8bvjH9lD9pXwGhk8U/DPxNZxIuWnWxkniGOv7yASJ+Oa/tLpNqgYAx7DigD+Di8s7vT3MWoQyWkmSpS4VomBHXhwp4r+5zwAMeBvDvP8AzCrPn/t3SoPE3w68CeM4ZLbxb4e0vWI5RhvttrDMSP8AedCwPvnNdbbW8FpbxWtsixxQoscaKMBVUAKB7AAAUAT+9JS0UANYZr+bn/go3+wj4q8LfFA/FT4KeHL/AFjw/wCMJ5JtQ03Sbd52sNSOXlIjjDFbe5GXXjCSbl4BWv6RhxS4BHX+lAH83/8AwSt+D/xV8FftOya74y8Ha7oOn/8ACLalALnUrGe3iMjzWhVN8igbjhiB1OD6V/SCfQ00DnqfzpTxQAUtJ70UAFFFL2oAB1pKOtFACE45Iz2r5B/as/Yz+Fn7Vfh3yPEsH9k+KbKIrpXiO0RTcwekcq8C4tyesTnjqhU819fkUUAfxy/Ff9iP9pT4T+NLzwffeCdW1yO3O+31TQ7Wa8srqEnCyRyRqxXP8UbhXQ8EdCei+A9l+2j+zr45i8bfDPwT4ws5wFS9spNLu3s76FDkw3UOwB1x91hh06ow6V/XvgHn+pH8qNo9T+Z/xoA/ix8SfAv9ojxF4g1TxFc/C/xXBLqt/cXzxJpd4yobiVpSoJjyQCxAJ5r92/8AgkP4A8c/D/4U+OrPxxoGpaBPd+I4poIdTtpLZ3jFmil1WQAsueMjiv1z28dT+Z/xpRwKACilJFJQAUvakooAKKWigA5pKKMUAFKPSkooAUdafgU3OPypMmgD/9X9+KKKKACiiigApcUdqSgApegpKKAFpKKKAFoxRSUAFFFFABRRRQAUUUUAFFHHWjnvQAuaOnNGec0g96ADvmiiigAooo570ABopcUlAC9jSUUUAFFHvRQAUUUufUUAGew4oHHNJSigApKXtRjPSgBKUYpKKACjmlwaKADFJRRQAuM0YNKMClzQB//W/fiiiigAoopcUAJS9eTRR7UAJRRRQAUUtJQAdqOO1FFABRR2ooAO1FFFABRS9qTNABRS5NBoASiijpQAUUtJQAopOe9FFACikzR7UUAFFBxRQAe1FFFABk0UUoBxyKAEooFL0oAO1JRS0AJRS8fWjI9KADvijpxSUdaACijFFAB7UvFO20YFAH//1/34opaKAD8aSijtQAUUUUAFKOtGDR15oAT60UUUAFHJpSMrSUAL25NJRRQAUUUUAFFHtQelABRRS49KAEoNFFABRRTs56UANpaQ5FFABRRnt0ooAKKMdqKACiiigBSO9JR16UuDQAUlLR7UABPpSUo45ooASilwRRk0AJR0oooAKPrRRQMX6UuT6U32pcD1oEf/0P359sUAUlLQAUlLSUAFFFFABnFLg0Y5xSUAFLSUtACUtGaMZoACRikoooABRRRQAUUUUAHWil49eaSgAoopaAEooooAOOlFHvRQAUY7UUUAL70lH4Zo56UAFFFFAC5NB5pKPpQAUUUvSgAPQUlFFAC9qTFFLQAmMUUtJQAuO9HSkpaADjNLkelJjvSUAf/R/fiinDGKQUAHFB+tFJQAuOcUGjNJQAoPOaSlxSUALjFHajrSUAFAFFFABRRSn0oASiiloAKSil70AGTSUp6migAxSUvX+dJQAUUooNABxjFJRRQAUUUUAHSjJoooAKXJpKKADrRSmkoAKXNJS9s0AGaSiigApRjvRxig5oAKCCBmkooAXkDNHJpKKAD2ooooA//S/fmko6cUYzxQAp5OaTNFFABS8etApKAClyaSl60AJRRS9OKAEpR9M0lKPX0oASl6mijigAxzik70tJQAUUDrS0AJS0DrzSUAFFL1pKACgUUUALwD0pKKPwoAKXsKSl9qAEopcd6SgApccZo4o49aADvR3pKXqaAEopenNFACCg0oGaPrQAmaKXpSUAFFFOOKAG0UUUAL0waMj0py9KWgD//T/fnpRk0nvRQAUUUvHrQAdqOho49aSgAopfrSUAKKSilxjrQAc9KMUGgmgAHpRzSClPWgBKKXtSUAL2FJRRQAuKUg0hoyaAEpaT3o60AFA54pRSUAFFKaO1ACe1FB60UAOzn8qTtSCl/GgA7c0UcniigBKdgdaQ47UfhQAd6TvSkYpKAFpD1pT1pKAFB7HpRmkxRQAUUu40cd6AEooxRQAvvS7jSDpS/iKAP/1P3574FHQ0ZoPtQAlFKKTr0oAKWk6UuOM0AGDSUtJQAUUUYoAKKKKACijNFABRRRQAUUUUAL14pKXn8KOKADrRgYoOKSgAooooAUZ7UdetJSjFACUUvf0pKACiiigBRSUo9aSgAoopcUAJRS9qTHGaACilpKAFJzR+NGO9JQAvTikopcUAJRRRQA4Uv4UgyKXJ9qAP/V/fmjijtRQAcdqSikPb60AOozxig9fzpKAF9qSiigApeKB3oHWgBKKU9aSgA60UL3ooAO2aKU9B9aB1oAKOtHak70AFLx2FAoHWgBKKKKAFxRx2oPf60g6n6igBenFAxQetIOv40AL3o4oPWkoAOtFKOtA70AJSmk7n6UvYfSgA4o4pKUdaAA9aT2pT1pKACiiigBccZpDTv4aQ9aAEpc9qSigBe1JRRQAuaPwpKKAP/Z" alt="ANY 로고">
   <aside class="notes"></aside>
 </section>
 
-<!-- 2 -->
-<section class="slide" data-layout="concept" aria-labelledby="t2" hidden>
-  <h1 id="t2">오늘 검증할 계획서</h1>
+<!-- 2 진행 순서 -->
+<section class="slide" data-layout="table" aria-labelledby="t2" hidden>
+  <h1 id="t2">진행 순서</h1>
+  <div class="content">
+    <div class="table-wrap">
+      <table aria-labelledby="t2">
+        <colgroup><col style="width:16%"><col style="width:62%"><col style="width:22%"></colgroup>
+        <thead><tr><th scope="col">시간</th><th scope="col">섹션</th><th scope="col">실습</th></tr></thead>
+        <tbody>
+          <tr><td>15:00</td><td>1. 검증할 문서와 파싱</td><td>실습 0</td></tr>
+          <tr><td>15:14</td><td>2. 에이전트 대신 도구·스킬</td><td>실습 1</td></tr>
+          <tr><td>15:28</td><td>3. 검증 프레임과 공식 데이터 대조</td><td>실습 2</td></tr>
+          <tr><td class="muted">15:50</td><td class="muted">휴식</td><td></td></tr>
+          <tr><td>16:00</td><td>4. 선행 사업·타 기관 대조</td><td>실습 3·4</td></tr>
+          <tr><td>16:25</td><td>5. 스킬로 역검증, git으로 관리</td><td>실습 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">섹션 3·4는 13장 검증 프레임의 네 칸을 도는 순서(3 = 공식 데이터, 4 = 선행 사업·타 기관). 실습은 모두 같은 실습 폴더에서 진행.</aside>
+</section>
+
+<!-- 3 간지 1 -->
+<section class="slide" data-layout="section" aria-labelledby="s1" hidden>
+  <div class="content"><h1 id="s1" class="section-title"><span class="section-no">1</span>검증할 문서와 파싱</h1></div>
+  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes"></aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-layout="concept" aria-labelledby="t4" hidden>
+  <h1 id="t4">오늘 검증할 계획서</h1>
   <div class="content">
     <p class="key-message long">동티모르 딜리 모자보건 사업 예비조사 결과보고서</p>
     <ol class="process two">
-      <li><h2>선행 사업</h2><p><span>아이나로주 모성보건</span><span>2015–2020 · 종료평가 완료</span></p></li>
-      <li class="focus"><h2>후속 사업</h2><p><span>딜리 모자보건</span><span>2024–2030 · 1,120만 달러</span></p></li>
+      <li><h2>선행 사업</h2><p><span>아이나로주 모성보건 · 490만 달러</span><span>2015–2020 · 종료평가 보고서</span></p></li>
+      <li class="focus"><h2>후속 사업</h2><p><span>딜리 모자보건 · 1,120만 달러</span><span>2024–2030 · 예비조사 보고서</span></p></li>
     </ol>
     <p class="completion"><span>완료 결과</span>근거가 붙은 검증 메모 1건</p>
   </div>
-  <footer><span>KOICA, 2023 · KOICA ODA 도서관 원문 공개</span><span class="right"><span class="pg"></span></span></footer>
+  <footer><span>KOICA, 2023.2 조사·2024 발간 · 원문 <a href="https://lib.koica.go.kr/search/detail/CATTOT000000045598">lib.koica.go.kr/search/detail/CATTOT000000045598</a></span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">실제 공개 문서. KOICA ODA 도서관에서 Aside 채팅에 "보건 분야 예비조사 보고서 중 원문 공개본"을 요청해 찾음 — 횡적 검증 도구를 자료 탐색에도 쓴 예. 선행 사업 종료평가가 있어서 과거·현재·미래 대조가 가능.</aside>
 </section>
 
-<!-- 3 -->
-<section class="slide" data-layout="exercise" aria-labelledby="t3" hidden>
-  <h1 id="t3">실습 0 · 작업 환경과 도구 연결 확인</h1>
+<!-- 5 -->
+<section class="slide" data-layout="exercise" aria-labelledby="t5" hidden>
+  <h1 id="t5">실습 0 · 작업 환경과 도구 연결 확인</h1>
   <div class="content">
     <ol class="steps">
       <li>실습 폴더를 작업 환경에서 열기</li>
@@ -203,9 +243,9 @@ button:disabled { opacity: .45; cursor: default; }
   <aside class="notes">도구 호출이 보이지 않으면 연결 실패로 보고 보조 인력에게 요청. Codex가 웹검색부터 쓰던 문제는 AGENTS.md 한 줄로 해소(2026-11-09 시험). 그래도 안 보이면 "ODA Intelligence로 TL, sampleSize=10을 조회해줘"를 덧붙임.</aside>
 </section>
 
-<!-- 4 -->
-<section class="slide" data-layout="compare" aria-labelledby="t4" hidden>
-  <h1 id="t4">표가 깨지면 검증도 깨짐</h1>
+<!-- 6 -->
+<section class="slide" data-layout="compare" aria-labelledby="t6" hidden>
+  <h1 id="t6">표가 깨지면 검증도 깨짐</h1>
   <div class="content compare">
     <div class="before">
       <h2>일반 텍스트 추출</h2>
@@ -218,7 +258,7 @@ button:disabled { opacity: .45; cursor: default; }
     <div class="after">
       <h2>kordoc</h2>
       <ul class="points">
-        <li>기획단계 › 기초선 › 숙련조산인력 분만율 = <code>42.00%</code></li>
+        <li>기획단계 › 기초선 › 숙련조산인력에 의한 분만율 = <code>42.00%</code></li>
         <li>병합 셀까지 표 구조 보존</li>
         <li>값과 지표의 연결: 원문 그대로</li>
       </ul>
@@ -228,49 +268,59 @@ button:disabled { opacity: .45; cursor: default; }
   <aside class="notes">근거 자료는 근거_파싱비교.md. 검증 품질의 상한은 파싱 품질. 보고서의 핵심 정보는 대부분 표와 병합 셀에 있음. 영상 V1: 왼쪽도 42.00%·44.10%를 답하지만 "지표명과 수치가 떨어져 있어 확정은 아님"이라고 밝힘 — 같은 값, 다른 확신.</aside>
 </section>
 
-<!-- 5 -->
-<section class="slide" data-layout="concept" aria-labelledby="t5" hidden>
-  <h1 id="t5">HWP·HWPX는 kordoc으로 파싱</h1>
+<!-- 7 -->
+<section class="slide" data-layout="concept" aria-labelledby="t7" hidden>
+  <h1 id="t7">HWP도 AI가 직접 파싱</h1>
   <div class="content">
-    <p class="key-message">파싱 후 AI에 전달</p>
+    <p class="key-message">AI에게 파싱 도구 제공</p>
     <ul class="points">
-      <li>공공 보고서 형식: HWP·HWPX·PDF·DOCX</li>
+      <li>대상: HWP·HWPX·PDF·DOCX 공공 보고서</li>
       <li>kordoc: 4개 형식 모두 표 구조 보존</li>
-      <li>오늘 실습 문서: 전부 kordoc 파싱본</li>
+      <li>새 문서도 AI가 kordoc을 불러 직접 파싱</li>
     </ul>
   </div>
-  <footer><span>github.com/chrisryugj/kordoc</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">작업 환경에 파일을 그대로 올리면 서비스별 내부 파서가 처리하고, 특히 HWP는 읽지 못하거나 표가 풀리는 경우가 많음(당일 전 실제 비교 필요). kordoc은 도구로 연결하면 AI가 직접 호출.</aside>
+  <footer><span><a href="https://github.com/chrisryugj/kordoc">github.com/chrisryugj/kordoc</a></span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">사람이 파싱해서 결과를 넘기는 것이 아니라, AI가 쓸 수 있는 파싱 도구를 연결해 둠. 그러면 AI가 필요한 문서·쪽을 스스로 골라 파싱함. 작업 환경에 파일을 그대로 올리면 서비스별 내부 파서가 처리하고, 특히 HWP는 읽지 못하거나 표가 풀리는 경우가 많음(당일 전 실제 비교 필요). 실습 폴더에는 시간을 아끼려고 kordoc 파싱본을 함께 넣어 두었지만, 실무에서 새 문서는 AI가 kordoc으로 직접 파싱.</aside>
 </section>
 
-<!-- 6 -->
-<section class="slide" data-layout="compare" aria-labelledby="t6" hidden>
-  <h1 id="t6">에이전트 설계 대신 도구·스킬 제공</h1>
-  <div class="content compare">
-    <div class="before">
-      <h2>예전</h2>
-      <ul class="points">
-        <li>역할별 에이전트 직접 개발</li>
-        <li>에이전트 팀 구성·순서 설계</li>
-        <li>모델 교체 시 재설계</li>
-      </ul>
-    </div>
-    <div class="after">
-      <h2>지금</h2>
-      <ul class="points">
-        <li><b>도구</b>: 에이전트 능력의 확장</li>
-        <li><b>스킬</b>: 에이전트 수행의 표준화</li>
-        <li><b>조율</b>: Claude·Codex가 직접</li>
-      </ul>
-    </div>
-  </div>
+<!-- 8 간지 2 -->
+<section class="slide" data-layout="section" aria-labelledby="s2" hidden>
+  <div class="content"><h1 id="s2" class="section-title"><span class="section-no">2</span>에이전트 대신 도구·스킬</h1></div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">도구는 에이전트가 원래 못 하던 일(공식 데이터 조회, HWP 파싱, DB 질의)을 할 수 있게 해 줌. 스킬은 누가 언제 시켜도 같은 기준·같은 절차로 일하게 해 줌. 둘 다 모델이 바뀌어도 재사용. Claude와 Codex 모두 스스로 하위 작업을 나누고 도구를 고르는 능력(오케스트레이션)이 강해짐. 사용자가 에이전트 팀까지 설계하면 오히려 작업 환경의 판단을 막음. 오늘 실습 전부가 이 방식: 강사가 준 것은 데이터 조회 도구·파서·참고문서·DB·스킬뿐이고, 무엇을 언제 쓸지는 AI가 정함. 실습 5에서 직접 확인.</aside>
+  <aside class="notes"></aside>
 </section>
 
-<!-- 7 -->
-<section class="slide" data-layout="compare" aria-labelledby="t7" hidden>
-  <h1 id="t7">도구가 있어야 매번 같은 근거</h1>
+<!-- 9 -->
+<section class="slide" data-layout="compare" aria-labelledby="t9" hidden>
+  <h1 id="t9">에이전트 설계 대신 도구·스킬 제공</h1>
+  <div class="content">
+    <div class="compare">
+      <div class="before">
+        <h2>예전</h2>
+        <ul class="points">
+          <li>팀·업무별 에이전트 개발 (조직도 복제)</li>
+          <li>에이전트 간 전달마다 맥락 손실</li>
+          <li>모델 교체 시 구조가 걸림돌</li>
+        </ul>
+      </div>
+      <div class="after">
+        <h2>지금</h2>
+        <ul class="points">
+          <li><b>도구</b>: 에이전트 능력의 확장</li>
+          <li><b>스킬</b>: 에이전트 수행의 표준화</li>
+          <li><b>조율</b>: 에이전트가 직접 (Claude·Codex)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="bottom-note">에이전트 하나 + 스킬: 서브에이전트 설계보다 품질 우위가 잦고 비용·지연도 낮은 편</p>
+  </div>
+  <footer><span>Anthropic, <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">"When to fold subagents into your main agent loop"</a> (2026-10-22) · 요약 <a href="https://clauding.de/en/posts/claude-platform-subagenten-hauptschleife/">clauding.de</a>, <a href="https://www.threads.com/@geumverse_ai/post/De4JSrWE79D">Threads @geumverse_ai</a></span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">Anthropic Applied AI 팀이 기업 배포를 비교한 결과, 라우터·플래너·분야별 서브에이전트를 주 에이전트로 합쳤을 때 나아진 경우가 많았음. 한 고객은 멀티에이전트 구조를 단일 에이전트 루프와 비교해 약 2배 빨랐음. 팀마다 에이전트를 하나씩 만들면 에이전트 구조가 조직도를 그대로 닮음(콘웨이 법칙). 원문의 구분이 오늘 실습 키트와 그대로 대응: 도구 = 조치를 하거나 실시간 데이터를 읽을 때(데이터 조회 도구·kordoc), 스킬 = 팀이 일하는 방식·기준(plan-review 스킬), 지식 베이스 = 가끔 필요한 참고자료(LLM 위키). 다만 원문도 서브에이전트가 검증·병렬 작업·권한 분리에는 여전히 유효하다고 함 — '에이전트 팀을 만들지 말라'가 아니라 '조직도대로 쪼개지 말고 도구·스킬부터'. 도구는 에이전트가 원래 못 하던 일(공식 데이터 조회, HWP 파싱, DB 질의)을 할 수 있게 해 줌. 스킬은 누가 언제 시켜도 같은 기준·같은 절차로 일하게 해 줌. 오늘 강사가 준 것은 데이터 조회 도구·파서·참고문서·DB·스킬뿐이고, 무엇을 언제 쓸지는 AI가 정함. 실습 5에서 직접 확인. clauding.de 글은 AI가 쓴 요약 기사이므로 원문을 먼저 표기함. 한국어 요약으로는 Threads @geumverse_ai 글("Agent를 잘 만들려면 전문 Subagent를 많이 붙여야 할까? Anthropic의 최근 답은 오히려 반대다", 한 에이전트 + 스킬)이 같은 내용을 짚음.</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-layout="compare" aria-labelledby="t10" hidden>
+  <h1 id="t10">도구가 있어야 매번 같은 근거</h1>
   <div class="content">
     <div class="compare">
       <div class="before">
@@ -296,9 +346,9 @@ button:disabled { opacity: .45; cursor: default; }
   <aside class="notes">요즘 AI는 도구가 없어도 웹검색으로 출처를 붙여 옴. 문제는 재현성 — 같은 질문에도 실행마다 다른 자료(WHO 추정 판, World Bank, 뉴스 기사)와 다른 기준 연도를 가져올 수 있어, AI가 어떤 수치를 골라 어떻게 썼는지 매번 다시 검증해야 함. 도구는 조회할 데이터와 기준을 고정해 같은 질문에 같은 근거를 돌려줌. 둘째, 인증이 필요한 데이터(API 키, 기관 내부 DB)는 AI가 스스로 열 수 없음 — 키를 발급받아 도구로 연결하는 일은 사람 몫. 오늘 쓰는 ODA Intelligence는 공개 게이트웨이라 수강생은 키 없이 사용.</aside>
 </section>
 
-<!-- 8 -->
-<section class="slide" data-layout="exercise" aria-labelledby="t8" hidden>
-  <h1 id="t8">실습 1 · 도구 없는 답과 도구 있는 답 비교</h1>
+<!-- 11 -->
+<section class="slide" data-layout="exercise" aria-labelledby="t11" hidden>
+  <h1 id="t11">실습 1 · 도구 없는 답과 도구 있는 답 비교</h1>
   <div class="content">
     <ol class="steps">
       <li>보고서 [표8]의 수치 2개 선택</li>
@@ -312,43 +362,51 @@ button:disabled { opacity: .45; cursor: default; }
   <aside class="notes">Codex 점검에서 끔은 웹 1회, 켬은 ODA 1회, 각 30~40초(codex-class.sh, 기록용).</aside>
 </section>
 
-<!-- 9 -->
-<section class="slide" data-layout="table" aria-labelledby="t9" hidden>
-  <h1 id="t9">무엇과, 어느 방향으로 대조하나</h1>
+<!-- 12 간지 3 -->
+<section class="slide" data-layout="section" aria-labelledby="s3" hidden>
+  <div class="content"><h1 id="s3" class="section-title"><span class="section-no">3</span>검증 프레임과 공식 데이터 대조</h1></div>
+  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes"></aside>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-layout="table" aria-labelledby="t13" hidden>
+  <h1 id="t13">무엇과, 어느 방향으로 대조하나</h1>
   <div class="content">
     <div class="table-wrap">
-      <table aria-labelledby="t9">
-        <colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup>
+      <table aria-labelledby="t13">
+        <colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
         <thead><tr><th scope="col"></th><th scope="col">종적: 같은 사업의 과거·현재·미래</th><th scope="col">횡적: 같은 시기 타 기관 사업</th></tr></thead>
         <tbody>
-          <tr><th scope="row">정량: 공식 데이터와 대조</th><td>사업 데이터 (CSV)</td><td>국제 데이터 (WHO·World Bank·OECD·IATI)</td></tr>
-          <tr><th scope="row">정성: 기준 문서와 대조</th><td>LLM 위키</td><td>에이전틱 브라우저</td></tr>
+          <tr><th scope="row">정량: 수치 대조</th><td>사업 데이터 (CSV)<small>실습 4</small></td><td>국제 데이터 (WHO·World Bank·OECD·IATI)<small>실습 2</small></td></tr>
+          <tr><th scope="row">정성: 서술 대조</th><td>LLM 위키<small>실습 3</small></td><td>에이전틱 브라우저<small>영상</small></td></tr>
         </tbody>
       </table>
     </div>
     <p class="bottom-note">모든 칸의 전제: 표 구조를 보존한 파싱</p>
   </div>
-  <footer><span>OECD DAC 일관성 기준(내적·외적) · WHO 데이터 품질 점검(내적·외적 일관성)</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">강사가 실무용으로 묶은 프레임(표준으로 확립된 2×2는 아님). 종적은 데이터 품질 점검의 '시계열 일관성'과 DAC의 '내적 일관성', 횡적은 '외적 일관성'에 해당. 정량·정성을 함께 쓰는 것은 삼각검증. 남은 시간은 이 네 칸을 하나씩 도는 순서. 정량·정성·종적은 실습, 횡적은 영상. 출처: OECD DAC, Applying Evaluation Criteria Thoughtfully (2021); WHO, Data Quality Review 모듈 1~2.</aside>
+  <footer><span>OECD DAC, <a href="https://www.oecd.org/en/publications/better-criteria-for-better-evaluation_15a9c26b-en.html">Better Criteria for Better Evaluation</a> (2019) 8쪽 · WHO, <a href="https://cdn.who.int/media/docs/default-source/data-quality-pages/2021_dqa_module-1-framework-and-metrics-19-04-21.pdf">Data Quality Review Module 1</a> (2017, 2020 개정) 18–19쪽</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">강사가 실무용으로 묶은 프레임(표준으로 확립된 2×2는 아님). OECD DAC의 정합성(coherence)은 내부(같은 기관의 다른 사업) / 외부(같은 맥락 다른 행위자 사업)로 나뉨 → 종적 / 횡적. WHO 데이터 품질 점검의 내적 일관성(같은 지표의 시점 간·관련 지표 간)과 외부 비교(설문조사 등 다른 자료원) → 정량의 종적 / 횡적. 정량·정성을 함께 쓰는 것은 삼각검증. 남은 시간은 이 네 칸을 하나씩 도는 순서: 섹션 3은 국제 데이터, 섹션 4는 나머지 세 칸. OECD 문서는 실습 키트 자료/OECD_DAC_평가기준_2019.pdf에 있음. WHO 문서는 PDF 26~27쪽(인쇄 18~19쪽).</aside>
 </section>
 
-<!-- 10 -->
-<section class="slide" data-layout="concept" aria-labelledby="t10" hidden>
-  <h1 id="t10">수치는 생성 대신 조회</h1>
+<!-- 14 -->
+<section class="slide" data-layout="concept" aria-labelledby="t14" hidden>
+  <h1 id="t14">수치는 생성 대신 조회</h1>
   <div class="content">
     <p class="key-message long">AI + 공식 데이터 = 출처가 남는 수치</p>
     <ul class="points">
-      <li>WHO·World Bank·OECD·IATI: 무료 공개 데이터</li>
-      <li>도구로 연결 시 AI가 직접 조회</li>
+      <li>오늘 도구: ODA Intelligence</li>
+      <li>오늘 실습용, 장기 제공 서비스 아님</li>
+      <li>실무: 필요한 데이터 조회 도구를 직접 구축</li>
     </ul>
   </div>
-  <footer><span>데이터 조회 도구: ODA Intelligence</span><span class="right"><button class="play" type="button" data-video="V3">V3</button><span class="pg"></span></span></footer>
-  <aside class="notes">오늘 쓰는 데이터 조회 도구는 ODA Intelligence. 기술적으로는 MCP 서버. Claude는 플러그인으로, Codex는 플러그인과 주소 등록으로, Antigravity는 설정 파일에 주소를 넣어 연결.</aside>
+  <footer><span><a href="https://github.com/amnotyoung/oda-intelligence-plugin">github.com/amnotyoung/oda-intelligence-plugin</a></span><span class="right"><button class="play" type="button" data-video="V3">V3</button><span class="pg"></span></span></footer>
+  <aside class="notes">ODA Intelligence는 오늘 실습해 보라고 가져온 도구이고 장기적으로 제공하는 서비스가 아님. 실무에서는 각자 필요한 데이터를 이런 도구로 만들어 써야 함(30장). 플러그인 저장소는 만드는 방법의 예시로 참고. 연결 데이터: WHO GHO·World Bank·OECD CRS·IATI·한국 ODA 사업·KOICA 규정. 기술적으로는 MCP 서버. Claude는 플러그인으로, Codex는 플러그인과 주소 등록으로, Antigravity는 설정 파일에 주소를 넣어 연결.</aside>
 </section>
 
-<!-- 11 -->
-<section class="slide" data-layout="exercise" aria-labelledby="t11" hidden>
-  <h1 id="t11">실습 2 · 보고서 수치 전수 대조</h1>
+<!-- 15 -->
+<section class="slide" data-layout="exercise" aria-labelledby="t15" hidden>
+  <h1 id="t15">실습 2 · 보고서 수치 전수 대조</h1>
   <div class="content">
     <ol class="steps">
       <li>"모든 수치를 공식 데이터와 대조해 표로" 요청</li>
@@ -358,41 +416,57 @@ button:disabled { opacity: .45; cursor: default; }
     <p class="completion"><span>완료 결과</span>수치 대조표 1개</p>
   </div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">추가 과제로 타 공여기관 현황 서술을 IATI로 확인. 실습 폴더에서는 AI가 자료/의 DHS·WHO 문서를 먼저 쓰고 공식 데이터 조회로 보완함(점검 시 #1 일치 판정, #6 출처 표기 차이 발견, 약 1분 30초). 도구 범위 밖 지표는 확인 불가로 남음. Antigravity는 약 12분, Codex는 약 9분 → 요청 후 12장 설명을 먼저 진행.</aside>
+  <aside class="notes">추가 과제로 타 공여기관 현황 서술을 IATI로 확인. 실습 폴더에서는 AI가 자료/의 DHS·WHO 문서를 먼저 쓰고 공식 데이터 조회로 보완함(점검 시 #1 일치 판정, #6 출처 표기 차이 발견, 약 1분 30초). 도구 범위 밖 지표는 확인 불가로 남음. Antigravity는 약 12분, Codex는 약 9분 → 요청 후 16장 설명을 먼저 진행.</aside>
 </section>
 
-<!-- 12 -->
-<section class="slide" data-layout="data" aria-labelledby="t12" hidden>
-  <h1 id="t12">공식 데이터도 범위·시점 확인</h1>
+<!-- 16 -->
+<section class="slide" data-layout="data" aria-labelledby="t16" hidden>
+  <h1 id="t16">같은 WHO 추정도 판마다 다름</h1>
   <div class="content">
-    <div class="keynum-row">
-      <span class="keynum">192</span>
-      <span class="keynum-label">동티모르 모성사망비<br>출생아 10만 명당 · 2023 · WHO 추정</span>
-    </div>
-    <svg class="range-chart" viewBox="0 0 1152 140" role="img" aria-label="불확실성 범위 125~288 안에 2023 추정치 192와 보고서 값 142가 모두 위치">
-      <line x1="0" y1="72" x2="1152" y2="72" stroke="#d9dfda" stroke-width="2"/>
-      <line x1="0" y1="64" x2="0" y2="80" stroke="#566151" stroke-width="2"/>
-      <line x1="1151" y1="64" x2="1151" y2="80" stroke="#566151" stroke-width="2"/>
-      <rect x="480" y="64" width="626" height="16" fill="#e8ece7" stroke="#101d14" stroke-width="1"/>
-      <text x="480" y="48" text-anchor="middle" font-size="20" fill="#566151">125</text>
-      <text x="1106" y="48" text-anchor="middle" font-size="20" fill="#566151">288</text>
-      <rect x="728" y="63" width="18" height="18" fill="#a1b61c" stroke="#101d14" stroke-width="1.5"/>
-      <text x="737" y="44" text-anchor="middle" font-size="26" font-weight="700" fill="#101d14">192</text>
-      <line x1="545" y1="56" x2="545" y2="90" stroke="#101d14" stroke-width="3"/>
-      <text x="545" y="124" text-anchor="middle" font-size="22" fill="#101d14">보고서 142 (WHO, 2017)</text>
-      <text x="880" y="124" text-anchor="middle" font-size="20" fill="#566151">불확실성 범위</text>
-      <text x="0" y="124" font-size="20" fill="#566151">0</text>
-      <text x="1152" y="124" text-anchor="end" font-size="20" fill="#566151">300</text>
+    <p class="keynum-label">동티모르 모성사망비 · 출생아 10만 명당 · 점추정과 불확실성 범위</p>
+    <svg class="range-chart" viewBox="0 0 1152 300" role="img" aria-label="2000–2017판 2017년 142(102~192), 2000–2020판 2020년 204(147~283), WHO GHO 현재값 2023년 192(125~288)">
+      <g stroke="#eef1ee" stroke-width="1">
+        <line x1="330" y1="16" x2="330" y2="262"/><line x1="603" y1="16" x2="603" y2="262"/><line x1="877" y1="16" x2="877" y2="262"/><line x1="1150" y1="16" x2="1150" y2="262"/>
+      </g>
+      <line x1="330" y1="262" x2="1150" y2="262" stroke="#566151" stroke-width="1.5"/>
+      <g font-size="19" fill="#566151" text-anchor="middle">
+        <text x="330" y="290">0</text><text x="603" y="290">100</text><text x="877" y="290">200</text><text x="1150" y="290" text-anchor="end">300</text>
+      </g>
+      <!-- 2000–2017판: 142 (102~192) -->
+      <text x="0" y="56" font-size="22" font-weight="600" fill="#101d14">2000–2017판 · 2017년</text>
+      <text x="0" y="82" font-size="19" fill="#566151">2019 발간 · 보고서 인용값</text>
+      <rect x="609" y="53" width="246" height="14" fill="#e8ece7" stroke="#101d14" stroke-width="1"/>
+      <rect x="709" y="51" width="18" height="18" fill="#a1b61c" stroke="#101d14" stroke-width="1.5"/>
+      <text x="718" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#101d14">142 (102~192)</text>
+      <!-- 2000–2020판: 204 (147~283) -->
+      <text x="0" y="136" font-size="22" font-weight="600" fill="#101d14">2000–2020판 · 2020년</text>
+      <text x="0" y="162" font-size="19" fill="#566151">2023-02 발간</text>
+      <rect x="732" y="133" width="372" height="14" fill="#e8ece7" stroke="#101d14" stroke-width="1"/>
+      <rect x="880" y="132" width="16" height="16" fill="#101d14"/>
+      <text x="888" y="120" text-anchor="middle" font-size="22" font-weight="700" fill="#101d14">204 (147~283)</text>
+      <!-- GHO 현재: 192 (125~288) -->
+      <text x="0" y="216" font-size="22" font-weight="600" fill="#101d14">WHO GHO 현재값 · 2023년</text>
+      <text x="0" y="242" font-size="19" fill="#566151">2026-11 조회</text>
+      <rect x="672" y="213" width="446" height="14" fill="#e8ece7" stroke="#101d14" stroke-width="1"/>
+      <rect x="847" y="212" width="16" height="16" fill="#101d14"/>
+      <text x="855" y="200" text-anchor="middle" font-size="22" font-weight="700" fill="#101d14">192 (125~288)</text>
     </svg>
-    <p class="bottom-note">데이터 없음 ≠ 문제 없음</p>
+    <p class="bottom-note">판정: 틀린 값 아님 → 추정판·연도 미기재, 설명 필요</p>
   </div>
-  <footer><span>WHO GHO (ODA Intelligence 조회, 2026-11-07)</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">도구 응답에 오래된 데이터는 stale, 결측은 missing_is_zero: false로 표시됨. 보고서가 2023년 작성이므로 당시 최신값과 현재 최신값을 구분해 판정. 확인 결과: 142는 작성 당시 최신판(WHO 2000–2017판, 2019) 값과 일치(범위 102~192). 2000–2020판은 2023-02-22 발간으로 보고서와 같은 달. 따라서 "틀린 값"이 아니라 "추정판·연도 미기재 → 설명 필요". 실습 2에서 AI도 자료/의 WHO 보고서로 같은 결론을 냄.</aside>
+  <footer><span>WHO 모성사망 추정 2000–2017판 p.91 · 2000–2020판 p.86 · WHO GHO (ODA Intelligence 조회, 2026-11-07)</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">보고서([표8], p.29)는 "142 (WHO, 2017)"만 적음. 142는 작성 당시 최신판(2000–2017판, 2019 발간)의 2017년 값과 일치. 2000–2020판은 2023-02-22 발간으로 보고서(2023.2)와 같은 달이라 반영하기 어려웠을 수 있음. 현재 WHO GHO 값은 192(2023년). 따라서 "틀린 값"이 아니라 "추정판·연도 미기재 → 설명 필요". 판마다 과거 연도 값도 다시 추정되므로 다른 판의 값을 한 줄에 놓고 비교하면 안 됨. 불확실성 범위가 넓다는 점도 함께 볼 것. 도구 응답에 오래된 데이터는 stale, 결측은 missing_is_zero: false로 표시됨 — 데이터 없음 ≠ 문제 없음. 실습 2에서 AI도 자료/의 WHO 보고서로 같은 결론을 냄.</aside>
 </section>
 
-<!-- 13 -->
-<section class="slide" data-layout="compare" aria-labelledby="t13" hidden>
-  <h1 id="t13">LLM 위키 — 문서 관계를 미리 정의</h1>
+<!-- 17 간지 4 -->
+<section class="slide" data-layout="section" aria-labelledby="s4" hidden>
+  <div class="content"><h1 id="s4" class="section-title"><span class="section-no">4</span>선행 사업·타 기관 대조</h1></div>
+  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">휴식 시간 동안 이 장을 띄워 둠.</aside>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-layout="compare" aria-labelledby="t18" hidden>
+  <h1 id="t18">LLM 위키 — 문서 관계를 미리 정의</h1>
   <div class="content compare">
     <div class="before">
       <h2>위키 없음</h2>
@@ -414,9 +488,9 @@ button:disabled { opacity: .45; cursor: default; }
   <aside class="notes">LLM 위키는 AI가 참고문서를 미리 읽고 주제별 페이지와 페이지 간 관계(어느 교훈이 어느 제언에서 왔는지, 어느 기준이 어느 지표에 적용되는지)를 정의해 둔 폴더. 반복 작업마다 관계를 제각각 해석하지 않게 하고, 매번 원문을 처음부터 읽는 단계를 줄여 빠름. 위키는 강사가 미리 만들어 배포. 실측: 위키 없음 427·376초, 있음 321·285초. 두 문서·쪽을 질문에 다 적은 좁은 질문에서는 차이 없음 — 위키의 이득은 문서가 많고 어디를 봐야 할지 모를 때. 위키에는 판정을 넣지 않으므로 AI는 위키로 위치를 찾고 원문에서 확인함(스킬 원칙 6).</aside>
 </section>
 
-<!-- 14 -->
-<section class="slide" data-layout="exercise" aria-labelledby="t14" hidden>
-  <h1 id="t14">실습 3 · LLM 위키로 정합성 검토</h1>
+<!-- 19 -->
+<section class="slide" data-layout="exercise" aria-labelledby="t19" hidden>
+  <h1 id="t19">실습 3 · LLM 위키로 정합성 검토</h1>
   <div class="content">
     <ol class="steps">
       <li>배포한 <code>wiki</code> 폴더 열기</li>
@@ -429,30 +503,31 @@ button:disabled { opacity: .45; cursor: default; }
   <aside class="notes">Codex는 점검 때 원래 문장으로 실행한 2회 모두 딜리 p.58 기자재 교훈을 "일치"로 봄(#11을 놓침). Codex 수강생에게는 3단계에서 이 항목을 대조하게 함.</aside>
 </section>
 
-<!-- 15 -->
-<section class="slide" data-layout="table" aria-labelledby="t15" hidden>
-  <h1 id="t15">선행 보고서 안의 같은 지표, 다른 값</h1>
+<!-- 20 -->
+<section class="slide" data-layout="table" aria-labelledby="t20" hidden>
+  <h1 id="t20">선행 보고서 안에서 어긋나는 수치</h1>
   <div class="content">
     <div class="table-wrap">
-      <table aria-labelledby="t15">
-        <colgroup><col style="width:36%"><col style="width:32%"><col style="width:32%"></colgroup>
-        <thead><tr><th scope="col">항목</th><th scope="col">값 A</th><th scope="col">값 B</th></tr></thead>
+      <table aria-labelledby="t20">
+        <colgroup><col style="width:38%"><col style="width:22%"><col style="width:40%"></colgroup>
+        <thead><tr><th scope="col">항목</th><th scope="col">값 (쪽)</th><th scope="col">어긋나는 점</th></tr></thead>
         <tbody>
-          <tr><td>숙련인력 조력분만율 기초선</td><td>48.10 <small>p.19 · 2016 기초선</small></td><td>42.00% <small>p.27 요약표</small></td></tr>
-          <tr><td>산전관리율(4회 이상) 기초선</td><td>44.20 <small>p.19 · K4</small></td><td>27.20% <small>p.27</small></td></tr>
-          <tr><td>중간선 35.50%</td><td>조력분만율 <small>p.27</small></td><td>시설분만율 <small>p.27 · 같은 값</small></td></tr>
-          <tr><td>산전관리율(1회 이상) 2019</td><td>111% <small>p.34 · 아이나로 주 보건통계</small></td><td>비율 100% 초과</td></tr>
+          <tr><td>숙련인력 조력분만율 기초선</td><td>48.10 (p.19)</td><td>p.27 요약표는 42.00%</td></tr>
+          <tr><td>산전관리율(4회 이상) 기초선</td><td>44.20 (p.19)</td><td>p.27은 27.20%</td></tr>
+          <tr><td>중간선 (p.27)</td><td>35.50%</td><td>조력분만율·시설분만율이 같은 값</td></tr>
+          <tr><td>산전관리율(1회 이상) 2019</td><td>111% (p.34)</td><td>비율이 100% 초과</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="bottom-note">판정: '오류'보다 '설명 필요'부터</p>
   </div>
   <footer><span>아이나로 종료평가보고서 PDF 19·27·34쪽</span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">일부러 심은 오류가 아닌 실제 보고서 내용. 측정 범위·시점이 달랐을 가능성도 있으므로 "오류"가 아니라 "설명 필요"로 판정하는 것이 감수자의 태도. 후속 사업 예비조사가 이 중 어느 값을 기준으로 삼았는지가 종적 검증의 질문.</aside>
 </section>
 
-<!-- 16 -->
-<section class="slide" data-layout="compare" aria-labelledby="t16" hidden>
-  <h1 id="t16">CSV로 시작, 쌓이고 공유되면 DB</h1>
+<!-- 21 -->
+<section class="slide" data-layout="compare" aria-labelledby="t21" hidden>
+  <h1 id="t21">CSV로 시작, 쌓이고 공유되면 DB</h1>
   <div class="content compare">
     <div class="before">
       <h2>CSV·엑셀 (오늘)</h2>
@@ -472,12 +547,12 @@ button:disabled { opacity: .45; cursor: default; }
     </div>
   </div>
   <footer><span></span><span class="right"><button class="play" type="button" data-video="V5">V5</button><span class="pg"></span></span></footer>
-  <aside class="notes">유효성 검사·수식은 엑셀도 되므로 기능 비교로는 차이가 안 보임. 차이는 과정 기록·규모·공유에서 생김. ⓪ 과정 기록: 엑셀에서 필터·피벗·복사로 뽑은 값은 어떻게 나왔는지 남지 않음. 쿼리는 어떤 표에서 어떤 조건으로 어떻게 계산했는지가 텍스트로 남아 다시 실행하고, 남이 검토하고, git으로 버전 관리할 수 있음(22장). 원칙은 "과정을 코드로 남기기" — CSV를 쓰더라도 AI가 짠 분석 코드를 파일로 저장하면 같은 효과. ① 누적: "KOICA 모자보건 사업 전체에서 기초선과 종료선이 어긋난 사업" 같은 질문은 수백 개 보고서의 수치가 한곳에 쌓여 있어야 답할 수 있음 — 강사가 만든 KOICA 평가보고서 329건 SQLite가 그 예. ② 원본 하나: 엑셀은 사람마다 사본이 생기고 어느 것이 최신인지 모름. ③ 도구화: DB는 AI와 동료가 질의하는 도구로 연결할 수 있음 — ODA Intelligence도 데이터 저장소를 AI가 호출할 수 있게 열어 둔 것. Supabase 같은 클라우드 DB는 만들자마자 조회용 API가 생김. 오늘 배포한 심화/project.db는 같은 데이터를 SQLite로 담은 것. 클라우드 DB는 개인정보·비공개 자료 업로드 기준을 먼저 정할 것.</aside>
+  <aside class="notes">유효성 검사·수식은 엑셀도 되므로 기능 비교로는 차이가 안 보임. 차이는 과정 기록·규모·공유에서 생김. ⓪ 과정 기록: 엑셀에서 필터·피벗·복사로 뽑은 값은 어떻게 나왔는지 남지 않음. 쿼리는 어떤 표에서 어떤 조건으로 어떻게 계산했는지가 텍스트로 남아 다시 실행하고, 남이 검토하고, git으로 버전 관리할 수 있음(28장). 원칙은 "과정을 코드로 남기기" — CSV를 쓰더라도 AI가 짠 분석 코드를 파일로 저장하면 같은 효과. ① 누적: "KOICA 모자보건 사업 전체에서 기초선과 종료선이 어긋난 사업" 같은 질문은 수백 개 보고서의 수치가 한곳에 쌓여 있어야 답할 수 있음 — 강사가 만든 KOICA 평가보고서 329건 SQLite가 그 예. ② 원본 하나: 엑셀은 사람마다 사본이 생기고 어느 것이 최신인지 모름. ③ 도구화: DB는 AI와 동료가 질의하는 도구로 연결할 수 있음 — ODA Intelligence도 데이터 저장소를 AI가 호출할 수 있게 열어 둔 것. Supabase 같은 클라우드 DB는 만들자마자 조회용 API가 생김. 오늘 배포한 심화/project.db는 같은 데이터를 SQLite로 담은 것. 클라우드 DB는 개인정보·비공개 자료 업로드 기준을 먼저 정할 것.</aside>
 </section>
 
-<!-- 17 -->
-<section class="slide" data-layout="exercise" aria-labelledby="t17" hidden>
-  <h1 id="t17">실습 4 · 실제 사업 데이터의 내적 일관성 점검</h1>
+<!-- 22 -->
+<section class="slide" data-layout="exercise" aria-labelledby="t22" hidden>
+  <h1 id="t22">실습 4 · 실제 사업 데이터의 내적 일관성 점검</h1>
   <div class="content">
     <ol class="steps">
       <li>"<code>데이터_설명.md</code>를 읽고 데이터 구조 요약" 요청</li>
@@ -491,9 +566,9 @@ button:disabled { opacity: .45; cursor: default; }
   <aside class="notes">모두 실제 KOICA 보고서의 문제 — 딜리 2022 합계 행이 비율의 단순평균(ANC1 113.4% vs 재계산 108.9%), 철분제 열 = ANC4 열, 조력분만 = 가정+시설분만, 아이나로 조력분만율 기초선·종료선이 표마다 다름(48.10 vs 42.00, 75.90 vs 63.00), ANC1 111%. 판정은 "오류"보다 "설명 필요"부터. 가상 월별 실적(monthly_service_가상.csv)은 추가 과제에서만 사용하고, 가상임을 반드시 밝힐 것. 정답은 근거_DB_정답지.md.</aside>
 </section>
 
-<!-- 18 -->
-<section class="slide" data-layout="concept" aria-labelledby="t18" hidden>
-  <h1 id="t18">같은 시기 타 기관 사업과 비교</h1>
+<!-- 23 -->
+<section class="slide" data-layout="concept" aria-labelledby="t23" hidden>
+  <h1 id="t23">같은 시기 타 기관 사업과 비교</h1>
   <div class="content">
     <ul class="points">
       <li><b>에이전틱 브라우저</b>: 유사사업 문서 탐색·비교표 작성</li>
@@ -504,16 +579,23 @@ button:disabled { opacity: .45; cursor: default; }
   <aside class="notes">영상만. 에이전틱 브라우저는 Aside 등. 오늘 실습 문서도 Aside로 찾았음. 수강생은 수업 후 과제로 시도.</aside>
 </section>
 
-<!-- 19 -->
-<section class="slide" data-layout="table" aria-labelledby="t19" hidden>
-  <h1 id="t19">구슬 서 말도 꿰어야 보배</h1>
+<!-- 24 간지 5 -->
+<section class="slide" data-layout="section" aria-labelledby="s5" hidden>
+  <div class="content"><h1 id="s5" class="section-title"><span class="section-no">5</span>스킬로 역검증, git으로 관리</h1></div>
+  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes"></aside>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-layout="table" aria-labelledby="t25" hidden>
+  <h1 id="t25">구슬 서 말도 꿰어야 보배</h1>
   <div class="content">
     <div class="table-wrap">
-      <table aria-labelledby="t19">
-        <colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup>
+      <table aria-labelledby="t25">
+        <colgroup><col style="width:28%"><col style="width:32%"><col style="width:40%"></colgroup>
         <thead><tr><th scope="col">같은 요청 2회</th><th scope="col">"검증해줘"만</th><th scope="col" class="focus">스킬 + AGENTS.md</th></tr></thead>
         <tbody>
-          <tr><td>점검 범위</td><td>표 수치만 (스스로 좁힘)</td><td>7개 축</td></tr>
+          <tr><td>점검 범위</td><td>표 수치만 (스스로 좁힘)</td><td>7개 항목 (프레임 4칸 + 내부 수치·논리·평가기준)</td></tr>
           <tr><td>공식 데이터 조회</td><td>0회</td><td>매번</td></tr>
           <tr><td>판정·심각도</td><td>없음</td><td>같은 표</td></tr>
           <tr><td>검증거리 10건 중</td><td>5건·3건 (공통 3)</td><td>7건·7건 (공통 6)</td></tr>
@@ -524,12 +606,12 @@ button:disabled { opacity: .45; cursor: default; }
     <p class="bottom-note">스킬 = 기준 (어디서나 같음) · AGENTS.md = 이 폴더의 자원 (사업마다 교체)</p>
   </div>
   <footer><span>Claude Code 실험, 2026-11-08, 조건별 2회</span><span class="right"><button class="play" type="button" data-video="V7">V7</button><span class="pg"></span></span></footer>
-  <aside class="notes">도구를 아무리 만들어도 AI는 연결돼 있고 존재를 아는 것만, 그때그때 다르게 씀. 스킬과 안내 파일이 도구를 꿰어 사용자가 기대한 방식으로 매번 같게 쓰게 함 — 6장 "스킬 = 수행의 표준화"의 실제. 스킬에는 도구 이름·호출 순서 없이 기준과 근거 우선순위만, AGENTS.md에는 이 폴더에 무엇이 있는지만. AGENTS.md는 Claude Code·Codex·Antigravity가 대화 시작 때 자동으로 읽음. 안내 없이도 AI는 데이터를 찾아 쓰지만 '검증'을 표 수치 재계산으로 좁혀 이해함 — 차이는 '찾느냐'가 아니라 '매번 같은 범위·같은 근거·같은 형식으로 하느냐'. 도구가 연결돼 있어도 스킬이 시키지 않으면 조회하지 않음: CRS 코드 12220 라벨 오기(p.6, 공식 코드표상 12230이 기초 의료 설비)는 공식 코드표를 조회한 쪽만 찾음. 강사가 놓친 실제 오류를 AI가 찾은 사례 2건(#7 원화 환산, #8 CRS 코드). external_ref.csv의 저장값 때문에 Codex가 공식 데이터를 다시 조회하지 않던 문제는 AGENTS.md에 "현재 값은 도구로 조회, 이 파일은 기록" 한 줄로 해소.</aside>
+  <aside class="notes">도구를 아무리 만들어도 AI는 연결돼 있고 존재를 아는 것만, 그때그때 다르게 씀. 스킬과 안내 파일이 도구를 꿰어 사용자가 기대한 방식으로 매번 같게 쓰게 함 — 9장 "스킬 = 수행의 표준화"의 실제. 스킬에는 도구 이름·호출 순서 없이 기준과 근거 우선순위만, AGENTS.md에는 이 폴더에 무엇이 있는지만. AGENTS.md는 Claude Code·Codex·Antigravity가 대화 시작 때 자동으로 읽음. 안내 없이도 AI는 데이터를 찾아 쓰지만 '검증'을 표 수치 재계산으로 좁혀 이해함 — 차이는 '찾느냐'가 아니라 '매번 같은 범위·같은 근거·같은 형식으로 하느냐'. 도구가 연결돼 있어도 스킬이 시키지 않으면 조회하지 않음: CRS 코드 12220 라벨 오기(p.6, 공식 코드표상 12230이 기초 의료 설비)는 공식 코드표를 조회한 쪽만 찾음. 강사가 놓친 실제 오류를 AI가 찾은 사례 2건(#7 원화 환산, #8 CRS 코드). 검증거리 10건 = 예비조사 #1~#7 + 사업 데이터 A7~A9. 7개 항목은 스킬 파일의 점검 항목 표(정량·횡적, 정량·종적, 정량·내부, 정성·종적, 정성·횡적, 논리, 기준). external_ref.csv의 저장값 때문에 Codex가 공식 데이터를 다시 조회하지 않던 문제는 AGENTS.md에 "현재 값은 도구로 조회, 이 파일은 기록" 한 줄로 해소.</aside>
 </section>
 
-<!-- 20 -->
-<section class="slide" data-layout="exercise" aria-labelledby="t20" hidden>
-  <h1 id="t20">실습 5 · 스킬로 보고서 역검증</h1>
+<!-- 26 -->
+<section class="slide" data-layout="exercise" aria-labelledby="t26" hidden>
+  <h1 id="t26">실습 5 · 스킬로 보고서 역검증</h1>
   <div class="content">
     <ol class="steps">
       <li>"보고서 검증해줘" 요청 (스킬 언급 없이)</li>
@@ -539,15 +621,15 @@ button:disabled { opacity: .45; cursor: default; }
     <p class="completion"><span>완료 결과</span>근거가 붙은 지적사항 목록</p>
   </div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">AGENTS.md가 스킬로 안내함. 실행에 4~5분 걸림 → 요청을 넣고 21장 설명을 먼저 진행한 뒤 결과 확인. 지적 20건 안팎, 판정·심각도 표. 실행마다 지적 일부가 달라짐(CRS 코드 오기는 3회 중 2회). Antigravity는 약 12분이라 수업 중 완료되지 않음 → 진행 과정만 보고 강사가 미리 실행한 결과로 이어서 설명. 대화가 길어지면 자동 요약 단계에서 개인 사용 한도에 걸릴 수 있음. Codex는 약 6분, 지적 21건, 공식 데이터 4~6회 조회. #11(p.58 기자재 교훈)은 놓침 → 21장 사례로.</aside>
+  <aside class="notes">AGENTS.md가 스킬로 안내함. 실행에 4~5분 걸림 → 요청을 넣고 27장 설명을 먼저 진행한 뒤 결과 확인. 지적 20건 안팎, 판정·심각도 표. 실행마다 지적 일부가 달라짐(CRS 코드 오기는 3회 중 2회). Antigravity는 약 12분이라 수업 중 완료되지 않음 → 진행 과정만 보고 강사가 미리 실행한 결과로 이어서 설명. 대화가 길어지면 자동 요약 단계에서 개인 사용 한도에 걸릴 수 있음. Codex는 약 6분, 지적 21건, 공식 데이터 4~6회 조회. #11(p.58 기자재 교훈)은 놓침 → 27장 사례로.</aside>
 </section>
 
-<!-- 21 -->
-<section class="slide" data-layout="table" aria-labelledby="t21" hidden>
-  <h1 id="t21">AI 지적사항의 3가지 처리</h1>
+<!-- 27 -->
+<section class="slide" data-layout="table" aria-labelledby="t27" hidden>
+  <h1 id="t27">AI 지적사항의 3가지 처리</h1>
   <div class="content">
     <div class="table-wrap">
-      <table aria-labelledby="t21">
+      <table aria-labelledby="t27">
         <colgroup><col style="width:18%"><col style="width:30%"><col style="width:24%"><col style="width:28%"></colgroup>
         <thead><tr><th scope="col">처리</th><th scope="col">조건</th><th scope="col">기획자 행동</th><th scope="col">스킬 반영</th></tr></thead>
         <tbody>
@@ -562,9 +644,9 @@ button:disabled { opacity: .45; cursor: default; }
   <aside class="notes">평가 결과도 환각 가능. 놓침도 생김: 같은 스킬·같은 문장으로 Codex는 딜리 인구 대조와 #11을 놓침(점검 2회 모두) → AI 지적사항 표에 없는 것도 사람이 확인해야 하고, 놓친 항목은 "추가 확인"으로 스킬의 확인 방법에 반영. 기각·추가 확인이 나올 때마다 스킬이 고쳐짐 = 스킬 버전 업. 버전이 쌓이면 무엇을 왜 바꿨는지 관리할 도구가 필요 → 다음 장 git.</aside>
 </section>
 
-<!-- 22 -->
-<section class="slide" data-layout="concept" aria-labelledby="t22" hidden>
-  <h1 id="t22">스킬 버전 관리는 git으로</h1>
+<!-- 28 -->
+<section class="slide" data-layout="concept" aria-labelledby="t28" hidden>
+  <h1 id="t28">스킬 버전 관리는 git으로</h1>
   <div class="content">
     <p class="key-message long">git = 무엇을, 언제, 왜 바꿨는지 기록하는 도구</p>
     <ul class="points">
@@ -574,12 +656,12 @@ button:disabled { opacity: .45; cursor: default; }
     </ul>
   </div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">21장의 지적사항 처리가 곧 스킬 버전 업. 문서의 "최종_진짜최종_수정3.hwp" 문제를 해결하는 도구. 스킬·위키·CSV 같은 검증 도구는 텍스트 파일이라 git과 잘 맞음. GitHub는 git 이력을 온라인에 두고 공유하는 서비스(선택).</aside>
+  <aside class="notes">27장의 지적사항 처리가 곧 스킬 버전 업. 문서의 "최종_진짜최종_수정3.hwp" 문제를 해결하는 도구. 스킬·위키·CSV 같은 검증 도구는 텍스트 파일이라 git과 잘 맞음. GitHub는 git 이력을 온라인에 두고 공유하는 서비스(선택).</aside>
 </section>
 
-<!-- 23 -->
-<section class="slide" data-layout="process" aria-labelledby="t23" hidden>
-  <h1 id="t23">검증 도구는 쓰면서 다듬음</h1>
+<!-- 29 -->
+<section class="slide" data-layout="process" aria-labelledby="t29" hidden>
+  <h1 id="t29">검증 도구는 쓰면서 다듬음</h1>
   <div class="content">
     <ol class="process">
       <li><h2>사용</h2><p><span>실제 보고서 검증</span></p></li>
@@ -596,18 +678,19 @@ button:disabled { opacity: .45; cursor: default; }
   <aside class="notes">검증 도구는 한 번에 완성되지 않음. 기각한 지적사항, 놓친 오류가 다음 버전의 기준이 됨. git 이력이 있으면 어떤 수정이 결과를 좋게 또는 나쁘게 했는지 비교하고 되돌릴 수 있음. 영상: 출처가 다른 딜리 인구(센서스 324,269 vs 보건국 351,907)를 "불일치"로 잡던 스킬에 기준 1줄 추가 → 커밋 → 재실행 시 "설명 필요"로 바뀜(2026-11-08 점검에서 확인). 영상은 Claude Code로 녹화.</aside>
 </section>
 
-<!-- 24 -->
-<section class="slide" data-layout="closing" aria-labelledby="t24" hidden>
-  <h1 id="t24">현업 확인 작업 하나를 도구로</h1>
+<!-- 30 -->
+<section class="slide" data-layout="closing" aria-labelledby="t30" hidden>
+  <h1 id="t30">현업 확인 작업 하나를 도구로</h1>
   <div class="content">
     <ol class="steps">
       <li>반복되는 확인 작업 1개 선택</li>
       <li>필요한 데이터·문서를 파싱해 도구로 연결</li>
       <li>스킬·AGENTS.md로 꿰고, git으로 이력 관리</li>
     </ol>
+    <p class="bottom-note">오늘 데이터 조회 도구는 실습용 → 현업 도구는 직접 구축</p>
   </div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">실습 키트는 그대로 가져가 각 기관 문서로 교체해 사용. 스킬은 그대로, AGENTS.md만 자기 폴더에 맞게 고치면 됨. 만드는 것은 도구와 스킬, 조율은 AI.</aside>
+  <aside class="notes">ODA Intelligence는 장기 제공 서비스가 아님(14장). 오늘 써 본 방식 그대로 각 기관 데이터로 직접 만들어 쓰는 것이 이 강의의 결론. 실습 키트는 그대로 가져가 각 기관 문서로 교체해 사용. 스킬은 그대로, AGENTS.md만 자기 폴더에 맞게 고치면 됨. 만드는 것은 도구와 스킬, 조율은 AI.</aside>
 </section>
 
 <div id="player" hidden>
@@ -621,7 +704,7 @@ button:disabled { opacity: .45; cursor: default; }
 <aside id="notes-panel" aria-live="polite" hidden></aside>
 <nav id="controls" aria-label="슬라이드 이동">
   <button id="prev" type="button" aria-label="이전 슬라이드">이전</button>
-  <span id="counter" aria-live="polite">1 / 24</span>
+  <span id="counter" aria-live="polite">1 / 30</span>
   <button id="next" type="button" aria-label="다음 슬라이드">다음</button>
   <button id="notes-toggle" type="button" aria-pressed="false">노트</button>
   <button id="fullscreen" type="button">전체화면</button>

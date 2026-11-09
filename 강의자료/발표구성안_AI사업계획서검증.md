@@ -286,10 +286,11 @@ codex mcp list
   - 도구: 에이전트 능력의 확장
   - 스킬: 에이전트 수행의 표준화
   - 조율: 에이전트가 직접 (Claude·Codex)
-- 하단: 여러 기업 배포 비교에서 스킬을 쓰는 단일 에이전트가 서브에이전트 설계보다 품질이 나은 경우 다수, 비용·지연도 낮은 경우 많음
-- 출처: Anthropic, "Building agents: When to fold subagents into your main agent loop" (2026-10-22) · 요약: clauding.de
+- 하단: 에이전트 하나 + 스킬: 서브에이전트 설계보다 품질 우위가 잦고 비용·지연도 낮은 편 (원문: 여러 기업 배포 비교)
+- 출처: Anthropic, "When to fold subagents into your main agent loop" (2026-10-22) · 요약: clauding.de, Threads @geumverse_ai
   - 원문: https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop
   - 요약: https://clauding.de/en/posts/claude-platform-subagenten-hauptschleife/ (AI가 쓴 요약 기사이므로 원문을 먼저 표기)
+  - 한국어 요약: Threads @geumverse_ai https://www.threads.com/@geumverse_ai/post/De4JSrWE79D — "Agent를 잘 만들려면 전문 Subagent를 많이 붙여야 할까? Anthropic의 최근 답은 오히려 반대다", 한 에이전트 + 스킬 (강사가 와닿았던 글, 로그인 없이는 첫 문단만 보임)
 - 노트: Anthropic Applied AI 팀이 기업 배포를 비교한 결과, 라우터·플래너·분야별 서브에이전트를 주 에이전트로 합쳤을 때 나아진 경우가 많았음. 한 고객은 멀티에이전트 구조를 단일 에이전트 루프와 비교해 약 2배 빨랐음. 팀마다 에이전트를 하나씩 만들면 에이전트 구조가 조직도를 그대로 닮음(콘웨이 법칙). 원문의 구분이 오늘 실습 키트와 그대로 대응: 도구 = 조치를 하거나 실시간 데이터를 읽을 때(데이터 조회 도구·kordoc), 스킬 = 팀이 일하는 방식·기준(plan-review 스킬), 지식 베이스 = 가끔 필요한 참고자료(LLM 위키). 다만 원문도 서브에이전트가 검증·병렬 작업·권한 분리에는 여전히 유효하다고 함 — '에이전트 팀을 만들지 말라'가 아니라 '조직도대로 쪼개지 말고 도구·스킬부터'. 도구는 에이전트가 원래 못 하던 일(공식 데이터 조회, HWP 파싱, DB 질의)을 할 수 있게 해 줌. 스킬은 누가 언제 시켜도 같은 기준·같은 절차로 일하게 해 줌. 둘 다 모델이 바뀌어도 재사용. Claude와 Codex 모두 스스로 하위 작업을 나누고 도구를 고르는 능력(오케스트레이션)이 강해짐. 사용자가 에이전트 팀까지 설계하면 오히려 작업 환경의 판단을 막음. 오늘 실습 전부가 이 방식: 강사가 준 것은 데이터 조회 도구·파서·참고문서·DB·스킬뿐이고, 무엇을 언제 쓸지는 AI가 정함. 실습 5에서 직접 확인.
 
 ### 10. 비교 [V2]
@@ -329,7 +330,7 @@ codex mcp list
 - 제목: 수치는 생성 대신 조회
 - 핵심: AI + 공식 데이터 = 출처가 남는 수치
 - 근거
-  - 오늘 도구: ODA Intelligence (WHO·World Bank·OECD·IATI·한국 ODA 사업)
+  - 오늘 도구: ODA Intelligence
   - 오늘 실습용, 장기 제공 서비스 아님
   - 실무: 필요한 데이터 조회 도구를 직접 구축
 - 출처: github.com/amnotyoung/oda-intelligence-plugin
