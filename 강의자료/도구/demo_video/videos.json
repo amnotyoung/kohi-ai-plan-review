@@ -1,0 +1,35 @@
+{
+  "_tools": "Read,Grep,Glob,Bash,Write,Edit,mcp__claude_ai_oda-intelligence__*,mcp__kordoc__*",
+  "V9": {
+    "title": "실습 3 · 기준 문서와의 정합성 검토",
+    "steps": [
+      {
+        "prompt": "보고서의 정책 부합성 서술을 위키의 KOICA 보건 중기전략·국가지원계획 2022·동티모르 국가보건전략(NHSSP)과 대조해 표로 정리해줘. 위키 페이지와 원문 쪽을 같이 적어줘.",
+        "hold": 10
+      }
+    ],
+    "target": 85,
+    "subtitles": [
+      {
+        "from": "work1:0.00",
+        "to": "work1:0.22",
+        "text": "요청문 3 · 정책 부합성 서술을 중기전략·CP 2022·NHSSP와 대조해 표로"
+      },
+      {
+        "from": "work1:0.22",
+        "to": "work1:0.62",
+        "text": "위키로 기준 문서의 해당 쪽을 먼저 찾음"
+      },
+      {
+        "from": "work1:0.62",
+        "to": "work1:1.00",
+        "text": "판정은 보고서·기준 문서 원문 쪽에서 확인"
+      },
+      {
+        "from": "hold1:0.00",
+        "to": "hold1:1.00",
+        "text": "\"부합함\" 서술 ↔ 기준 문서의 전략목표·성과지표"
+      }
+    ]
+  }
+}

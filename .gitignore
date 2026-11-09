@@ -3,3 +3,6 @@
 # Obsidian 개인 작업 상태 (그래프 설정 graph.json만 공유)
 실습자료/wiki/.obsidian/*
 !실습자료/wiki/.obsidian/graph.json
+
+# 시연 영상 녹화용 실습 폴더 사본·원본 녹화
+시연용/
