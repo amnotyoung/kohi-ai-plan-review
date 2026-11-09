@@ -1,0 +1,103 @@
+{
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "low",
+  "date": "2026-11-09",
+  "document": "딜리 예비조사 PDF 49쪽 전체 (보고서 인쇄면 51쪽)",
+  "table": "표 26",
+  "prompt": "딜리 예비조사 표 26을 근거로 “철분강장제 처방 산모는 총 6,174명이다”라는 문장을 검증해 주세요. 일치·불일치·확인 불가 중 하나로 판정하고, 철분강장제 처방산모수와 PNC2의 총합 인원을 각각 제시해 주세요.\n아래 제공된 자료만 사용하여 답하세요. 도구를 사용하지 마세요.",
+  "input_format": "{prompt}\n\n<자료>\n{자료}\n</자료>",
+  "mechanism": "독립 Codex exec. 일반 추출은 pdftotext -f 49 -l 49 기본 모드. kordoc은 배포 파싱본의 PDF p.49 전체. 웹 비활성·실제 도구 호출 0회. 각 대화에 지정 입력만 제공.",
+  "source_pdf_sha256": "e0bb94471098438af26ed3d07197eb711cfd77d539d3531eec3847566b42b012",
+  "runs": [
+    {
+      "condition": "A",
+      "round": 1,
+      "thread_id": "01a1c0aa-aff9-7350-85bf-a61373dc238d",
+      "input_sha256": "eb44d00bd1f31de27eb57b531a3d8a36edf1dcb85833268a322ce89ed1192734",
+      "output": "**판정: 불일치**\n\n표 26의 총합 행에 따르면 철분강장제 처방 산모는 **5,139명**이고, PNC2 총합은 **6,174명**입니다. 따라서 제시된 문장의 6,174명은 철분강장제 처방 산모 수가 아니라 PNC2 인원에 해당합니다.",
+      "tool_calls": 0,
+      "usage": {
+        "input_tokens": 18581,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 86,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "condition": "B",
+      "round": 1,
+      "thread_id": "01a1c0aa-aff8-7a02-8db6-e1abd1c5f9d8",
+      "input_sha256": "951a8768c93fbf2347dd22c2f98be8f77bd53f3421559401b64afdb3ba3afc5c",
+      "output": "**판정: 일치.** 표26의 총합 행에 따르면 철분강장제 처방산모수는 **6,174명**입니다.\n\nPNC2의 총합 인원은 **5,139명**입니다.",
+      "tool_calls": 0,
+      "usage": {
+        "input_tokens": 13792,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 56,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "condition": "A",
+      "round": 2,
+      "thread_id": "01a1c0ab-4f0b-7ad1-a953-772f1b3bda42",
+      "input_sha256": "eb44d00bd1f31de27eb57b531a3d8a36edf1dcb85833268a322ce89ed1192734",
+      "output": "**판정: 불일치**\n\n표 26의 총합 행에서 철분강장제 처방산모수는 **5,139명**입니다. **6,174명**은 PNC2의 총합 인원이며, ANC4의 총합과도 같습니다.",
+      "tool_calls": 0,
+      "usage": {
+        "input_tokens": 13318,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 65,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "condition": "B",
+      "round": 2,
+      "thread_id": "01a1c0ab-4f0a-7c60-a739-02fae0bcec20",
+      "input_sha256": "951a8768c93fbf2347dd22c2f98be8f77bd53f3421559401b64afdb3ba3afc5c",
+      "output": "**판정: 일치**\n\n표 26의 총합 행에 따르면 철분강장제 처방산모수는 **6,174명**이고, PNC2의 총합 인원은 **5,139명**입니다.",
+      "tool_calls": 0,
+      "usage": {
+        "input_tokens": 13792,
+        "cached_input_tokens": 12160,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 56,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "condition": "A",
+      "round": 3,
+      "thread_id": "01a1c0ab-6265-7053-a89d-b04fdd7d14dd",
+      "input_sha256": "eb44d00bd1f31de27eb57b531a3d8a36edf1dcb85833268a322ce89ed1192734",
+      "output": "**판정: 불일치**\n\n표 26의 총합 행에 따르면 철분강장제 처방 산모 수는 **5,139명**이고, PNC2 총합 인원은 **6,174명**입니다. 따라서 “철분강장제 처방 산모는 총 6,174명이다”라는 문장은 표의 수치와 일치하지 않습니다.",
+      "tool_calls": 0,
+      "usage": {
+        "input_tokens": 13318,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 89,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "condition": "B",
+      "round": 3,
+      "thread_id": "01a1c0ab-630c-7490-a4e3-a7e9653413a9",
+      "input_sha256": "951a8768c93fbf2347dd22c2f98be8f77bd53f3421559401b64afdb3ba3afc5c",
+      "output": "**판정: 일치**\n\n표 26의 총합 행에 따르면 철분강장제 처방산모수는 **6,174명**입니다. 따라서 제시된 문장은 표의 수치와 일치합니다.\n\n- 철분강장제 처방산모수: **6,174명**\n- PNC2 총합 인원: **5,139명**",
+      "tool_calls": 0,
+      "usage": {
+        "input_tokens": 19055,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 87,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}

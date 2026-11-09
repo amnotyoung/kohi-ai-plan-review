@@ -145,32 +145,24 @@
 
 <!-- 7 -->
 <section class="slide" data-layout="compare" aria-labelledby="t6" hidden>
-  <h1 id="t6">표가 깨지면 검증도 깨짐</h1>
+  <h1 id="t6">같은 표를 읽고 AI의 검증 판정이 뒤집힌 이유</h1>
   <div class="content">
-    <p class="src-label">원문: 아이나로 종료평가보고서 PDF 27쪽 &lt;표 6&gt;</p>
-    <div class="src-img"><img src="assets/p27-table.png" alt="원문 표: 성과지표 숙련조산인력에 의한 분만율, 기초선 42.00%, 목표치 44.10%, 중간선 35.50%, 종료선 63.00%"><span class="mark" aria-hidden="true"></span></div>
-    <div class="cols" style="margin-top:24px">
-      <div data-build="1">
-        <p class="src-label">일반 텍스트 추출</p>
-<pre class="excerpt"><span class="no"> 28 </span> <span class="hl">42.00%</span>
-<span class="no"> 30 </span> 44.10%
-<span class="no">  ⋮ </span>
-<span class="no">226 </span> <span class="hl">숙련조산인력에 의한 분만율 (%)</span>
-<span class="no">236 </span> 기초선</pre>
-        <p class="verdict"><b>연결:</b> AI 추측</p>
+    <p class="src-label">딜리 예비조사 표 26 · 같은 질문을 GPT-6.1 Terra에 입력</p>
+    <p class="key-message mid">“철분강장제 처방 산모는 총 6,174명이다.”</p>
+    <div class="cols">
+      <div class="before" data-build="1">
+        <h2>일반 텍스트 추출</h2><p><b>불일치</b> · 3회 모두</p>
+        <p class="fig-cap">AI가 읽은 철분 처방 5,139명 / PNC2 6,174명</p>
       </div>
-      <div data-build="2">
-        <p class="src-label">kordoc</p>
-        <table class="mini">
-          <thead><tr><th rowspan="2">성과지표</th><th colspan="2">기획단계</th></tr><tr><th>기초선</th><th>목표치</th></tr></thead>
-          <tbody><tr><td>숙련조산인력에 의한 분만율 (%)</td><td class="hl">42.00%</td><td>44.10%</td></tr></tbody>
-        </table>
-        <p class="verdict"><b>연결:</b> 원문 그대로 (병합 셀 보존)</p>
+      <div class="after" data-build="2">
+        <h2>kordoc으로 표 구조 보존</h2><p><b>일치</b> · 3회 모두</p>
+        <p class="fig-cap">AI가 읽은 철분 처방 6,174명 / PNC2 5,139명</p>
       </div>
     </div>
+    <p class="bottom-note" data-build="2">원문에서 5,139명은 PNC2, 6,174명은 철분 처방입니다.<br>일반 텍스트 추출본에서는 두 열의 머리글이 반대 순서로 나타납니다.</p>
   </div>
-  <footer><span>아이나로 종료평가보고서 PDF 27쪽 &lt;표 6&gt; · 추출 비교: 근거_파싱비교.md</span><span class="right"><button class="play" type="button" data-video="V1">V1</button><span class="pg"></span></span></footer>
-  <aside class="notes">위: 사람이 보는 원문 표. 클릭 1: 일반 텍스트 추출(pdftotext 기본 모드)에서는 값 42.00%(28행)와 지표명(226행)이 약 200줄 떨어짐 → AI가 추측으로 연결. 클릭 2: kordoc은 '기획단계' 병합 머리글 아래 기초선·목표치까지 표 구조를 보존 → 원문 그대로 연결. 검증 품질의 상한은 파싱 품질. 보고서의 핵심 정보는 대부분 표와 병합 셀에 있음. 영상 V1: 왼쪽도 42.00%·44.10%를 답하지만 "지표명과 수치가 떨어져 있어 확정은 아님"이라고 밝힘 — 같은 값, 다른 확신.</aside>
+  <footer><span>KOICA 딜리 예비조사 PDF 49쪽 표 26 · Terra low · 입력별 독립 대화 3회</span><span class="right"><button class="play" type="button" data-video="V1">V1</button><span class="pg"></span></span></footer>
+  <aside class="notes">V1은 두 Codex 데스크톱 시연 대화에 같은 질문이 도착한 화면으로 시작한다. 검증 문장은 수강생에게 제시한 예문이며, 표 26이 직접 근거다. 동일한 PDF 49쪽 전체를 일반 pdftotext 기본 모드와 배포된 kordoc 파싱본에서 각각 가져왔다. 일반 추출에서는 머리글 PNC1, 철분강장제 처방산모수, PNC2 순서로 읽히지만 원문에서는 PNC1, PNC2, 철분강장제 처방산모수다. 합계 행의 숫자 순서는 유지됐다. 같은 질문, 같은 Terra 모델과 추론 강도 low로 독립 대화 3회씩 실행했고 모두 외부 도구 호출은 0회다. 영상은 같은 조건으로 한 차례씩 추가 시연한 실제 대화창 녹화다. 일반 텍스트 대화는 불일치로 판정하면서 열 배치가 흐트러졌을 가능성을 덧붙였고, kordoc 대화는 일치로 판정했다. 16초부터 두 대화가 받은 입력 파일을 나란히 본다. 일반 텍스트 181~184행에서는 철분 처방 다음에 PNC2가 나오고, kordoc HTML 머리글은 PNC2 다음에 철분 처방이 나온다. 24초부터 일반 텍스트 336~342행과 HTML 총합 셀을 비교하면 숫자의 순서는 같다. 32초부터 원문 표 26의 PNC2와 철분 처방 총합을 확인한다. 원문 표의 No. 칸을 직접 가리키고, 한 표에서 관찰한 결과임을 밝힌다.</aside>
 </section>
 
 <!-- 8 -->

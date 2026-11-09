@@ -29,6 +29,9 @@ timing = json.loads((base / "timing.json").read_text(encoding="utf-8"))
 vid = timing["video"]
 cfg = CFG[vid]
 out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "강의자료" / "슬라이드" / "media" / f"{vid}.mp4"
+if cfg.get("standalone_builder"):
+    subprocess.run([sys.executable, str(HERE / cfg["standalone_builder"]), str(out)], check=True)
+    sys.exit(0)
 tmp = base / "compose"
 tmp.mkdir(exist_ok=True)
 media = timing["media"]
