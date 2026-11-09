@@ -3,7 +3,7 @@
 사용: python3 강의자료/도구/demo_video/compose_demo.py <시연용/V9/시각 폴더> [출력.mp4]
 - 기본 출력: 강의자료/슬라이드/media/<영상>.mp4
 - 글자는 PIL로 그린 PNG를 얹음 (이 ffmpeg에는 drawtext가 없음)
-- 화면 위 녹화 창(높이 930), 아래 자막 띠(150): 진녹색 바탕, 흰 글자. 띠 오른쪽에 'Claude 데스크톱 앱 실제 실행 · 날짜'(videos.json `_label`로 바꿀 수 있음)
+- 화면 위 녹화 창(높이 930), 아래 자막 띠(150): 진녹색 바탕, 흰 글자. 문장 아래 오른쪽에 'Claude 데스크톱 앱 실제 실행 · 날짜'(videos.json `_label`로 바꿀 수 있음)
 - 작업 구간 우상단에 배속 표시(×N)
 """
 import datetime
@@ -74,14 +74,18 @@ label = f"{CFG.get('_label', 'Claude 데스크톱 앱 실제 실행')} · {date}
 def band(text=None, source_label=label):
     im = Image.new("RGB", (W, BAND_H), FOREST)
     d = ImageDraw.Draw(im)
-    lf = font(24, MED)
-    lw = d.textlength(source_label, font=lf)
-    d.text((W - 56 - lw, BAND_H / 2), source_label, font=lf, fill=MUTED, anchor="lm")
+    margin = 96
+    width = W - 2 * margin
+    d.text((W - margin, 121), source_label, font=font(23, MED), fill=MUTED, anchor="rm")
     if text:
-        size = 56
-        while d.textlength(text, font=font(size)) > W - 56 - lw - 120 and size > 36:
-            size -= 2
-        d.text((56, BAND_H / 2), text, font=font(size), fill=WHITE, anchor="lm")
+        # Keep the whole sentence in one cue. Reserve a separate row for the source.
+        for size in range(56, 35, -2):
+            face = font(size)
+            if d.textlength(text, font=face) <= width:
+                d.text((W / 2, 60), text, font=face, fill=WHITE, anchor="mm")
+                break
+        else:
+            raise ValueError(f"한 줄에 들어가도록 자막 문장을 줄여 주세요: {text}")
     return im
 
 
