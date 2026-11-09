@@ -82,6 +82,7 @@ a:focus-visible { outline: 2px solid var(--any-forest); outline-offset: 2px; }
 /* 과정 */
 .process { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; list-style: none; padding: 0; margin: 0; }
 .process.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 96px; }
+.process.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .process li { position: relative; display: flex; flex-direction: column; min-width: 0; align-items: flex-start; }
 .process h2 { margin-bottom: 16px; white-space: nowrap; }
 .process p { font-size: var(--text-label); color: var(--text-muted); line-height: 1.4; }
