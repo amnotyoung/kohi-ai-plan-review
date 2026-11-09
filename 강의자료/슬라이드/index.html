@@ -664,7 +664,7 @@
   <h1 id="t28">스킬 버전 관리는 git으로</h1>
   <div class="content">
     <p class="key-message mid">git = 무엇을, 언제, 왜 바꿨는지 기록하는 도구</p>
-    <svg class="dg" viewBox="0 0 1152 210" role="img" aria-label="커밋 이력: v1.0 스킬·판정기준 작성, v1.1 기각 반영(출처 다른 인구값은 설명 필요), 다음 버전 놓친 항목 확인 방법 추가, v1.1에서 v1.0으로 되돌리기 가능">
+    <svg class="dg" viewBox="0 0 1152 210" role="img" aria-label="커밋 이력: v1.0 스킬·판정기준 작성, v1.1 선행사업 교훈의 출처를 권고별로 확인, 다음 버전 놓친 항목 확인 방법 추가, v1.1에서 v1.0으로 되돌리기 가능">
       <path class="ln" d="M120 100 H560"/>
       <circle cx="120" cy="100" r="12" fill="#101d14"/>
       <text class="tb" x="120" y="140" text-anchor="middle">v1.0</text>
@@ -672,7 +672,7 @@
       <g data-build="1">
         <circle class="focus" cx="560" cy="100" r="14"/>
         <text class="tb" x="560" y="140" text-anchor="middle">v1.1</text>
-        <text class="t" x="560" y="172" text-anchor="middle">기각 반영: 출처 다른 인구값은 '설명 필요'</text>
+        <text class="t" x="560" y="172" text-anchor="middle">기자재 권고별로 출처 대조</text>
       </g>
       <g data-build="2">
         <path class="ln-d" d="M574 100 H988"/>
@@ -684,12 +684,12 @@
       </g>
     </svg>
     <ul class="points" style="margin-top:24px">
-      <li>커밋: 변경 1건 + 이유 1줄</li>
+      <li>시연 커밋 e7135b7 · 선행사업 교훈의 출처를 권고별로 확인</li>
       <li>작업 환경에 내장, AI가 대신 실행</li>
     </ul>
   </div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">28장의 지적사항 처리가 곧 스킬 버전 업. 클릭 1: v1.1 — 딜리 인구(센서스 324,269 vs 보건국 351,907)를 '불일치'로 잡던 지적을 기각하고 판정기준에 한 줄 추가(30장 영상). 클릭 2: 다음 버전과 되돌리기 — 고친 것이 결과를 나쁘게 하면 이전 버전으로 돌아감. 문서의 "최종_진짜최종_수정3.hwp" 문제를 해결하는 도구. 스킬·위키·CSV 같은 검증 도구는 텍스트 파일이라 git과 잘 맞음. GitHub는 git 이력을 온라인에 두고 공유하는 서비스(선택).</aside>
+  <aside class="notes">28장의 ‘추가 확인’을 의료기자재 사례로 이어간다. 첫 검증은 공동 워크숍과 현지 조달·교육을 한 행에 묶어 ‘방향이 일치한다’고 썼다. 클릭 1에서 v1.1의 변경 사항을 설명한다. 후속 보고서의 권고를 하나씩 나누고, 각각을 직접 뒷받침하는 선행 평가의 쪽수를 적도록 했다. 시연 커밋 e7135b7에는 SKILL.md 한 파일과 변경 이유가 남았다. 클릭 2에서 이전 버전으로 돌아가 두 결과를 비교할 수 있음을 짚는다.</aside>
 </section>
 
 <!-- 30 -->
@@ -697,18 +697,18 @@
   <h1 id="t29">검증 도구는 쓰면서 다듬음</h1>
   <div class="content">
     <ol class="process five">
-      <li><h2>사용</h2><p><span>실제 보고서 검증</span></p></li>
-      <li data-build="1"><h2>발견</h2><p><span>잘못된 지적·놓친 항목</span></p></li>
-      <li data-build="2"><h2>수정</h2><p><span>스킬·위키·사업 데이터 보완</span></p></li>
-      <li data-build="3"><h2>재실행</h2><p><span>같은 검증거리로 전후 비교</span></p></li>
-      <li data-build="4"><h2>커밋</h2><p><span>변경과 이유 저장</span></p></li>
+      <li><h2>사용</h2><p><span>딜리 보고서 첫 검증</span></p></li>
+      <li data-build="1"><h2>발견</h2><p><span>여러 권고를 한 행에 묶음</span></p></li>
+      <li data-build="2"><h2>수정</h2><p><span>권고마다 근거 쪽수 확인</span></p></li>
+      <li data-build="3"><h2>커밋</h2><p><span>v1.1 변경 이유 기록</span></p></li>
+      <li data-build="4"><h2>재검증</h2><p><span>새 대화에서 같은 질문</span></p></li>
     </ol>
     <svg class="cycle" viewBox="0 0 1152 48" aria-hidden="true">
       <path d="M 974 2 V 36 H 8 V 6" fill="none" stroke="#101d14" stroke-width="1.5" marker-end="url(#arw)" data-build="4"/>
     </svg>
   </div>
   <footer><span></span><span class="right"><button class="play" type="button" data-video="V8">V8</button><span class="pg"></span></span></footer>
-  <aside class="notes">검증 도구는 한 번에 완성되지 않음. 기각한 지적사항, 놓친 오류가 다음 버전의 기준이 됨. 고칠 때는 한 번에 하나만 바꾸고, 같은 과제(검증거리 10건)로 다시 돌려 전후를 비교한 뒤 나아진 것만 남김 — Anthropic이 에이전트 구조를 바꿀 때 권하는 방식(작은 평가 세트, 10개 예시로도 시작 가능, 4장 출처)과 같음. 결과가 실행마다 달라질 수 있으므로 2회 이상 돌림. git 이력이 있으면 어떤 수정이 결과를 좋게 또는 나쁘게 했는지 비교하고 되돌릴 수 있음. 영상: 출처가 다른 딜리 인구(센서스 324,269 vs 보건국 351,907)를 "불일치"로 잡던 스킬에 기준 1줄 추가 → 커밋 → 재실행 시 "설명 필요"로 바뀜(2026-11-08 점검에서 확인). 영상은 Claude Code로 녹화.</aside>
+  <aside class="notes">V8을 재생한다. 16초부터 딜리 예비조사 58쪽과 아이나로 종료평가 38쪽을 함께 본다. 딜리 보고서는 중앙·지방 워크숍, 현지 공급업체 선정, 한국 전문가 상주 교육을 한 문단에 제시한다. 아이나로 평가진이 38쪽에서 직접 권고한 내용은 워크숍을 거쳐 기자재 수요를 함께 확정하는 것이다. 61초부터 새 검증표를 본다. 같은 Astra High에 같은 자료와 질문을 준 새 대화에서 공동 수요확정은 ‘일치’로, 현지업체 선정과 상주 교육을 아이나로 평가진의 권고로 볼 직접 근거는 ‘확인 불가’로 기록했다. 후자의 판정은 권고의 출처에 관한 것이다. 전후 각 1회의 결과다.</aside>
 </section>
 
 <!-- 31 -->
