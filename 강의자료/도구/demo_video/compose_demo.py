@@ -158,9 +158,10 @@ if inserts:
     cursor = offset = 0.0
     shifts, added_subs = [], []
 
-    def add_clip(path, start, seconds, crop=None, caption=None):
+    def add_clip(path, start, seconds, crop=None, caption=None, source_label=None, still=False):
         idx = len(input_groups)
-        input_groups.append(["-ss", f"{start:.6f}", "-t", f"{seconds:.6f}", "-i", str(path)])
+        input_options = ["-loop", "1", "-framerate", "30"] if still else ["-ss", f"{start:.6f}"]
+        input_groups.append([*input_options, "-t", f"{seconds:.6f}", "-i", str(path)])
         tag = f"clip{idx}"
         vf = "fps=30,setpts=PTS-STARTPTS"
         if caption:
@@ -168,7 +169,7 @@ if inserts:
                 vf += f",crop={crop}"
             vf += f",scale={W}:{TERM_H}:force_original_aspect_ratio=decrease,pad={W}:{TERM_H}:(ow-iw)/2:(oh-ih)/2:white"
             stripe = tmp / f"insert-band-{idx}.png"
-            band(caption, inserts["label"]).save(stripe)
+            band(caption, source_label).save(stripe)
             stripe_idx = len(input_groups)
             input_groups.append(["-i", str(stripe)])
             filters.append(f"[{idx}:v]{vf},setsar=1[top{idx}]")
@@ -184,7 +185,10 @@ if inserts:
         if cut > cursor:
             add_clip(main_video, cursor, cut - cursor)
         seconds = shot["seconds"]
-        add_clip(raw_info["media"], shot["start"], seconds, shot.get("crop"), shot["caption"])
+        still = shot.get("image")
+        source = base / still if still else raw_info["media"]
+        add_clip(source, shot.get("start", 0), seconds, shot.get("crop"), shot["caption"],
+                 shot.get("label", inserts["label"]), still=bool(still))
         added_subs.append((shot["caption"], cut + offset, cut + offset + seconds))
         shifts.append((at(shot["at"]), seconds))
         cursor, offset = cut, offset + seconds

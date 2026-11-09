@@ -94,5 +94,81 @@
         }
       ]
     }
+  },
+  "V5": {
+    "title": "실습 4 · 실제 사업 데이터의 내적 일관성 점검",
+    "steps": [
+      {
+        "prompt": "데이터_설명.md를 읽고 데이터 구조 요약",
+        "hold": 6
+      },
+      {
+        "prompt": "observations.csv를 점검 규칙으로 점검, 위반을 쪽 번호와 함께 표로",
+        "hold": 11
+      },
+      {
+        "prompt": "점검에 쓴 코드를 파일로 저장",
+        "hold": 8
+      }
+    ],
+    "target": 70,
+    "subtitles": [
+      {
+        "from": "work1:0",
+        "to": "work1:0.65",
+        "text": "Codex가 데이터 설명을 읽고 각 CSV에서 한 행이 뜻하는 바를 정리합니다."
+      },
+      {
+        "from": "work1:0.65",
+        "to": "hold1:1",
+        "text": "원문 관측치 173행과 가상 월별 자료 576행은 서로 다른 파일에 있습니다."
+      },
+      {
+        "from": "work2:0",
+        "to": "work2:0.58",
+        "text": "이번 점검은 실제 관측치가 담긴 observations.csv에 규칙 R1~R8을 적용합니다."
+      },
+      {
+        "from": "work2:0.58",
+        "to": "work2:1",
+        "text": "Codex가 합계 비율을 다시 계산하고 위반 후보에 원문 쪽을 붙입니다."
+      },
+      {
+        "from": "hold2:0",
+        "to": "hold2:1",
+        "text": "5개 보건소의 ANC1 비율을 단순평균하면 113.4%, 건수를 합산하면 108.87%입니다."
+      },
+      {
+        "from": "work3:0",
+        "to": "work3:1",
+        "text": "점검에 쓰인 코드가 실습 폴더의 checks에 저장됐습니다."
+      },
+      {
+        "from": "hold3:0",
+        "to": "hold3:1",
+        "text": "저장한 코드는 지역별 분자와 분모를 합쳐 전체 비율을 다시 계산합니다."
+      }
+    ],
+    "window_inserts": {
+      "recording": "excel/timing_raw.json",
+      "label": "Excel · 실제 관측자료",
+      "shots": [
+        {
+          "at": "work1:0",
+          "start": 2,
+          "seconds": 6,
+          "crop": "1840:890:792:300",
+          "caption": "선택된 열에는 관측값의 출처 문서, PDF 쪽, 표와 원래 지표명이 담겨 있습니다."
+        },
+        {
+          "at": "hold2:1",
+          "image": "page49.png",
+          "seconds": 9,
+          "crop": "970:490:124:1030",
+          "label": "KOICA 딜리 예비조사 · PDF 49쪽",
+          "caption": "표 26에서 철분 처방과 ANC4는 5개 보건소와 총합의 건수·비율이 모두 같습니다."
+        }
+      ]
+    }
   }
 }
