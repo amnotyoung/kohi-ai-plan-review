@@ -570,10 +570,24 @@
 
 <!-- 29 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t27" hidden>
-  <h1 id="t27">필수 실습 · 검증 방법 개선과 재실행</h1>
+  <h1 id="t27">스킬·점검 도구 개선 전후</h1>
   <div class="content stage-content">
-    <fieldset class="stage-choices"><legend>같은 대상의 ‘개선’ → ‘재검증·재실행’ 순서로 전송</legend><label><input type="radio" name="prompt-stage" value="skill-update" checked><span>스킬 · 개선</span></label><label><input type="radio" name="prompt-stage" value="review"><span>스킬 · 재검증</span></label><label><input type="radio" name="prompt-stage" value="tool-update"><span>도구 · 개선</span></label><label><input type="radio" name="prompt-stage" value="tool-retest"><span>도구 · 재실행</span></label></fieldset>
-    <div class="stage-panels"><section class="stage-panel" data-stage="skill-update" aria-label="스킬 · 개선"><h2 class="print-stage-title">스킬 · 개선</h2><p class="stage-help">기자재 권고의 근거를 뭉뚱그린 경우 · 내 사본에서 AI에게 파일 수정 요청</p><div class="student-prompt"><p id="ex29-skill-update" data-prompt-text="skill-update">내 실습용 사본에서 skills/plan-review/SKILL.md를 실제로 고쳐줘. 선행사업의 교훈을 검증할 때는 한 문단에 섞인 권고를 주장별로 나누고, 각각을 직접 뒷받침하는 선행 평가의 원문과 쪽수를 대조하도록 해줘. 직접 근거가 없으면 후속 사업의 제안과 구분해 확인 불가로 남겨줘. 이 사업의 정답이나 수치는 규칙에 넣지 말고, 수정한 파일과 변경 전후 규칙을 보여줘.</p><button type="button" data-copy-prompt="ex29-skill-update" aria-describedby="ex29-skill-update">문장 복사</button></div></section>
+    <fieldset class="stage-choices"><legend class="sr-only">Codex 실측 결과 또는 실습 요청문 선택</legend><label><input type="radio" name="prompt-stage" value="measured" checked><span>Codex 실측 결과</span></label><label><input type="radio" name="prompt-stage" value="skill-update"><span>스킬 · 개선</span></label><label><input type="radio" name="prompt-stage" value="review"><span>스킬 · 재검증</span></label><label><input type="radio" name="prompt-stage" value="tool-update"><span>도구 · 개선</span></label><label><input type="radio" name="prompt-stage" value="tool-retest"><span>도구 · 재실행</span></label></fieldset>
+    <div class="stage-panels"><section class="stage-panel result-panel" data-stage="measured" aria-label="같은 입력으로 실행한 Codex 전후 비교">
+        <table class="rerun-results">
+          <colgroup><col style="width:26%"><col style="width:31%"><col style="width:43%"></colgroup>
+          <thead><tr><th scope="col">바꾼 내용</th><th scope="col">개선 전</th><th scope="col">같은 입력으로 재실행한 결과</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">검증 스킬<small>권고별 원문·쪽수 대조 규칙 추가</small></th>
+              <td data-label="개선 전">기자재 수요 협의를 다른 교훈과 묶어 ‘설명 필요’로 판정</td>
+              <td data-label="개선 후">공동 수요 확정은 <b>일치</b><br>현지업체 선정과 한국 전문가 상주교육은 각각 <b>직접 근거 확인 불가</b></td></tr>
+            <tr><th scope="row">점검 도구<small>분모 공란·0 처리와 자동 검산 추가</small></th>
+              <td data-label="개선 전">한 기관의 분모가 비면 실행 중단<br>0이면 전체율을 100%로 표시</td>
+              <td data-label="개선 후">두 경우 모두 <b>확인 불가</b> 표시 후 다음 지표 계산<br>합산율 83.33%를 단순평균 70%로 잘못 계산하면 <b>테스트 실패</b></td></tr>
+          </tbody>
+        </table>
+        <p class="rerun-control">스킬은 같은 보고서·질문으로 새 대화에서 비교. 도구는 같은 CSV로 비교하며, 원자료 ANC1 합산율은 전후 모두 <b>108.87%</b>.</p>
+      </section><section class="stage-panel" data-stage="skill-update" aria-label="스킬 · 개선" hidden><h2 class="print-stage-title">스킬 · 개선</h2><p class="stage-help">기자재 권고의 근거를 뭉뚱그린 경우 · 내 사본에서 AI에게 파일 수정 요청</p><div class="student-prompt"><p id="ex29-skill-update" data-prompt-text="skill-update">내 실습용 사본에서 skills/plan-review/SKILL.md를 실제로 고쳐줘. 선행사업의 교훈을 검증할 때는 한 문단에 섞인 권고를 주장별로 나누고, 각각을 직접 뒷받침하는 선행 평가의 원문과 쪽수를 대조하도록 해줘. 직접 근거가 없으면 후속 사업의 제안과 구분해 확인 불가로 남겨줘. 이 사업의 정답이나 수치는 규칙에 넣지 말고, 수정한 파일과 변경 전후 규칙을 보여줘.</p><button type="button" data-copy-prompt="ex29-skill-update" aria-describedby="ex29-skill-update">문장 복사</button></div></section>
 <section class="stage-panel" data-stage="review" aria-label="스킬 · 재검증" hidden><h2 class="print-stage-title">스킬 · 재검증</h2><p class="stage-help">수정된 SKILL.md 확인 → 새 대화에서 개선 전과 같은 질문</p><div class="student-prompt"><p id="ex29-review" data-prompt-text="review">딜리 예비조사 보고서 검증해줘.</p><button type="button" data-copy-prompt="ex29-review" aria-describedby="ex29-review">문장 복사</button></div></section>
 <section class="stage-panel" data-stage="tool-update" aria-label="도구 · 개선" hidden><h2 class="print-stage-title">도구 · 개선</h2><p class="stage-help">24장 코드 사용 · 없으면 ZIP의 실습_시작코드/consistency.py를 실습자료/checks/에 복사</p><div class="student-prompt"><p id="ex29-tool-update" data-prompt-text="tool-update">24장에서 만든 내 실습용 사본의 checks/consistency.py를 개선해줘. 보건소별 분자·분모로 전체 이용률을 다시 계산하고 보고서 합계와 나란히 출력해줘. 보고서의 합계 행은 중복 합산하지 말고 분모가 없거나 0이면 확인 불가로 남겨줘. 이미 재계산 기능이 있으면 그것을 재사용해, 분자/분모가 1/2와 9/10인 두 기관에서 비율의 단순평균을 전체율로 쓰는 오류를 잡는 자동 검산을 추가해줘. 원자료나 정답을 코드에 박아 넣지 말고 바뀐 파일과 검산 결과를 보여줘.</p><button type="button" data-copy-prompt="ex29-tool-update" aria-describedby="ex29-tool-update">문장 복사</button></div></section>
 <section class="stage-panel" data-stage="tool-retest" aria-label="도구 · 재실행" hidden><h2 class="print-stage-title">도구 · 재실행</h2><p class="stage-help">같은 CSV와 두 기관 반례로 실행 · 분모 공란·0 처리 및 자동 검산 확인</p><div class="student-prompt"><p id="ex29-tool-retest" data-prompt-text="tool-retest">같은 observations.csv를 개선한 checks/consistency.py로 다시 점검해줘. 표 26 ANC1의 보고율·재계산율과 두 기관 검산 결과를 보여줘. 변경 전 실행과 비교해 어떤 오류를 이제 자동으로 잡는지 설명해줘.</p><button type="button" data-copy-prompt="ex29-tool-retest" aria-describedby="ex29-tool-retest">문장 복사</button></div></section>
@@ -581,8 +595,8 @@
     <p class="prompt-status" role="status"></p>
     <p class="practice-outcome"><b>완료</b> 개선된 파일과 같은 입력의 전후 결과 확인</p>
   </div>
-  <footer><span>파일 수정이 어려우면 31장 V8의 스킬 변경 전후 비교</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">실습자료 사본을 개인 폴더에 두고 진행한다. 선택 기준은 1차 검증이 놓친 이유다. A는 기자재 교훈을 한 판정에 묶었던 실제 사례다. AI에게 개별 사업의 답 대신 반복 적용할 검증 규칙을 스킬 파일에 추가시키고 변경 전후 차이를 확인한다. 새 대화에서 28장의 동일 요청을 보내 현지업체 선정과 상주 교육의 출처를 각각 판정하는지 대조한다. B는 24장 코드를 개선하는 경로다. 파일이 없으면 수강생 ZIP의 실습_시작코드/consistency.py를 개인 사본의 checks/에 넣어 먼저 실행한다. 분모가 다른 두 기관의 반례를 AI에게 주고 점검 도구를 개선시킨다. 같은 관측자료로 다시 실행해 보고율 113.4%, 합산율 108.9% 및 반례의 합산율 83.3%를 확인한다. 누락 원인에 따라 한 경로를 선택하면 된다. 11월 10일 스킬 경로 리허설에서 1차 검증 4분 49초, 규칙 편집 44초, 재검증 6분 3초였다. 5분은 개선 요청과 변경 확인을 위한 시간이다. 전체 보고서 재실행이 오래 걸리면 30~31장 시연 중 계속한다. 파일 수정이 어려우면 강사 V8에서 실제 스킬 변경과 동일 입력 재검증 결과를 비교한다. V8에서 바뀐 추적 파일은 SKILL.md 한 개다. B의 코드 수정은 별도의 실습으로 시연 영상의 실측 결과에 포함하지 않는다.</aside>
+  <footer><span>Codex · GPT-6 Astra medium · 2026.11.10 · 경로별 1회 · 스킬 변경 시연 V8은 31장</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">먼저 두 경로의 실측 전후를 읽는다. 스킬은 11월 10일 새 대화 재검증에서 기자재 권고별 근거를 분리했다(딜리 58쪽, 아이나로 35·38쪽). 이는 31장 V8과 별도 실행이다. 도구는 원자료의 보고율 113.4%, 합산율 108.87%를 수정 전부터 올바르게 계산했다. 달라진 점은 한 기관 분모가 공란 또는 0일 때의 처리와 회귀검산이다. 가상 두 기관 1/2와 9/10에서 10/12는 83.33%, 단순평균은 70%다. 실제 테스트는 단순평균 또는 합계 행 중복 집계 결함을 넣으면 실패했다. 비교 뒤 화면 위에서 경로와 단계를 선택해 해당 요청문을 복사한다. 실습자료 사본을 개인 폴더에 두고 진행한다. 선택 기준은 1차 검증이 놓친 이유다. A는 기자재 교훈을 한 판정에 묶었던 실제 사례다. AI에게 개별 사업의 답 대신 반복 적용할 검증 규칙을 스킬 파일에 추가시키고 변경 전후 차이를 확인한다. 새 대화에서 28장의 동일 요청을 보내 현지업체 선정과 상주 교육의 출처를 각각 판정하는지 대조한다. B는 24장 코드를 개선하는 경로다. 파일이 없으면 수강생 ZIP의 실습_시작코드/consistency.py를 개인 사본의 checks/에 넣어 먼저 실행한다. 분모가 다른 두 기관의 반례를 AI에게 주고 점검 도구를 개선시킨다. 같은 관측자료로 다시 실행해 보고율 113.4%, 합산율 108.9% 및 반례의 합산율 83.3%를 확인한다. 누락 원인에 따라 한 경로를 선택하면 된다. 11월 10일 스킬 경로 리허설에서 1차 검증 4분 49초, 규칙 편집 44초, 재검증 6분 3초였다. 5분은 개선 요청과 변경 확인을 위한 시간이다. 전체 보고서 재실행이 오래 걸리면 30~31장 시연 중 계속한다. 파일 수정이 어려우면 강사 V8에서 실제 스킬 변경과 동일 입력 재검증 결과를 비교한다. V8에서 바뀐 추적 파일은 SKILL.md 한 개다. B의 코드 수정은 별도의 실습으로 시연 영상의 실측 결과에 포함하지 않는다.</aside>
 </section>
 
 <!-- 30 -->

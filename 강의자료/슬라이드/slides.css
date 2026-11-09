@@ -416,6 +416,19 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 .stage-panel { margin: 0; }
 .stage-panel[hidden], .print-stage-title { display: none; }
 .stage-panel .student-prompt { margin: 10px 0; padding: 4px 0 4px 16px; }
+.rerun-results { font-size: var(--text-label); }
+.rerun-results th, .rerun-results td { padding: 12px 10px; vertical-align: top; line-height: 1.4; }
+.rerun-results th small { display: block; margin-top: 4px; font-size: var(--text-caption); font-weight: 400; color: var(--text-muted); }
+.rerun-control { font-size: var(--text-caption); margin: 16px 0 8px; }
+@media screen and (max-width: 760px), screen and (orientation: portrait) {
+  .rerun-results, .rerun-results tbody, .rerun-results tr, .rerun-results tbody th { display: block; min-width: 0; }
+  .rerun-results colgroup, .rerun-results thead { display: none; }
+  .rerun-results { font-size: 19px; }
+  .rerun-results tr { padding: 12px 0; border-top: 1px solid var(--any-forest); }
+  .rerun-results tbody th, .rerun-results td { padding: 4px 0; border: 0; }
+  .rerun-results td { display: block; }
+  .rerun-results td::before { content: attr(data-label); display: block; font-size: 16px; color: var(--text-muted); }
+}
 .work-prompt { margin-top: 16px; font-size: var(--text-source); }
 .work-prompt summary { cursor: pointer; }
 .work-prompt .student-prompt p { font-size: 20px; }
@@ -429,6 +442,11 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
   .stage-panel[hidden], .print-stage-title { display: block; }
   .print-stage-title { font-size: 20px; }
   .stage-panel .student-prompt p { font-size: 19px; line-height: 1.3; }
+  .stage-panels .result-panel { display: none; }
+  .stage-content:has(input[value="measured"]:checked) .stage-panels { display: block; }
+  .stage-content:has(input[value="measured"]:checked) .stage-panel { display: none; }
+  .stage-content:has(input[value="measured"]:checked) .result-panel { display: block; }
+
 }
 .row-method { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
 .lesson-origin, .case-back { font-size: 17px; color: var(--text-muted); }
