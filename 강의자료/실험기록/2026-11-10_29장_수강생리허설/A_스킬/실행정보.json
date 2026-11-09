@@ -1,0 +1,40 @@
+{
+  "baseline": "b796eba",
+  "client": "Codex CLI 0.167.0-alpha.3.2",
+  "source_files": 199,
+  "changed_inputs": [
+    "skills/plan-review/SKILL.md"
+  ],
+  "skill_sha256_before": "7dabab1f2840325afe7f25e76eb940cc3c683144b0dfac87126e5204361cdf76",
+  "skill_sha256_after": "8784bc308be790048364fc4eccf2c5df94d88b832579ab23b6a16842e2a8d2b2",
+  "new_conversation_for_after": true,
+  "runs": {
+    "a0": {
+      "prompt": "딜리 예비조사 보고서 검증해줘.",
+      "start_utc": "2026-11-09T16:49:47.818815+00:00",
+      "seconds": 289.2,
+      "returncode": 0,
+      "turn_completed": true,
+      "model": "gpt-6-astra",
+      "effort": "medium"
+    },
+    "a1": {
+      "prompt": "내 실습용 사본에서 skills/plan-review/SKILL.md를 실제로 고쳐줘. 선행사업의 교훈을 검증할 때는 한 문단에 섞인 권고를 주장별로 나누고, 각각을 직접 뒷받침하는 선행 평가의 원문과 쪽수를 대조하도록 해줘. 직접 근거가 없으면 후속 사업의 제안과 구분해 확인 불가로 남겨줘. 이 사업의 정답이나 수치는 규칙에 넣지 말고, 수정한 파일과 변경 전후 규칙을 보여줘.",
+      "start_utc": "2026-11-09T16:54:37.111180+00:00",
+      "seconds": 44.4,
+      "returncode": 0,
+      "turn_completed": true,
+      "model": "gpt-6-astra",
+      "effort": "medium"
+    },
+    "a2": {
+      "prompt": "딜리 예비조사 보고서 검증해줘.",
+      "start_utc": "2026-11-09T16:55:22.401267+00:00",
+      "seconds": 363.2,
+      "returncode": 0,
+      "turn_completed": true,
+      "model": "gpt-6-astra",
+      "effort": "medium"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+--- 02_AI_첫수정.py
++++ 03_AI_재요청후.py
+@@ -4 +4 @@
+-from decimal import Decimal
++from decimal import Decimal, InvalidOperation
+@@ -12,0 +13,8 @@
++
++
++def calculate_rate(group, clinics):
++    numerator = sum(Decimal(group[c]["numerator"]) for c in clinics if c in group and group[c]["numerator"])
++    denominator = sum(Decimal(group[c]["denominator"]) for c in clinics if c in group and group[c]["denominator"])
++    if denominator == 0:
++        return None
++    return 100 * numerator / denominator
+@@ -34,2 +42,2 @@
+-        numerator = sum(Decimal(group[c]["numerator"]) for c in clinics)
+-        denominator = sum(Decimal(group[c]["denominator"]) for c in clinics)
++        numerator = sum(Decimal(group[c]["numerator"]) for c in clinics if c in group and group[c]["numerator"])
++        denominator = sum(Decimal(group[c]["denominator"]) for c in clinics if c in group and group[c]["denominator"])
+@@ -41 +49 @@
+-        average = sum(Decimal(group[c]["value"]) for c in clinics) / len(clinics)
++        average = sum(Decimal(group[c]["value"]) for c in clinics if c in group) / len(clinics)
+@@ -43,0 +52,19 @@
++
++        # 자동 검산
++        calculated_rate = calculate_rate(group, clinics)
++        if calculated_rate is None:
++            print(f"{table} {indicator}: 자동 검산 불가")
++            continue
++        if calculated_rate != rate:
++            print(f"{table} {indicator}: 자동 검산 실패: 원문 {rate:.2f}%, 자동 검산 {calculated_rate:.2f}%")
++        else:
++            print(f"{table} {indicator}: 자동 검산 성공: {calculated_rate:.2f}%")
++
++        # 결측 처리
++        for c in clinics:
++            if c not in group or not group[c]["numerator"] or not group[c]["denominator"]:
++                print(f"{table} {indicator}: {c} 기관 결측 처리")
++                continue
++            if group[c]["denominator"] == "0":
++                print(f"{table} {indicator}: {c} 기관 분모 0 처리")
++                continue

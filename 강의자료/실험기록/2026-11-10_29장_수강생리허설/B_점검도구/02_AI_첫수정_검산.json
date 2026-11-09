@@ -1,0 +1,44 @@
+[
+  {
+    "test": "실습 원자료 전체",
+    "returncode": 0,
+    "stdout": "PDF쪽\t지표\t분자 합\t분모 합\t원문(%)\t재계산(%)\t차이(%p)\t단순평균(%)\n49\tANC1\t11949\t10975\t113.4\t108.87\t-4.53\t113.4\n49\tANC4\t6174\t10975\t63.6\t56.26\t-7.34\t63.6\n49\tPNC1\t4194\t10975\t44.2\t38.21\t-5.99\t44.2\n49\tPNC2\t5139\t10975\t56.4\t46.82\t-9.58\t56.4\n49\tIRON\t6174\t10975\t63.6\t56.26\t-7.34\t63.6\n50\tHOME_DELIV\t139\t9976\t3.0\t1.39\t-1.61\t3.0\n50\tFAC_DELIV\t3945\t9976\t40.2\t39.54\t-0.66\t40.2\n50\tSBA\t4084\t9976\t43.2\t40.94\t-2.26\t43.2\n",
+    "stderr": ""
+  },
+  {
+    "test": "가상 단순평균 보고",
+    "returncode": 0,
+    "stdout": "PDF쪽\t지표\t분자 합\t분모 합\t원문(%)\t재계산(%)\t차이(%p)\t단순평균(%)\n49\tANC1\t10\t12\t70\t83.33\t+13.33\t70\n",
+    "stderr": ""
+  },
+  {
+    "test": "가상 합산율 보고",
+    "returncode": 0,
+    "stdout": "PDF쪽\t지표\t분자 합\t분모 합\t원문(%)\t재계산(%)\t차이(%p)\t단순평균(%)\n49\tANC1\t10\t12\t83.3333333333333\t83.33\t+0.00\t70\n",
+    "stderr": ""
+  },
+  {
+    "test": "한 시설 분모 누락",
+    "returncode": 1,
+    "stdout": "PDF쪽\t지표\t분자 합\t분모 합\t원문(%)\t재계산(%)\t차이(%p)\t단순평균(%)\n",
+    "stderr": "Traceback (most recent call last):\n  File \"B-target/probes/after/한 시설 분모 누락/checks/consistency.py\", line 47, in <module>\n    main()\n    ~~~~^^\n  File \"B-target/probes/after/한 시설 분모 누락/checks/consistency.py\", line 35, in main\n    denominator = sum(Decimal(group[c][\"denominator\"]) for c in clinics)\n  File \"B-target/probes/after/한 시설 분모 누락/checks/consistency.py\", line 35, in <genexpr>\n    denominator = sum(Decimal(group[c][\"denominator\"]) for c in clinics)\n                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n"
+  },
+  {
+    "test": "한 시설 분모 0",
+    "returncode": 0,
+    "stdout": "PDF쪽\t지표\t분자 합\t분모 합\t원문(%)\t재계산(%)\t차이(%p)\t단순평균(%)\n49\tANC1\t10\t10\t70\t100.00\t+30.00\t45\n",
+    "stderr": ""
+  },
+  {
+    "test": "모든 분모 0",
+    "returncode": 1,
+    "stdout": "PDF쪽\t지표\t분자 합\t분모 합\t원문(%)\t재계산(%)\t차이(%p)\t단순평균(%)\n",
+    "stderr": "Traceback (most recent call last):\n  File \"B-target/probes/after/모든 분모 0/checks/consistency.py\", line 47, in <module>\n    main()\n    ~~~~^^\n  File \"B-target/probes/after/모든 분모 0/checks/consistency.py\", line 39, in main\n    rate = 100 * numerator / denominator\n           ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~\ndecimal.InvalidOperation: [<class 'decimal.DivisionUndefined'>]\n"
+  },
+  {
+    "test": "새 입력 3/4와 2/5",
+    "returncode": 0,
+    "stdout": "PDF쪽\t지표\t분자 합\t분모 합\t원문(%)\t재계산(%)\t차이(%p)\t단순평균(%)\n49\tANC1\t5\t9\t57.5\t55.56\t-1.94\t57.5\n",
+    "stderr": ""
+  }
+]

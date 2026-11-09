@@ -3,6 +3,7 @@
 실행: python3 강의자료/도구/build_single_html.py
 """
 import base64
+from html import escape
 import json
 import re
 from pathlib import Path
@@ -15,12 +16,41 @@ def data_uri(path: Path, mime: str) -> str:
     return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
 
 
+def sync_student_prompts():
+    """수강생 요청문의 표시된 코드 블록을 발표 원본과 단일 HTML에 그대로 반영한다."""
+    handout = (SRC.parents[1] / "실습_요청문.md").read_text(encoding="utf-8")
+    blocks = re.findall(
+        r"<!-- prompt:([\w-]+) -->\s*```text\n(.*?)\n```", handout, re.S
+    )
+    prompts = dict(blocks)
+    if not blocks or len(prompts) != len(blocks):
+        raise ValueError("요청문 식별자가 없거나 중복됩니다.")
+    source = SRC / "index.html"
+    original = source.read_text(encoding="utf-8")
+    used = set()
+
+    def substitute(match):
+        key = match["key"]
+        used.add(key)
+        return match["opening"] + escape(prompts[key]) + "</p>"
+
+    synced = re.sub(
+        r'(?P<opening><p\b[^>]*?data-prompt-text="(?P<key>[\w-]+)"[^>]*>).*?</p>',
+        substitute, original, flags=re.S,
+    )
+    if prompts.keys() != used:
+        raise ValueError(f"슬라이드에서 빠진 요청문: {prompts.keys() - used}")
+    if synced != original:
+        source.write_text(synced, encoding="utf-8")
+    return synced
+
+
 css = (SRC / "slides.css").read_text(encoding="utf-8")
 css = css.replace(
     'url("assets/fonts/PretendardVariable.woff2")',
     f'url("{data_uri(SRC / "assets/fonts/PretendardVariable.woff2", "font/woff2")}")',
 )
-html = (SRC / "index.html").read_text(encoding="utf-8")
+html = sync_student_prompts()
 link = '<link rel="stylesheet" href="slides.css">'
 assert link in html
 html = html.replace(link, f"<style>\n{css}</style>")

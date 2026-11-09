@@ -398,17 +398,41 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 .practice-guide > div:first-child { border-top: 2px solid var(--any-forest); }
 .practice-guide dt { font-weight: 600; font-size: var(--text-caption); color: var(--text-muted); }
 .practice-guide dd { margin: 0; font-size: 24px; line-height: 1.38; overflow-wrap: anywhere; }
-.feedback-grid { display: grid; grid-template-columns: 1.06fr 1fr; align-items: start; gap: 48px; }
-.feedback-options > div + div { margin-top: 20px; }
-.feedback-options h2 { font-size: var(--text-label); font-weight: 600; }
-.feedback-options p { font-size: var(--text-label); margin: 6px 0 10px; }
-.feedback-options button { padding: 6px 12px; }
-#feedback-status { font-size: var(--text-caption); color: var(--text-muted); }
-#feedback-status:empty { display: none; }
-#feedback-fallback { width: 100%; min-height: 3em; font: 16px/1.3 var(--font-sans); }
+.student-prompt { margin: 12px 0; border-left: 3px solid var(--any-lime); padding-left: 14px; }
+.student-prompt p { margin: 0; font-size: var(--text-label); line-height: 1.38; user-select: text; overflow-wrap: anywhere; }
+.student-prompt button { padding: 3px 10px; margin-top: 5px; }
+.prompt-status { margin: 5px 0 0; font-size: var(--text-caption); color: var(--text-muted); }
+.prompt-status:empty { display: none; }
+.student-prompt:has(.prompt-number) { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 3px 7px; align-items: baseline; }
+.student-prompt:has(.prompt-number) button { grid-column: 2; justify-self: start; margin-top: 0; }
+.prompt-number, .stage-help { font-size: var(--text-caption); color: var(--text-muted); }
+.practice-outcome { margin: 9px 0 0; font-size: 21px; line-height: 1.35; }
+.practice-outcome b { margin-right: 6px; }
+.stage-choices { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; border: 0; margin: 0 0 18px; }
+.stage-choices legend { padding: 0; margin-bottom: 10px; font-size: var(--text-label); }
+.stage-choices label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-size: 20px; }
+.stage-choices input { accent-color: var(--any-forest); }
+.stage-choices input:checked + span { font-weight: 700; }
+.stage-panel { margin: 0; }
+.stage-panel[hidden], .print-stage-title { display: none; }
+.stage-panel .student-prompt { margin: 10px 0; padding: 4px 0 4px 16px; }
+.work-prompt { margin-top: 16px; font-size: var(--text-source); }
+.work-prompt summary { cursor: pointer; }
+.work-prompt .student-prompt p { font-size: 20px; }
+@media print {
+  .student-prompt button, .prompt-status, .stage-choices, .stage-content > .practice-outcome, .stage-help, .work-prompt { display: none; }
+  .stage-panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-areas: "a b" "c d"; gap: 12px 24px; }
+  .stage-panel[data-stage="skill-update"] { grid-area: a; }
+  .stage-panel[data-stage="tool-update"] { grid-area: b; }
+  .stage-panel[data-stage="review"] { grid-area: c; }
+  .stage-panel[data-stage="tool-retest"] { grid-area: d; }
+  .stage-panel[hidden], .print-stage-title { display: block; }
+  .print-stage-title { font-size: 20px; }
+  .stage-panel .student-prompt p { font-size: 19px; line-height: 1.3; }
+}
 .row-method { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
 .lesson-origin, .case-back { font-size: 17px; color: var(--text-muted); }
-@media print { .feedback-options button, #feedback-status, #feedback-fallback, .case-back { display: none; } }
+@media print { .case-back { display: none; } }
 .repeat-steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
 .repeat-steps li { counter-increment: step; display: grid; grid-template-columns: 36px 250px minmax(0,1fr);
   align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 28px; }
@@ -423,7 +447,8 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 .case-summary thead { background: #edf2e5; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 @media screen and (max-width: 760px), screen and (orientation: portrait) {
-  .feedback-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .stage-choices { gap: 8px 12px; }
+  .student-prompt p { font-size: 20px; }
   .practice-guide > div { grid-template-columns: 60px minmax(0,1fr); gap: 6px; }
   .practice-guide dt { font-size: 17px; }
   .practice-guide dd, .repeat-steps p { font-size: 19px; }

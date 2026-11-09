@@ -85,14 +85,14 @@
     <ol class="steps install-steps">
       <li>평소 쓰는 AI 앱에서 새 대화 열기</li>
       <li>설치 요청문 복사 후 대화창에 전송
-        <div class="install-prompt"><p id="install-text">https://github.com/amnotyoung/oda-intelligence-plugin 이거 쓸래</p><button type="button" id="copy-install" aria-describedby="install-text">문장 복사</button></div>
+        <div class="install-prompt"><p id="install-text" data-prompt-text="install">https://github.com/amnotyoung/oda-intelligence-plugin 이거 쓸래</p><button type="button" id="copy-install" data-copy-prompt="install-text" aria-describedby="install-text">문장 복사</button></div>
       </li>
       <li>AI 앱의 안내에 따라 설치</li>
     </ol>
     <p class="completion"><span>완료 결과</span>AI 앱에서 ODA Intelligence 설치 확인</p>
-    <span id="copy-status" role="status"></span>
+    <span id="copy-status" class="prompt-status" role="status"></span>
   </div>
-  <footer><span>실습_요청문.md → 실습 0 · 설치 지연 시 6장 강사 화면으로 합류</span><span class="right"><span class="pg"></span></span></footer>
+  <footer><span>설치 지연 시 6장 강사 화면으로 합류</span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">각자 쓰는 앱의 대화창에 화면 문장을 그대로 보낸다. 앱이 설치나 연결 승인을 요청하면 안내를 따른다. 이미 설치한 수강생은 바로 다음 장의 질문을 실행한다. 연결 지연이 있는 수강생은 강사 화면에서 같은 호출을 확인한다.</aside>
 </section>
 
@@ -100,8 +100,8 @@
 <section class="slide" data-layout="exercise" aria-labelledby="plugin-architecture" hidden>
   <h1 id="plugin-architecture">함께 해보기 · ODA Intelligence의 첫 조회</h1>
   <div class="content">
-    <p class="guide-location">AI 앱에서 <b>실습자료/</b> 폴더 열기 · 실습_요청문.md → 실습 0</p>
-    <p class="lookup-question">“ODA Intelligence로 동티모르 모성사망비를 조회해 줘.”</p>
+    <p class="guide-location">AI 앱에서 <b>실습자료/</b> 폴더 열기</p>
+    <div class="student-prompt"><p id="ex0-lookup" data-prompt-text="lookup">ODA Intelligence로 동티모르 모성사망비를 조회해 줘.</p><button type="button" data-copy-prompt="ex0-lookup" aria-describedby="ex0-lookup">문장 복사</button></div><p class="prompt-status" role="status"></p>
     <figure class="lookup-diagram" aria-label="AI 앱이 MCP를 통해 게이트웨이에 국가 코드 TL을 보낸다. 게이트웨이는 WHO 자료를 조회하고 결과와 출처를 앱에 반환한다.">
       <div class="lookup-node"><svg viewBox="0 0 150 90" aria-hidden="true">
   <rect class="device-surface" x="17" y="8" width="113" height="68" rx="6"/><rect x="25" y="16" width="97" height="52" rx="2"/>
@@ -280,18 +280,17 @@
 <section class="slide" data-layout="exercise" aria-labelledby="lookup-exercise" hidden>
   <h1 id="lookup-exercise">선택 실습 1 · 조회 도구 유무 비교</h1>
   <div class="content ex-grid">
-    <dl class="practice-guide">
-      <div><dt>열기</dt><dd>딜리 PDF 29쪽 표 8 · AI 앱에서 <b>실습자료/</b> 열기</dd></div>
-      <div><dt>요청문</dt><dd><b>실습_요청문.md → 실습 1</b><br>환경별 전환표를 보고 끔·켬 각 2회</dd></div>
-      <div><dt>완료</dt><dd>같은 질문에 나온 값·출처·기준연도 비교표</dd></div>
-      <div><dt>막히면</dt><dd><b>V2</b>에서 끈 답과 켠 답을 하나씩 비교. 다음 실습은 도구를 켜고 시작</dd></div>
-    </dl>
+    <div class="prompt-guide"><p class="guide-location">딜리 PDF 29쪽 표 8 · 같은 질문으로 도구 끔·켬 각 2회</p>
+      <div class="student-prompt"><p id="ex14-compare" data-prompt-text="compare">보고서 29쪽 [표8]의 동티모르 모성사망비 142(WHO, 2017)가 최신 공식 수치와 맞는지 확인해줘. 출처와 기준 연도를 같이 적어줘.</p><button type="button" data-copy-prompt="ex14-compare" aria-describedby="ex14-compare">문장 복사</button></div>
+      <p class="prompt-status" role="status"></p>
+      <p class="practice-outcome"><b>완료</b> 값·출처·기준연도 비교표</p><p class="practice-outcome"><b>막히면</b> 전환이 어려우면 V2의 두 답 비교 · 다음 실습은 도구 켜기</p>
+    </div>
     <figure class="demo" data-video="V2">
       <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V2">V2 크게</button><div class="demo-still"><p class="demo-head">완료 결과 예시</p><table class="demo-table"><thead><tr><th>실행</th><th>답</th><th>출처</th></tr></thead><tbody><tr><td>도구 끔 1</td><td>출처 확인 실패</td><td>2차 사이트</td></tr><tr><td>도구 끔 2</td><td>204 / 192</td><td>WHO 2020판 · WB 포털</td></tr><tr class="ok"><td>도구 켬 1·2</td><td>192 [125~288]</td><td>WHO GHO 2023</td></tr></tbody></table></div></div>
       <figcaption><span class="cap-still">강사 시험 실행 · Claude Code (2026-11-08)</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
     </figure>
   </div>
-  <footer><span>실습자료/는 AI 앱에서 여는 폴더입니다.</span><span class="right"><span class="pg"></span></span></footer>
+  <footer><span>도구 전환　Claude Code /mcp · Cowork Search and tools · Codex 설정 → MCP servers · Antigravity Manage MCP Servers</span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">직접 실행은 선택이다. 늦으면 화면에 적힌 대안으로 같은 근거를 확인하고 다음 장에 합류한다. 영상 V2: 실습 전에 한 번 크게(오른쪽 칸 누르기 또는 V 키), 실습 중에는 작은 칸에서 소리 없이 반복. 영상 파일이 없으면 칸에 강사 시험 실행의 결과 예시가 보임. Codex 점검에서 끔은 웹 1회, 켬은 ODA 1회, 각 30~40초(codex-class.sh, 기록용). 요청문의 환경별 전환표를 먼저 연다. 끔에서는 웹검색을 허용하고, 켬에서는 ODA Intelligence의 실제 호출 표시를 확인한다. 전환이 어려우면 V2의 두 답에서 값·출처·기준연도를 찾아 같은 비교표에 기록한다.</aside>
 </section>
 
@@ -299,12 +298,11 @@
 <section class="slide" data-layout="exercise" aria-labelledby="t15" hidden>
   <h1 id="t15">선택 실습 2 · 보고서 수치 대조</h1>
   <div class="content ex-grid">
-    <dl class="practice-guide">
-      <div><dt>열기</dt><dd><b>실습자료/</b>를 연 AI 대화 · 딜리 PDF 29쪽</dd></div>
-      <div><dt>요청문</dt><dd><b>실습_요청문.md → 실습 2</b><br>“모든 수치를 공식 데이터와 대조해 표로”</dd></div>
-      <div><dt>완료</dt><dd>대조표에서 모성사망비 한 행의 연도·출처 확인</dd></div>
-      <div><dt>막히면</dt><dd><b>V3</b>의 표에서 142를 찾고, 16장의 WHO 2017년 추정치와 대조</dd></div>
-    </dl>
+    <div class="prompt-guide"><p class="guide-location">AI 앱에서 실습자료/ 열기 · 딜리 PDF 29쪽</p>
+      <div class="student-prompt"><p id="ex15-quant" data-prompt-text="quant">모든 수치를 공식 데이터와 대조해 표로</p><button type="button" data-copy-prompt="ex15-quant" aria-describedby="ex15-quant">문장 복사</button></div>
+      <p class="prompt-status" role="status"></p>
+      <p class="practice-outcome"><b>완료</b> 모성사망비 한 행의 값·기준연도·출처</p><p class="practice-outcome"><b>막히면</b> V3에서 142를 찾아 16장 WHO 2017년 값과 대조</p>
+    </div>
     <figure class="demo" data-video="V3">
       <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V3">V3 크게</button><div class="demo-still"><p class="demo-head">완료 결과 예시</p><table class="demo-table"><thead><tr><th>보고서 수치</th><th>대조</th><th>판정</th></tr></thead><tbody><tr><td>모성사망비 142 (p.29)</td><td>WHO 2017판 p.91</td><td>일치 · 판 미기재</td></tr><tr><td>ANC4 77% (p.29)</td><td>DHS 2016</td><td>출처 표기 차이</td></tr><tr><td>원화 1,448백만원 (p.6)</td><td>재계산 14,448</td><td>불일치</td></tr></tbody></table></div></div>
       <figcaption><span class="cap-still">강사 시험 실행 · Claude Code·Antigravity</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
@@ -398,12 +396,11 @@
 <section class="slide" data-layout="exercise" aria-labelledby="policy-exercise" hidden>
   <h1 id="policy-exercise">선택 실습 3 · 정책 근거 찾기</h1>
   <div class="content ex-grid">
-    <dl class="practice-guide">
-      <div><dt>열기</dt><dd><b>실습자료/wiki/README.md</b> · 딜리 PDF 23쪽</dd></div>
-      <div><dt>요청문</dt><dd><b>실습_요청문.md → 실습 3</b>을 AI 대화창에 붙여 넣기</dd></div>
-      <div><dt>완료</dt><dd>정책 대조표에서 한 행을 골라 원문 쪽 확인</dd></div>
-      <div><dt>막히면</dt><dd><b>V9</b>로 표 한 행 확인. 딜리 23쪽과 KOICA 보건 중기전략 PDF 23쪽 대조</dd></div>
-    </dl>
+    <div class="prompt-guide"><p class="guide-location">실습자료/wiki/README.md · 딜리 PDF 23쪽</p>
+      <div class="student-prompt"><p id="ex19-policy" data-prompt-text="policy">보고서의 정책 부합성 서술을 위키의 KOICA 보건 중기전략·국가지원계획 2022·동티모르 국가보건전략(NHSSP)과 대조해 표로 정리해줘. 위키 페이지와 원문 쪽을 같이 적어줘.</p><button type="button" data-copy-prompt="ex19-policy" aria-describedby="ex19-policy">문장 복사</button></div>
+      <p class="prompt-status" role="status"></p>
+      <p class="practice-outcome"><b>완료</b> 정책 대조표 한 행을 원문 쪽에서 확인</p><p class="practice-outcome"><b>막히면</b> V9 시청 후 딜리 23쪽과 보건 중기전략 23쪽 대조</p>
+    </div>
     <figure class="demo" data-video="V9">
       <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V9">V9 크게</button><div class="demo-still"><p class="demo-head">완료 결과 예시</p><table class="demo-table"><thead><tr><th>보고서 서술</th><th>기준 문서</th><th>판정</th></tr></thead><tbody><tr><td>중기전략 연계 (p.23·26)</td><td>모자보건 = SO1</td><td>설명 필요</td></tr><tr><td>"CP에 부합" (p.24)</td><td>산전진찰·분만과 직접 대응하는 CP 지표 없음</td><td>설명 필요</td></tr><tr><td>신남방 추진 (p.24)</td><td>같은 보고서 p.9 "X"</td><td>불일치</td></tr></tbody></table></div></div>
       <figcaption><span class="cap-still">강사 시험 실행 · Claude Code 92초</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
@@ -501,12 +498,13 @@
 <section class="slide" data-layout="exercise" aria-labelledby="t22" hidden>
   <h1 id="t22">선택 실습 4 · 보건소 수치 다시 계산하기</h1>
   <div class="content ex-grid">
-    <dl class="practice-guide">
-      <div><dt>열기</dt><dd><b>실습자료/데이터/</b>의 데이터_설명.md와 observations.csv</dd></div>
-      <div><dt>요청문</dt><dd><b>실습_요청문.md → 4-1~4-3</b>을 같은 대화에 차례로 입력</dd></div>
-      <div><dt>완료</dt><dd>표 26의 합계율 108.9% 확인. 코드는 <b>실습자료/checks/consistency.py</b>에 저장</dd></div>
-      <div><dt>막히면</dt><dd><b>V5</b> 또는 23장의 ‘② 합계율 재계산’으로 보고값 113.4%와 비교</dd></div>
-    </dl>
+    <div class="prompt-guide"><p class="guide-location">실습자료/데이터/ · 같은 대화에서 차례로 전송</p>
+      <div class="student-prompt"><span class="prompt-number">4-1</span><p id="ex24-data-1" data-prompt-text="data-1">데이터/데이터_설명.md를 읽고 데이터 구조를 요약해줘.</p><button type="button" data-copy-prompt="ex24-data-1" aria-describedby="ex24-data-1">4-1 복사</button></div>
+      <div class="student-prompt"><span class="prompt-number">4-2</span><p id="ex24-data-2" data-prompt-text="data-2">데이터/observations.csv를 데이터/indicator_rules.csv의 규칙으로 점검하고, 위반 후보를 원문 쪽과 함께 표로 보여줘.</p><button type="button" data-copy-prompt="ex24-data-2" aria-describedby="ex24-data-2">4-2 복사</button></div>
+      <div class="student-prompt"><span class="prompt-number">4-3</span><p id="ex24-data-3" data-prompt-text="data-3">점검에 쓴 코드를 이 실습 폴더의 checks/consistency.py에 저장해줘.</p><button type="button" data-copy-prompt="ex24-data-3" aria-describedby="ex24-data-3">4-3 복사</button></div>
+      <p class="prompt-status" role="status"></p>
+      <p class="practice-outcome"><b>완료</b> 전체율 108.9%와 checks/consistency.py 확인</p><p class="practice-outcome"><b>막히면</b> V5 또는 23장의 ‘② 합계율 재계산’</p>
+    </div>
     <figure class="demo" data-video="V5">
       <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V5">V5 크게</button><div class="demo-still"><p class="demo-head">완료 결과 예시</p><table class="demo-table"><thead><tr><th>위반 (쪽)</th><th>내용</th><th>판정</th></tr></thead><tbody><tr><td>합계 행 (p.49)</td><td>ANC1 113.4 → 108.9%</td><td>불일치</td></tr><tr><td>철분제 열 (p.49)</td><td>= ANC4 열</td><td>설명 필요</td></tr><tr><td>아이나로 ANC1 (p.34)</td><td>2019년 111%</td><td>설명 필요</td></tr></tbody></table><p class="demo-tool"><i></i>checks/consistency.py 저장</p></div></div>
       <figcaption><span class="cap-still">강사 시험 실행 · Claude Code</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
@@ -556,12 +554,11 @@
 <section class="slide" data-layout="exercise" aria-labelledby="t26" hidden>
   <h1 id="t26">선택 실습 5 · AI의 1차 검증</h1>
   <div class="content ex-grid">
-    <dl class="practice-guide">
-      <div><dt>열기</dt><dd>AI 앱에서 <b>실습자료/</b> 열기 · 딜리 예비조사 PDF</dd></div>
-      <div><dt>요청문</dt><dd><b>실습_요청문.md → 실습 5</b><br>“딜리 예비조사 보고서 검증해줘.”</dd></div>
-      <div><dt>완료</dt><dd>현재 대화에 1차 결과 보존 · 같은 질문으로 재검증할 기준점</dd></div>
-      <div><dt>막히면</dt><dd><b>V7</b>으로 1차 결과 확인 → 29장에서 검증 방법 개선</dd></div>
-    </dl>
+    <div class="prompt-guide"><p class="guide-location">AI 앱에서 내 실습자료/ 사본 열기</p>
+      <div class="student-prompt"><p id="ex28-review" data-prompt-text="review">딜리 예비조사 보고서 검증해줘.</p><button type="button" data-copy-prompt="ex28-review" aria-describedby="ex28-review">문장 복사</button></div>
+      <p class="prompt-status" role="status"></p>
+      <p class="practice-outcome"><b>완료</b> 첫 답을 현재 대화에 보존 → 29장 재실행의 기준</p><p class="practice-outcome"><b>막히면</b> V7로 1차 결과 확인 후 29장으로 이동</p>
+    </div>
     <figure class="demo" data-video="V7">
       <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V7">V7 크게</button><div class="demo-still"><p class="demo-head">AI의 1차 지적 예시</p><table class="demo-table"><thead><tr><th>지적 (쪽)</th><th>판정</th><th>심각도</th></tr></thead><tbody><tr><td>원화 환산 1,448백만원 (p.6)</td><td>불일치</td><td>높음</td></tr><tr><td>철분 = ANC4 (p.49)</td><td>설명 필요</td><td>중간</td></tr><tr><td>신남방·CPS 서술 충돌 (p.9·22·24)</td><td>불일치</td><td>중간</td></tr></tbody></table></div></div>
       <figcaption><span class="cap-still">강사 예시 · Claude Code B1의 1차 지적</span><span class="cap-video">V7 · AI의 1차 지적</span></figcaption>
@@ -574,36 +571,18 @@
 <!-- 29 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t27" hidden>
   <h1 id="t27">필수 실습 · 검증 방법 개선과 재실행</h1>
-  <div class="content">
-    <div class="feedback-grid">
-      <div>
-        <ol class="steps">
-          <li>놓친 이유에 맞춰 개선 요청 하나 선택</li>
-          <li>실습 사본의 AI 대화창에 전송<br>수정된 파일과 변경 전후 내용 확인</li>
-          <li>같은 질문 또는 데이터로 재실행<br>이전 결과와 달라진 판정 확인</li>
-        </ol>
-        <p class="completion"><span>완료 결과</span>개선된 스킬 또는 도구 + 재검증 결과</p>
-      </div>
-      <div class="feedback-options">
-        <div>
-          <h2>기자재 권고를 ‘일치’로 묶은 경우</h2>
-          <p>검증 스킬에 권고별 원문·쪽수 확인 규칙 추가</p>
-          <button type="button" data-feedback-copy="skill-request">스킬 개선 요청 복사</button>
-          <template id="skill-request">내 실습용 사본에서 skills/plan-review/SKILL.md를 실제로 고쳐줘. 선행사업의 교훈을 검증할 때는 한 문단에 섞인 권고를 주장별로 나누고, 각각을 직접 뒷받침하는 선행 평가의 원문과 쪽수를 대조하도록 해줘. 직접 근거가 없으면 후속 사업의 제안과 구분해 확인 불가로 남겨줘. 이 사업의 정답이나 수치는 규칙에 넣지 말고, 수정한 파일과 변경 전후 규칙을 보여줘.</template>
-        </div>
-        <div>
-          <h2>표 26의 합계율을 단순평균한 경우</h2>
-          <p>24장 점검 코드에 분모가 다른 두 기관의 자동 검산 추가</p>
-          <button type="button" data-feedback-copy="tool-request">도구 개선 요청 복사</button>
-          <template id="tool-request">24장에서 만든 내 실습용 사본의 checks/consistency.py를 개선해줘. 보건소별 분자·분모로 전체 이용률을 다시 계산하고 보고서 합계와 나란히 출력해줘. 보고서의 합계 행은 중복 합산하지 말고 분모가 없거나 0이면 확인 불가로 남겨줘. 이미 재계산 기능이 있으면 그것을 재사용해, 분자/분모가 1/2와 9/10인 두 기관에서 비율의 단순평균을 전체율로 쓰는 오류를 잡는 자동 검산을 추가해줘. 원자료나 정답을 코드에 박아 넣지 말고 바뀐 파일과 검산 결과를 보여줘.</template>
-        </div>
-        <p id="feedback-status" role="status"></p>
-        <textarea id="feedback-fallback" aria-label="선택한 AI 요청문" readonly hidden></textarea>
-      </div>
-    </div>
+  <div class="content stage-content">
+    <fieldset class="stage-choices"><legend>같은 대상의 ‘개선’ → ‘재검증·재실행’ 순서로 전송</legend><label><input type="radio" name="prompt-stage" value="skill-update" checked><span>스킬 · 개선</span></label><label><input type="radio" name="prompt-stage" value="review"><span>스킬 · 재검증</span></label><label><input type="radio" name="prompt-stage" value="tool-update"><span>도구 · 개선</span></label><label><input type="radio" name="prompt-stage" value="tool-retest"><span>도구 · 재실행</span></label></fieldset>
+    <div class="stage-panels"><section class="stage-panel" data-stage="skill-update" aria-label="스킬 · 개선"><h2 class="print-stage-title">스킬 · 개선</h2><p class="stage-help">기자재 권고의 근거를 뭉뚱그린 경우 · 내 사본에서 AI에게 파일 수정 요청</p><div class="student-prompt"><p id="ex29-skill-update" data-prompt-text="skill-update">내 실습용 사본에서 skills/plan-review/SKILL.md를 실제로 고쳐줘. 선행사업의 교훈을 검증할 때는 한 문단에 섞인 권고를 주장별로 나누고, 각각을 직접 뒷받침하는 선행 평가의 원문과 쪽수를 대조하도록 해줘. 직접 근거가 없으면 후속 사업의 제안과 구분해 확인 불가로 남겨줘. 이 사업의 정답이나 수치는 규칙에 넣지 말고, 수정한 파일과 변경 전후 규칙을 보여줘.</p><button type="button" data-copy-prompt="ex29-skill-update" aria-describedby="ex29-skill-update">문장 복사</button></div></section>
+<section class="stage-panel" data-stage="review" aria-label="스킬 · 재검증" hidden><h2 class="print-stage-title">스킬 · 재검증</h2><p class="stage-help">수정된 SKILL.md 확인 → 새 대화에서 개선 전과 같은 질문</p><div class="student-prompt"><p id="ex29-review" data-prompt-text="review">딜리 예비조사 보고서 검증해줘.</p><button type="button" data-copy-prompt="ex29-review" aria-describedby="ex29-review">문장 복사</button></div></section>
+<section class="stage-panel" data-stage="tool-update" aria-label="도구 · 개선" hidden><h2 class="print-stage-title">도구 · 개선</h2><p class="stage-help">24장 코드 사용 · 없으면 ZIP의 실습_시작코드/consistency.py를 실습자료/checks/에 복사</p><div class="student-prompt"><p id="ex29-tool-update" data-prompt-text="tool-update">24장에서 만든 내 실습용 사본의 checks/consistency.py를 개선해줘. 보건소별 분자·분모로 전체 이용률을 다시 계산하고 보고서 합계와 나란히 출력해줘. 보고서의 합계 행은 중복 합산하지 말고 분모가 없거나 0이면 확인 불가로 남겨줘. 이미 재계산 기능이 있으면 그것을 재사용해, 분자/분모가 1/2와 9/10인 두 기관에서 비율의 단순평균을 전체율로 쓰는 오류를 잡는 자동 검산을 추가해줘. 원자료나 정답을 코드에 박아 넣지 말고 바뀐 파일과 검산 결과를 보여줘.</p><button type="button" data-copy-prompt="ex29-tool-update" aria-describedby="ex29-tool-update">문장 복사</button></div></section>
+<section class="stage-panel" data-stage="tool-retest" aria-label="도구 · 재실행" hidden><h2 class="print-stage-title">도구 · 재실행</h2><p class="stage-help">같은 CSV와 두 기관 반례로 실행 · 분모 공란·0 처리 및 자동 검산 확인</p><div class="student-prompt"><p id="ex29-tool-retest" data-prompt-text="tool-retest">같은 observations.csv를 개선한 checks/consistency.py로 다시 점검해줘. 표 26 ANC1의 보고율·재계산율과 두 기관 검산 결과를 보여줘. 변경 전 실행과 비교해 어떤 오류를 이제 자동으로 잡는지 설명해줘.</p><button type="button" data-copy-prompt="ex29-tool-retest" aria-describedby="ex29-tool-retest">문장 복사</button></div></section>
+</div>
+    <p class="prompt-status" role="status"></p>
+    <p class="practice-outcome"><b>완료</b> 개선된 파일과 같은 입력의 전후 결과 확인</p>
   </div>
-  <footer><span>실습_요청문.md → 실습 5-2 · 파일 수정이 어려우면 31장 V8의 스킬 변경 전후 비교</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">실습자료 사본을 개인 폴더에 두고 진행한다. 선택 기준은 1차 검증이 놓친 이유다. A는 기자재 교훈을 한 판정에 묶었던 실제 사례다. AI에게 개별 사업의 답 대신 반복 적용할 검증 규칙을 스킬 파일에 추가시키고 변경 전후 차이를 확인한다. 새 대화에서 28장의 동일 요청을 보내 현지업체 선정과 상주 교육의 출처를 각각 판정하는지 대조한다. B는 24장에서 파일을 만든 사람의 경로다. 분모가 다른 두 기관의 반례를 AI에게 주고 점검 도구를 개선시킨다. 같은 관측자료로 다시 실행해 보고율 113.4%, 합산율 108.9% 및 반례의 합산율 83.3%를 확인한다. 누락 원인에 따라 한 경로를 선택하면 된다. 5분은 개선 요청과 변경 확인을 위한 시간이다. 전체 보고서 재실행이 오래 걸리면 30~31장 시연 중 계속한다. 파일 수정이 어려우면 강사 V8에서 실제 스킬 변경과 동일 입력 재검증 결과를 비교한다. V8에서 바뀐 추적 파일은 SKILL.md 한 개다. B의 코드 수정은 별도의 실습으로 시연 영상의 실측 결과에 포함하지 않는다.</aside>
+  <footer><span>파일 수정이 어려우면 31장 V8의 스킬 변경 전후 비교</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">실습자료 사본을 개인 폴더에 두고 진행한다. 선택 기준은 1차 검증이 놓친 이유다. A는 기자재 교훈을 한 판정에 묶었던 실제 사례다. AI에게 개별 사업의 답 대신 반복 적용할 검증 규칙을 스킬 파일에 추가시키고 변경 전후 차이를 확인한다. 새 대화에서 28장의 동일 요청을 보내 현지업체 선정과 상주 교육의 출처를 각각 판정하는지 대조한다. B는 24장 코드를 개선하는 경로다. 파일이 없으면 수강생 ZIP의 실습_시작코드/consistency.py를 개인 사본의 checks/에 넣어 먼저 실행한다. 분모가 다른 두 기관의 반례를 AI에게 주고 점검 도구를 개선시킨다. 같은 관측자료로 다시 실행해 보고율 113.4%, 합산율 108.9% 및 반례의 합산율 83.3%를 확인한다. 누락 원인에 따라 한 경로를 선택하면 된다. 11월 10일 스킬 경로 리허설에서 1차 검증 4분 49초, 규칙 편집 44초, 재검증 6분 3초였다. 5분은 개선 요청과 변경 확인을 위한 시간이다. 전체 보고서 재실행이 오래 걸리면 30~31장 시연 중 계속한다. 파일 수정이 어려우면 강사 V8에서 실제 스킬 변경과 동일 입력 재검증 결과를 비교한다. V8에서 바뀐 추적 파일은 SKILL.md 한 개다. B의 코드 수정은 별도의 실습으로 시연 영상의 실측 결과에 포함하지 않는다.</aside>
 </section>
 
 <!-- 30 -->
@@ -669,9 +648,9 @@
       <li><b>AI 판정 재검토</b><p>AI가 제시한 원문 위치·대조 결과 확인 · 일치 / 불일치 / 설명 필요 / 확인 불가</p></li>
       <li><b>종합 의견 작성</b><p>사업 판단에 미치는 영향을 기준으로 정정·보완·추가 확인의 우선순위 결정</p></li>
     </ol>
-    <p class="bottom-note">반복되는 누락·계산 오류　스킬 또는 도구 개선 → 같은 입력으로 재검증</p>
+    <details class="work-prompt"><summary>현업용 AI 요청문 보기</summary><div class="student-prompt"><p id="ex32-work" data-prompt-text="work">이 계획에서 예산·성과지표·정책·사업 간 연계에 영향을 주는 주장을 검토 항목으로 나눠줘. 각 항목에 근거 쪽과 비교 대상, 사용한 기법, 대조 결과와 조치를 붙여줘. 반복되는 오판이 있으면 원인을 찾아 스킬 또는 도구의 변경안을 제시해줘. 내가 선택한 변경을 실습 사본에 적용한 뒤 같은 입력으로 재검증해 전후 차이를 보여줘.</p><button type="button" data-copy-prompt="ex32-work" aria-describedby="ex32-work">문장 복사</button></div><p class="prompt-status" role="status"></p></details>
   </div>
-  <footer><span>현업용 AI 요청문　실습_요청문.md → 내 업무에서 다시 쓰기</span><span class="right"><span class="pg"></span></span></footer>
+  <footer><span>반복 오류 · 스킬 또는 도구 개선 후 같은 입력으로 재검증</span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">내일 검토할 실제 사업계획에서 예산, 성과목표, 정책 부합성과 중복 가능성 중 중요한 쟁점을 먼저 정하게 한다. 원문과 데이터를 검토하고 항목별로 판단한 뒤 계획 수정에 미치는 영향순으로 묶는다. 확정할 근거가 부족한 항목은 요청할 자료와 함께 남긴다. 다음 장에서 딜리 사업의 종합 감수 결과를 본다.</aside>
 </section>
 
@@ -858,39 +837,29 @@
     if (event.key === 'End') { event.preventDefault(); move(slides.length - 1, true); }
   });
 
-  const installText = document.querySelector('#install-text');
-  document.querySelector('#copy-install').addEventListener('click', async () => {
-    const status = document.querySelector('#copy-status');
-    try {
-      await navigator.clipboard.writeText(installText.textContent);
-      status.textContent = '복사했습니다. AI 앱 대화창에 붙여 넣으세요.';
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(installText);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent = '문장을 선택했습니다. 복사해서 AI 앱에 붙여 넣으세요.';
-    }
-  });
-
-  const feedbackStatus = document.querySelector('#feedback-status');
-  const feedbackFallback = document.querySelector('#feedback-fallback');
-  document.querySelectorAll('[data-feedback-copy]').forEach(button => {
+  document.querySelectorAll('[data-copy-prompt]').forEach(button => {
     button.addEventListener('click', async () => {
-      const prompt = document.getElementById(button.dataset.feedbackCopy).content.textContent.trim();
-      feedbackFallback.hidden = true;
+      const source = document.getElementById(button.dataset.copyPrompt);
+      const status = button.closest('.slide').querySelector('.prompt-status');
       try {
-        await navigator.clipboard.writeText(prompt);
-        feedbackStatus.textContent = '복사 완료 · 실습 사본의 AI 대화창에 붙여넣기';
+        await navigator.clipboard.writeText(source.textContent);
+        status.textContent = '복사 완료 · AI 대화창에 붙여넣기';
       } catch {
-        feedbackFallback.hidden = false;
-        feedbackFallback.value = prompt;
-        feedbackFallback.focus({preventScroll: true});
-        feedbackFallback.select();
-        feedbackStatus.textContent = '선택된 요청문을 복사해 AI 대화창에 붙여넣기';
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = '선택된 문장을 복사해 AI 대화창에 붙여넣기';
       }
     });
+  });
+  const stageChoices = document.querySelector('.stage-choices');
+  stageChoices.addEventListener('change', event => {
+    document.querySelectorAll('.stage-panel').forEach(panel => {
+      panel.hidden = panel.dataset.stage !== event.target.value;
+    });
+    stageChoices.closest('.slide').querySelector('.prompt-status').textContent = '';
   });
 
   document.querySelectorAll('a[data-case-slide]').forEach(link => {

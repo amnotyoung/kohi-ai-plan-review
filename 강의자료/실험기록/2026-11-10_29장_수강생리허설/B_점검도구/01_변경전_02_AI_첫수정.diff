@@ -1,0 +1,10 @@
+--- 01_변경전.py
++++ 02_AI_첫수정.py
+@@ -31 +31,2 @@
+-            raise ValueError(f"{table} {indicator}: 보건소 또는 총합 행 확인 필요")
++            print(f"{table} {indicator}: 보건소 또는 총합 행 확인 필요")
++            continue
+@@ -36 +37,2 @@
+-            raise ValueError(f"{table} {indicator}: 총합 건수 불일치")
++            print(f"{table} {indicator}: 총합 건수 불일치")
++            continue
