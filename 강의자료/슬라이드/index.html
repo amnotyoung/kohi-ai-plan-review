@@ -9,6 +9,10 @@
   <link rel="stylesheet" href="slides.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#101d14"/></marker>
+  <marker id="arw-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a948a"/></marker>
+</defs></svg>
 <main id="viewport" aria-label="발표 슬라이드">
 <div id="deck">
 
@@ -22,26 +26,28 @@
 </section>
 
 <!-- 2 진행 순서 -->
-<section class="slide" data-layout="table" aria-labelledby="t2" hidden>
+<section class="slide" data-layout="data" aria-labelledby="t2" hidden>
   <h1 id="t2">진행 순서</h1>
   <div class="content">
-    <div class="table-wrap">
-      <table aria-labelledby="t2">
-        <colgroup><col style="width:16%"><col style="width:62%"><col style="width:22%"></colgroup>
-        <thead><tr><th scope="col">시간</th><th scope="col">섹션</th><th scope="col">실습</th></tr></thead>
-        <tbody>
-          <tr><td>15:00</td><td>1. 검증할 문서와 파싱</td><td>실습 0</td></tr>
-          <tr><td>15:14</td><td>2. 에이전트 대신 도구·스킬</td><td>실습 1</td></tr>
-          <tr><td>15:28</td><td>3. 검증 프레임과 공식 데이터 대조</td><td>실습 2</td></tr>
-          <tr><td class="muted">15:50</td><td class="muted">휴식</td><td></td></tr>
-          <tr><td>16:00</td><td>4. 선행 사업·타 기관 대조</td><td>실습 3·4</td></tr>
-          <tr><td>16:25</td><td>5. 스킬로 역검증, git으로 관리</td><td>실습 5</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <svg class="dg" viewBox="0 0 1152 380" role="img" aria-label="15:00 1. 검증할 문서와 파싱(실습 0), 15:14 2. 에이전트 대신 도구·스킬(실습 1), 15:28 3. 검증 프레임과 공식 데이터 대조(실습 2), 15:50 휴식, 16:00 4. 선행 사업·타 기관 대조(실습 3·4), 16:25 5. 스킬로 역검증, git으로 관리(실습 5), 16:50 종료">
+      <g class="grid"><line x1="460" y1="26" x2="460" y2="372"/><line x1="648.7" y1="26" x2="648.7" y2="372"/><line x1="837.5" y1="26" x2="837.5" y2="372"/><line x1="1026.2" y1="26" x2="1026.2" y2="372"/><line x1="1151" y1="26" x2="1151" y2="372"/></g>
+      <text class="ts" x="460" y="10" text-anchor="middle">15:00</text><text class="ts" x="648.7" y="10" text-anchor="middle">15:30</text><text class="ts" x="837.5" y="10" text-anchor="middle">16:00</text><text class="ts" x="1026.2" y="10" text-anchor="middle">16:30</text><text class="ts" x="1152" y="10" text-anchor="end">16:50</text>
+      <text class="t" x="0" y="60">1. 검증할 문서와 파싱</text>
+      <rect class="soft-l" x="460" y="43" width="88.1" height="34"/><text class="ts" x="470" y="60">실습 0</text>
+      <text class="t" x="0" y="118">2. 에이전트 대신 도구·스킬</text>
+      <rect class="soft-l" x="548.1" y="101" width="88" height="34"/><text class="ts" x="558" y="118">실습 1</text>
+      <text class="t" x="0" y="176">3. 검증 프레임과 공식 데이터 대조</text>
+      <rect class="soft-l" x="636.1" y="159" width="138.4" height="34"/><text class="ts" x="646" y="176">실습 2</text>
+      <text class="ts" x="0" y="234">휴식</text>
+      <rect class="box-d" x="774.5" y="217" width="63" height="34"/>
+      <text class="t" x="0" y="292">4. 선행 사업·타 기관 대조</text>
+      <rect class="soft-l" x="837.5" y="275" width="157.2" height="34"/><text class="ts" x="847" y="292">실습 3·4</text>
+      <text class="t" x="0" y="350">5. 스킬로 역검증, git으로 관리</text>
+      <rect class="soft-l" x="994.7" y="333" width="157.3" height="34"/><text class="ts" x="1005" y="350">실습 5</text>
+    </svg>
   </div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">섹션 3·4는 13장 검증 프레임의 네 칸을 도는 순서(3 = 공식 데이터, 4 = 선행 사업·타 기관). 실습은 모두 같은 실습 폴더에서 진행.</aside>
+  <aside class="notes">섹션 3·4는 13장 검증 프레임의 네 칸을 도는 순서(3 = 공식 데이터, 4 = 선행 사업·타 기관). 막대 길이가 시간. 실습은 모두 같은 실습 폴더에서 진행.</aside>
 </section>
 
 <!-- 3 간지 1 -->
@@ -55,15 +61,33 @@
 <section class="slide" data-layout="concept" aria-labelledby="t4" hidden>
   <h1 id="t4">오늘 검증할 계획서</h1>
   <div class="content">
-    <p class="key-message long">동티모르 딜리 모자보건 사업 예비조사 결과보고서</p>
-    <ol class="process two">
-      <li><h2>선행 사업</h2><p><span>아이나로주 모성보건 · 490만 달러</span><span>2015–2020 · 종료평가 보고서</span></p></li>
-      <li class="focus"><h2>후속 사업</h2><p><span>딜리 모자보건 · 1,120만 달러</span><span>2024–2030 · 예비조사 보고서</span></p></li>
-    </ol>
-    <p class="completion"><span>완료 결과</span>근거가 붙은 검증 메모 1건</p>
+    <div class="doc-row">
+      <img class="doc-cover" src="assets/dili-cover.jpg" alt="딜리 모자보건 예비조사 결과보고서 표지 (KOICA, 2023.2)">
+      <div>
+        <p class="key-message mid">동티모르 딜리 모자보건 사업<br>예비조사 결과보고서</p>
+        <p class="completion" style="margin-top:0"><span>완료 결과</span>근거가 붙은 검증 메모 1건</p>
+      </div>
+    </div>
+    <svg class="dg" viewBox="0 0 1152 210" style="margin-top:28px" role="img" aria-label="연표: 아이나로주 모성보건 2015–2020, 종료평가 보고서 2020, 딜리 예비조사 보고서 2023.2, 딜리 모자보건 2024–2030">
+      <line class="ln-m" x1="0" y1="170" x2="1152" y2="170"/>
+      <g class="ts"><text x="64" y="194" text-anchor="middle">2015</text><text x="384" y="194" text-anchor="middle">2020</text><text x="704" y="194" text-anchor="middle">2025</text><text x="1024" y="194" text-anchor="middle">2030</text></g>
+      <g class="ln-m"><line x1="64" y1="164" x2="64" y2="176"/><line x1="384" y1="164" x2="384" y2="176"/><line x1="704" y1="164" x2="704" y2="176"/><line x1="1024" y1="164" x2="1024" y2="176"/></g>
+      <g>
+        <rect class="soft-l" x="64" y="20" width="384" height="36"/><text class="t" x="78" y="38">아이나로주 모성보건 · 490만 달러</text>
+        <rect x="430" y="104" width="16" height="16" fill="#101d14"/><text class="t" x="418" y="112" text-anchor="end">종료평가 보고서 2020</text>
+      </g>
+      <g data-build="1">
+        <rect class="soft-l" x="640" y="20" width="448" height="36"/><text class="t" x="654" y="38">딜리 모자보건 · 1,120만 달러</text>
+        <rect class="focus" x="572" y="102" width="20" height="20"/><text class="tb" x="604" y="112">예비조사 보고서 2023.2 · 오늘 검증</text>
+      </g>
+      <g data-build="2">
+        <path class="ln" d="M440 100 Q 508 66 576 98" marker-end="url(#arw)"/>
+        <text class="ts" x="508" y="70" text-anchor="middle">종적 대조</text>
+      </g>
+    </svg>
   </div>
   <footer><span>KOICA, 2023.2 조사·2024 발간 · 원문 <a href="https://lib.koica.go.kr/search/detail/CATTOT000000045598">lib.koica.go.kr/search/detail/CATTOT000000045598</a></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">실제 공개 문서. KOICA ODA 도서관에서 Aside 채팅에 "보건 분야 예비조사 보고서 중 원문 공개본"을 요청해 찾음 — 횡적 검증 도구를 자료 탐색에도 쓴 예. 선행 사업 종료평가가 있어서 과거·현재·미래 대조가 가능.</aside>
+  <aside class="notes">실제 공개 문서. KOICA ODA 도서관에서 Aside 채팅에 "보건 분야 예비조사 보고서 중 원문 공개본"을 요청해 찾음 — 횡적 검증 도구를 자료 탐색에도 쓴 예. 선행 사업 종료평가(2020)가 있어서 그 교훈·기초선을 후속 사업 예비조사(2023.2)가 이어받았는지 대조 가능. 클릭: 후속 사업 → 종적 대조 화살표.</aside>
 </section>
 
 <!-- 5 -->
@@ -84,26 +108,31 @@
 <!-- 6 -->
 <section class="slide" data-layout="compare" aria-labelledby="t6" hidden>
   <h1 id="t6">표가 깨지면 검증도 깨짐</h1>
-  <div class="content compare">
-    <div class="before">
-      <h2>일반 텍스트 추출</h2>
-      <ul class="points">
-        <li>값 <code>42.00%</code>: 28번째 줄</li>
-        <li>지표명 "숙련조산인력에 의한 분만율": 226번째 줄</li>
-        <li>값과 지표의 연결: AI 추측</li>
-      </ul>
-    </div>
-    <div class="after">
-      <h2>kordoc</h2>
-      <ul class="points">
-        <li>기획단계 › 기초선 › 숙련조산인력에 의한 분만율 = <code>42.00%</code></li>
-        <li>병합 셀까지 표 구조 보존</li>
-        <li>값과 지표의 연결: 원문 그대로</li>
-      </ul>
+  <div class="content">
+    <p class="src-label">원문: 아이나로 종료평가보고서 PDF 27쪽 &lt;표 6&gt;</p>
+    <div class="src-img"><img src="assets/p27-table.png" alt="원문 표: 성과지표 숙련조산인력에 의한 분만율, 기초선 42.00%, 목표치 44.10%, 중간선 35.50%, 종료선 63.00%"><span class="mark" aria-hidden="true"></span></div>
+    <div class="cols" style="margin-top:24px">
+      <div data-build="1">
+        <p class="src-label">일반 텍스트 추출</p>
+<pre class="excerpt"><span class="no"> 28 </span> <span class="hl">42.00%</span>
+<span class="no"> 30 </span> 44.10%
+<span class="no">  ⋮ </span>
+<span class="no">226 </span> <span class="hl">숙련조산인력에 의한 분만율 (%)</span>
+<span class="no">236 </span> 기초선</pre>
+        <p class="verdict"><b>연결:</b> AI 추측</p>
+      </div>
+      <div data-build="2">
+        <p class="src-label">kordoc</p>
+        <table class="mini">
+          <thead><tr><th rowspan="2">성과지표</th><th colspan="2">기획단계</th></tr><tr><th>기초선</th><th>목표치</th></tr></thead>
+          <tbody><tr><td>숙련조산인력에 의한 분만율 (%)</td><td class="hl">42.00%</td><td>44.10%</td></tr></tbody>
+        </table>
+        <p class="verdict"><b>연결:</b> 원문 그대로 (병합 셀 보존)</p>
+      </div>
     </div>
   </div>
-  <footer><span>아이나로 종료평가보고서 PDF 27쪽 &lt;표 6&gt;</span><span class="right"><button class="play" type="button" data-video="V1">V1</button><span class="pg"></span></span></footer>
-  <aside class="notes">근거 자료는 근거_파싱비교.md. 검증 품질의 상한은 파싱 품질. 보고서의 핵심 정보는 대부분 표와 병합 셀에 있음. 영상 V1: 왼쪽도 42.00%·44.10%를 답하지만 "지표명과 수치가 떨어져 있어 확정은 아님"이라고 밝힘 — 같은 값, 다른 확신.</aside>
+  <footer><span>아이나로 종료평가보고서 PDF 27쪽 &lt;표 6&gt; · 추출 비교: 근거_파싱비교.md</span><span class="right"><button class="play" type="button" data-video="V1">V1</button><span class="pg"></span></span></footer>
+  <aside class="notes">위: 사람이 보는 원문 표. 클릭 1: 일반 텍스트 추출(pdftotext 기본 모드)에서는 값 42.00%(28행)와 지표명(226행)이 약 200줄 떨어짐 → AI가 추측으로 연결. 클릭 2: kordoc은 '기획단계' 병합 머리글 아래 기초선·목표치까지 표 구조를 보존 → 원문 그대로 연결. 검증 품질의 상한은 파싱 품질. 보고서의 핵심 정보는 대부분 표와 병합 셀에 있음. 영상 V1: 왼쪽도 42.00%·44.10%를 답하지만 "지표명과 수치가 떨어져 있어 확정은 아님"이라고 밝힘 — 같은 값, 다른 확신.</aside>
 </section>
 
 <!-- 7 -->
@@ -111,14 +140,33 @@
   <h1 id="t7">HWP도 AI가 직접 파싱</h1>
   <div class="content">
     <p class="key-message">AI에게 파싱 도구 제공</p>
-    <ul class="points">
-      <li>대상: HWP·HWPX·PDF·DOCX 공공 보고서</li>
-      <li>kordoc: 4개 형식 모두 표 구조 보존</li>
-      <li>새 문서도 AI가 kordoc을 불러 직접 파싱</li>
-    </ul>
+    <svg class="dg" viewBox="0 0 1152 250" role="img" aria-label="AI가 kordoc에 파싱을 요청하면 kordoc이 HWP·HWPX·PDF·DOCX 문서를 읽어 표가 살아 있는 텍스트로 돌려줌">
+      <g>
+        <rect class="box-m" x="0" y="10" width="150" height="42"/><text class="tb" x="75" y="31" text-anchor="middle">HWP</text>
+        <rect class="box-m" x="0" y="64" width="150" height="42"/><text class="tb" x="75" y="85" text-anchor="middle">HWPX</text>
+        <rect class="box-m" x="0" y="118" width="150" height="42"/><text class="tb" x="75" y="139" text-anchor="middle">PDF</text>
+        <rect class="box-m" x="0" y="172" width="150" height="42"/><text class="tb" x="75" y="193" text-anchor="middle">DOCX</text>
+        <text class="ts" x="0" y="238">공공 보고서 형식</text>
+      </g>
+      <rect class="focus" x="420" y="72" width="220" height="80"/>
+      <text class="tl" x="530" y="102" text-anchor="middle">kordoc</text>
+      <text x="530" y="130" text-anchor="middle" font-size="19">표 구조 보존</text>
+      <rect class="box" x="930" y="72" width="222" height="80"/>
+      <text class="tl" x="1041" y="102" text-anchor="middle">AI</text>
+      <text class="ts" x="1041" y="130" text-anchor="middle">작업 환경</text>
+      <g data-build="1">
+        <path class="ln" d="M930 92 H644" marker-end="url(#arw)"/>
+        <text class="t" x="785" y="72" text-anchor="middle">① 파싱 요청 (파일·쪽)</text>
+        <g class="ln-m"><path d="M150 31 L416 92" marker-end="url(#arw-m)"/><path d="M150 85 L416 106" marker-end="url(#arw-m)"/><path d="M150 139 L416 120" marker-end="url(#arw-m)"/><path d="M150 193 L416 134" marker-end="url(#arw-m)"/></g>
+      </g>
+      <g data-build="2">
+        <path class="ln" d="M640 132 H926" marker-end="url(#arw)"/>
+        <text class="t" x="785" y="156" text-anchor="middle">② 표가 살아 있는 텍스트</text>
+      </g>
+    </svg>
   </div>
   <footer><span><a href="https://github.com/chrisryugj/kordoc">github.com/chrisryugj/kordoc</a></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">사람이 파싱해서 결과를 넘기는 것이 아니라, AI가 쓸 수 있는 파싱 도구를 연결해 둠. 그러면 AI가 필요한 문서·쪽을 스스로 골라 파싱함. 작업 환경에 파일을 그대로 올리면 서비스별 내부 파서가 처리하고, 특히 HWP는 읽지 못하거나 표가 풀리는 경우가 많음(당일 전 실제 비교 필요). 실습 폴더에는 시간을 아끼려고 kordoc 파싱본을 함께 넣어 두었지만, 실무에서 새 문서는 AI가 kordoc으로 직접 파싱.</aside>
+  <aside class="notes">사람이 파싱해서 결과를 넘기는 것이 아니라, AI가 쓸 수 있는 파싱 도구를 연결해 둠. 클릭 1: AI가 필요한 문서·쪽을 골라 kordoc에 요청하고, kordoc이 문서를 읽음. 클릭 2: 표 구조가 보존된 텍스트를 돌려받음. 작업 환경에 파일을 그대로 올리면 서비스별 내부 파서가 처리하고, 특히 HWP는 읽지 못하거나 표가 풀리는 경우가 많음(당일 전 실제 비교 필요). 실습 폴더에는 시간을 아끼려고 kordoc 파싱본을 함께 넣어 두었지만, 실무에서 새 문서는 AI가 kordoc으로 직접 파싱.</aside>
 </section>
 
 <!-- 8 간지 2 -->
@@ -132,25 +180,40 @@
 <section class="slide" data-layout="compare" aria-labelledby="t9" hidden>
   <h1 id="t9">에이전트 설계 대신 도구·스킬 제공</h1>
   <div class="content">
-    <div class="compare">
+    <div class="cols">
       <div class="before">
         <h2>예전</h2>
-        <ul class="points">
-          <li>팀·업무별 에이전트 (조직도 복제)</li>
-          <li>사고 순서를 사람이 미리 고정</li>
-          <li>전달마다 정보 손실 (전화 게임)</li>
-        </ul>
+        <svg class="dg" viewBox="0 0 544 250" role="img" aria-label="오케스트레이터 아래 의도 분류, 플래너, 분야별, 추천 에이전트가 정해진 순서로 요약을 넘기는 조직도형 구조">
+          <rect class="box" x="172" y="0" width="200" height="50"/><text class="tb" x="272" y="25" text-anchor="middle">오케스트레이터</text>
+          <text class="ts" x="386" y="25">조직도 복제</text>
+          <path class="ln-m" d="M272 50 V84 M59 84 H485 M59 84 V118 M201 84 V118 M343 84 V118 M485 84 V118"/>
+          <g font-size="20">
+            <rect class="box" x="0" y="118" width="118" height="50"/><text x="59" y="143" text-anchor="middle">의도 분류</text>
+            <rect class="box" x="142" y="118" width="118" height="50"/><text x="201" y="143" text-anchor="middle">플래너</text>
+            <rect class="box" x="284" y="118" width="118" height="50"/><text x="343" y="143" text-anchor="middle">분야별</text>
+            <rect class="box" x="426" y="118" width="118" height="50"/><text x="485" y="143" text-anchor="middle">추천</text>
+          </g>
+          <g class="ln"><path d="M118 143 H140" marker-end="url(#arw)"/><path d="M260 143 H282" marker-end="url(#arw)"/><path d="M402 143 H424" marker-end="url(#arw)"/></g>
+          <text class="ts" x="272" y="200" text-anchor="middle">사고 순서를 사람이 미리 고정</text>
+          <text class="ts" x="272" y="230" text-anchor="middle">단계마다 요약 전달 → 정보 손실 (전화 게임)</text>
+        </svg>
       </div>
-      <div class="after">
+      <div class="after" data-build="1">
         <h2>지금</h2>
-        <ul class="points">
-          <li><b>도구</b>: 에이전트 능력의 확장</li>
-          <li><b>스킬</b>: 에이전트 수행의 표준화</li>
-          <li><b>조율</b>: 에이전트가 직접 (Claude·Codex)</li>
-        </ul>
+        <svg class="dg" viewBox="0 0 544 250" role="img" aria-label="에이전트 하나에 도구, 스킬, 위키가 연결되고 계획·수행·조율을 한 에이전트가 맡음">
+          <text class="ts" x="272" y="30" text-anchor="middle">계획·수행·조율을 한 에이전트가</text>
+          <path class="ln" d="M120 125 H177 M367 125 H424 M272 155 V196"/>
+          <rect class="focus" x="177" y="95" width="190" height="60"/><text class="tb" x="272" y="125" text-anchor="middle">에이전트 하나</text>
+          <rect class="box" x="0" y="100" width="120" height="50"/><text class="tb" x="60" y="125" text-anchor="middle">도구</text>
+          <text class="ts" x="0" y="172">데이터 조회·kordoc</text>
+          <rect class="box" x="424" y="100" width="120" height="50"/><text class="tb" x="484" y="125" text-anchor="middle">스킬</text>
+          <text class="ts" x="544" y="172" text-anchor="end">plan-review</text>
+          <rect class="box" x="212" y="196" width="120" height="50"/><text class="tb" x="272" y="221" text-anchor="middle">위키</text>
+          <text class="ts" x="344" y="221">참고 문서</text>
+        </svg>
       </div>
     </div>
-    <p class="bottom-note">에이전트 하나 + 스킬: 서브에이전트 설계보다 품질 우위가 잦고 비용·지연도 낮은 편</p>
+    <p class="bottom-note" data-build="1">에이전트 하나 + 스킬: 서브에이전트 설계보다 품질 우위가 잦고 비용·지연도 낮은 편</p>
   </div>
   <footer><span>Anthropic, <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">"When to fold subagents into your main agent loop"</a> (2026-10-22) · 요약 <a href="https://clauding.de/en/posts/claude-platform-subagenten-hauptschleife/">clauding.de</a>, <a href="https://www.threads.com/@geumverse_ai/post/De4JSrWE79D">Threads @geumverse_ai</a></span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">Anthropic Applied AI 팀이 기업 배포를 비교한 결과, 라우터·플래너·분야별 서브에이전트를 주 에이전트로 합쳤을 때 나아진 경우가 많았음. 한 고객은 멀티에이전트 구조를 단일 에이전트 루프와 비교해 약 2배 빨랐음. 팀마다 에이전트를 하나씩 만들면 에이전트 구조가 조직도를 그대로 닮음(콘웨이 법칙). 원문의 구분이 오늘 실습 키트와 그대로 대응: 도구 = 조치를 하거나 실시간 데이터를 읽을 때(데이터 조회 도구·kordoc), 스킬 = 팀이 일하는 방식·기준(plan-review 스킬), 지식 베이스 = 가끔 필요한 참고자료(LLM 위키). 다만 원문도 서브에이전트가 검증·병렬 작업·권한 분리에는 여전히 유효하다고 함 — '에이전트 팀을 만들지 말라'가 아니라 '조직도대로 쪼개지 말고 도구·스킬부터'. 도구는 에이전트가 원래 못 하던 일(공식 데이터 조회, HWP 파싱, DB 질의)을 할 수 있게 해 줌. 스킬은 누가 언제 시켜도 같은 기준·같은 절차로 일하게 해 줌. 오늘 강사가 준 것은 데이터 조회 도구·파서·참고문서·DB·스킬뿐이고, 무엇을 언제 쓸지는 AI가 정함. 실습 5에서 직접 확인. clauding.de 글은 AI가 쓴 요약 기사이므로 원문을 먼저 표기함. 한국어 요약은 Threads @geumverse_ai 글(2026-10-24, 5개 연재): 의도 분류 → 플래너 → 분야 에이전트 → 추천 → 오케스트레이터 구조는 최신 모델에서 '사람이 사고 순서를 미리 고정해 둔 것'이 될 수 있음. 에이전트가 늘수록 중간 요약에서 정보가 빠지는 '전화 게임'이 반복됨. 계획을 세운 에이전트와 수행하는 에이전트가 같아야 실행 중 새 사실을 보고 계획을 바로 바꿈. 가장 기억할 말: 에이전트 구조를 회사 조직도처럼 만들지 말 것. 중요한 것은 더 많은 에이전트가 아니라 맥락·스킬·도구·평가·출력 가드레일의 설계 — 오늘 실습 키트로 치면 위키·AGENTS.md(맥락), plan-review(스킬), 데이터 조회·kordoc(도구), 검증거리 10건(평가), 판정기준(가드레일).</aside>
@@ -160,28 +223,34 @@
 <section class="slide" data-layout="compare" aria-labelledby="t10" hidden>
   <h1 id="t10">도구가 있어야 매번 같은 근거</h1>
   <div class="content">
-    <div class="compare">
+    <div class="cols">
       <div class="before">
         <h2>도구 없음 (웹검색)</h2>
-        <ul class="points">
-          <li>출처는 붙지만 자료 선택은 매번 다름</li>
-          <li>추정치 판·기준 연도 제각각</li>
-          <li>수치 활용의 적정성 별도 검증 필요</li>
-        </ul>
+        <svg class="dg" id="web-runs" viewBox="0 0 544 214" role="img" aria-label="웹검색은 실행마다 WHO 2000–2017판 142, 2000–2020판 204, WHO GHO 192, 기사·보고서 재인용 중 다른 자료를 고를 수 있음">
+          <g class="ln-m"><path d="M140 107 L220 28"/><path d="M140 107 L220 82"/><path d="M140 107 L220 136"/><path d="M140 107 L220 190"/></g>
+          <rect class="box" x="0" y="79" width="140" height="56"/><text class="tb" x="70" y="107" text-anchor="middle">웹검색</text>
+          <rect class="focus pick" x="220" y="7" width="324" height="42"/><text class="t" x="236" y="28" font-size="20">WHO 2000–2017판 · 142</text>
+          <rect class="box-m pick" x="220" y="61" width="324" height="42"/><text class="t" x="236" y="82" font-size="20">WHO 2000–2020판 · 204</text>
+          <rect class="box-m pick" x="220" y="115" width="324" height="42"/><text class="t" x="236" y="136" font-size="20">WHO GHO · 192</text>
+          <rect class="box-m pick" x="220" y="169" width="324" height="42"/><text class="t" x="236" y="190" font-size="20">기사·보고서 재인용</text>
+        </svg>
+        <p class="fig-cap">실행마다 고르는 자료가 달라질 수 있음 (예시)</p>
       </div>
       <div class="after">
         <h2>도구 있음</h2>
-        <ul class="points">
-          <li>정해진 공식 데이터 조회</li>
-          <li>같은 질문 → 같은 값·같은 기준</li>
-          <li>데이터 없으면 "확인 불가"</li>
-        </ul>
+        <svg class="dg" viewBox="0 0 544 214" role="img" aria-label="데이터 조회 도구는 매번 WHO GHO 2023년 192를 돌려줌">
+          <rect class="box" x="0" y="79" width="190" height="56"/><text class="tb" x="95" y="107" text-anchor="middle">데이터 조회 도구</text>
+          <path class="ln" d="M190 107 H266" marker-end="url(#arw)"/>
+          <rect class="focus" id="tool-run" x="270" y="86" width="274" height="42"/><text class="t" x="286" y="107" font-size="20">WHO GHO · 2023 · 192</text>
+        </svg>
+        <p class="fig-cap">같은 질문 → 같은 값·같은 기준, 없으면 "확인 불가"</p>
       </div>
     </div>
+    <div class="rerun"><button type="button" id="rerun-btn">다시 실행</button><span id="rerun-count">실행 1회째</span></div>
     <p class="bottom-note">API 키가 필요한 데이터: AI 혼자 접근 불가, 사람이 도구로 연결</p>
   </div>
-  <footer><span></span><span class="right"><button class="play" type="button" data-video="V2">V2</button><span class="pg"></span></span></footer>
-  <aside class="notes">요즘 AI는 도구가 없어도 웹검색으로 출처를 붙여 옴. 문제는 재현성 — 같은 질문에도 실행마다 다른 자료(WHO 추정 판, World Bank, 뉴스 기사)와 다른 기준 연도를 가져올 수 있어, AI가 어떤 수치를 골라 어떻게 썼는지 매번 다시 검증해야 함. 도구는 조회할 데이터와 기준을 고정해 같은 질문에 같은 근거를 돌려줌. 둘째, 인증이 필요한 데이터(API 키, 기관 내부 DB)는 AI가 스스로 열 수 없음 — 키를 발급받아 도구로 연결하는 일은 사람 몫. 오늘 쓰는 ODA Intelligence는 공개 게이트웨이라 수강생은 키 없이 사용.</aside>
+  <footer><span>값: WHO 모성사망 추정 2000–2017판·2000–2020판, WHO GHO (16장)</span><span class="right"><button class="play" type="button" data-video="V2">V2</button><span class="pg"></span></span></footer>
+  <aside class="notes">'다시 실행'을 누르면 왼쪽은 실행마다 다른 자료가 골라지고(예시 시뮬레이션), 오른쪽은 늘 같은 값 — 재현성 차이를 보여주는 장치. 네 자료의 값은 모두 실제 WHO 추정(16장). 요즘 AI는 도구가 없어도 웹검색으로 출처를 붙여 옴. 문제는 재현성 — 같은 질문에도 실행마다 다른 자료(WHO 추정 판, World Bank, 뉴스 기사)와 다른 기준 연도를 가져올 수 있어, AI가 어떤 수치를 골라 어떻게 썼는지 매번 다시 검증해야 함. 도구는 조회할 데이터와 기준을 고정해 같은 질문에 같은 근거를 돌려줌. 둘째, 인증이 필요한 데이터(API 키, 기관 내부 DB)는 AI가 스스로 열 수 없음 — 키를 발급받아 도구로 연결하는 일은 사람 몫. 오늘 쓰는 ODA Intelligence는 공개 게이트웨이라 수강생은 키 없이 사용.</aside>
 </section>
 
 <!-- 11 -->
@@ -211,17 +280,12 @@
 <section class="slide" data-layout="table" aria-labelledby="t13" hidden>
   <h1 id="t13">무엇과, 어느 방향으로 대조하나</h1>
   <div class="content">
-    <div class="table-wrap">
-      <table aria-labelledby="t13">
-        <colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
-        <thead><tr><th scope="col"></th><th scope="col">종적: 같은 사업의 과거·현재·미래</th><th scope="col">횡적: 같은 시기 타 기관 사업</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">정량: 수치 대조</th><td>사업 데이터 (CSV)<small>실습 4</small></td><td>국제 데이터 (WHO·World Bank·OECD·IATI)<small>실습 2</small></td></tr>
-          <tr><th scope="row">정성: 서술 대조</th><td>LLM 위키<small>실습 3</small></td><td>에이전틱 브라우저<small>영상</small></td></tr>
-        </tbody>
-      </table>
+    <div class="matrix" role="table" aria-labelledby="t13">
+      <div role="columnheader"></div><div class="ch" role="columnheader">종적: 같은 사업의 과거·현재·미래</div><div class="ch" role="columnheader">횡적: 같은 시기 타 기관 사업</div>
+      <div class="rh" role="rowheader">정량: 수치 대조</div><div class="cell" role="cell"><b>사업 데이터 (CSV)</b><span>실습 4</span></div><div class="cell now" role="cell"><b>국제 데이터</b><span>WHO·World Bank·OECD·IATI · 실습 2</span></div>
+      <div class="rh" role="rowheader">정성: 서술 대조</div><div class="cell" role="cell"><b>LLM 위키</b><span>실습 3</span></div><div class="cell" role="cell"><b>에이전틱 브라우저</b><span>영상</span></div>
+      <div></div><div class="base">전제: 표 구조를 보존한 파싱 (kordoc)</div>
     </div>
-    <p class="bottom-note">모든 칸의 전제: 표 구조를 보존한 파싱</p>
   </div>
   <footer><span>OECD DAC, <a href="https://www.oecd.org/en/publications/better-criteria-for-better-evaluation_15a9c26b-en.html">Better Criteria for Better Evaluation</a> (2019) 8쪽 · WHO, <a href="https://cdn.who.int/media/docs/default-source/data-quality-pages/2021_dqa_module-1-framework-and-metrics-19-04-21.pdf">Data Quality Review Module 1</a> (2017, 2020 개정) 18–19쪽</span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">강사가 실무용으로 묶은 프레임(표준으로 확립된 2×2는 아님). OECD DAC의 정합성(coherence)은 내부(같은 기관의 다른 사업) / 외부(같은 맥락 다른 행위자 사업)로 나뉨 → 종적 / 횡적. WHO 데이터 품질 점검의 내적 일관성(같은 지표의 시점 간·관련 지표 간)과 외부 비교(설문조사 등 다른 자료원) → 정량의 종적 / 횡적. 정량·정성을 함께 쓰는 것은 삼각검증. 남은 시간은 이 네 칸을 하나씩 도는 순서: 섹션 3은 국제 데이터, 섹션 4는 나머지 세 칸. OECD 문서는 실습 키트 자료/OECD_DAC_평가기준_2019.pdf에 있음. WHO 문서는 PDF 26~27쪽(인쇄 18~19쪽).</aside>
@@ -231,15 +295,28 @@
 <section class="slide" data-layout="concept" aria-labelledby="t14" hidden>
   <h1 id="t14">수치는 생성 대신 조회</h1>
   <div class="content">
-    <p class="key-message long">AI + 공식 데이터 = 출처가 남는 수치</p>
-    <ul class="points">
-      <li>오늘 도구: ODA Intelligence</li>
+    <svg class="dg" viewBox="0 0 1152 250" role="img" aria-label="AI가 실습용 데이터 조회 도구 ODA Intelligence로 WHO GHO, World Bank, OECD CRS, IATI, 한국 ODA 사업을 조회하고 값과 출처·연도를 받음">
+      <rect class="box" x="0" y="95" width="180" height="60"/><text class="tl" x="90" y="115" text-anchor="middle">AI</text><text class="ts" x="90" y="139" text-anchor="middle">작업 환경</text>
+      <path class="ln" d="M180 110 H326" marker-end="url(#arw)"/><text class="ts" x="255" y="92" text-anchor="middle">조회</text>
+      <path class="ln" d="M330 140 H184" marker-end="url(#arw)"/><text class="ts" x="255" y="162" text-anchor="middle">값 + 출처·연도</text>
+      <rect class="box-d" x="330" y="95" width="280" height="60"/><text class="tb" x="470" y="115" text-anchor="middle">ODA Intelligence</text><text class="ts" x="470" y="139" text-anchor="middle">데이터 조회 도구 · 실습용</text>
+      <g class="ln-m"><path d="M610 125 L760 25"/><path d="M610 125 L760 75"/><path d="M610 125 L760 125"/><path d="M610 125 L760 175"/><path d="M610 125 L760 225"/></g>
+      <g font-size="20">
+        <rect class="box-m" x="760" y="5" width="240" height="40"/><text x="880" y="25" text-anchor="middle">WHO GHO</text>
+        <rect class="box-m" x="760" y="55" width="240" height="40"/><text x="880" y="75" text-anchor="middle">World Bank</text>
+        <rect class="box-m" x="760" y="105" width="240" height="40"/><text x="880" y="125" text-anchor="middle">OECD CRS</text>
+        <rect class="box-m" x="760" y="155" width="240" height="40"/><text x="880" y="175" text-anchor="middle">IATI</text>
+        <rect class="box-m" x="760" y="205" width="240" height="40"/><text x="880" y="225" text-anchor="middle">한국 ODA 사업</text>
+      </g>
+      <text class="ts" x="1016" y="125">공식 데이터</text>
+    </svg>
+    <ul class="points" style="margin-top:32px">
       <li>오늘 실습용, 장기 제공 서비스 아님</li>
       <li>실무: 필요한 데이터 조회 도구를 직접 구축</li>
     </ul>
   </div>
   <footer><span><a href="https://github.com/amnotyoung/oda-intelligence-plugin">github.com/amnotyoung/oda-intelligence-plugin</a></span><span class="right"><button class="play" type="button" data-video="V3">V3</button><span class="pg"></span></span></footer>
-  <aside class="notes">ODA Intelligence는 오늘 실습해 보라고 가져온 도구이고 장기적으로 제공하는 서비스가 아님. 실무에서는 각자 필요한 데이터를 이런 도구로 만들어 써야 함(30장). 플러그인 저장소는 만드는 방법의 예시로 참고. 연결 데이터: WHO GHO·World Bank·OECD CRS·IATI·한국 ODA 사업·KOICA 규정. 기술적으로는 MCP 서버. Claude는 플러그인으로, Codex는 플러그인과 주소 등록으로, Antigravity는 설정 파일에 주소를 넣어 연결.</aside>
+  <aside class="notes">AI + 공식 데이터 = 출처가 남는 수치. 점선 상자는 오늘만 쓰는 실습용이라는 뜻. ODA Intelligence는 오늘 실습해 보라고 가져온 도구이고 장기적으로 제공하는 서비스가 아님. 실무에서는 각자 필요한 데이터를 이런 도구로 만들어 써야 함(30장). 플러그인 저장소는 만드는 방법의 예시로 참고. 실제 연결 데이터에는 KOICA 규정도 있음. 기술적으로는 MCP 서버. Claude는 플러그인으로, Codex는 플러그인과 주소 등록으로, Antigravity는 설정 파일에 주소를 넣어 연결.</aside>
 </section>
 
 <!-- 15 -->
@@ -276,20 +353,24 @@
       <rect x="609" y="53" width="246" height="14" fill="#e8ece7" stroke="#101d14" stroke-width="1"/>
       <rect x="709" y="51" width="18" height="18" fill="#a1b61c" stroke="#101d14" stroke-width="1.5"/>
       <text x="718" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#101d14">142 (102~192)</text>
+      <g data-build="1">
       <!-- 2000–2020판: 204 (147~283) -->
       <text x="0" y="136" font-size="22" font-weight="600" fill="#101d14">2000–2020판 · 2020년</text>
       <text x="0" y="162" font-size="19" fill="#566151">2023-02 발간</text>
       <rect x="732" y="133" width="372" height="14" fill="#e8ece7" stroke="#101d14" stroke-width="1"/>
       <rect x="880" y="132" width="16" height="16" fill="#101d14"/>
       <text x="888" y="120" text-anchor="middle" font-size="22" font-weight="700" fill="#101d14">204 (147~283)</text>
+      </g>
+      <g data-build="2">
       <!-- GHO 현재: 192 (125~288) -->
       <text x="0" y="216" font-size="22" font-weight="600" fill="#101d14">WHO GHO 현재값 · 2023년</text>
       <text x="0" y="242" font-size="19" fill="#566151">2026-11 조회</text>
       <rect x="672" y="213" width="446" height="14" fill="#e8ece7" stroke="#101d14" stroke-width="1"/>
       <rect x="847" y="212" width="16" height="16" fill="#101d14"/>
       <text x="855" y="200" text-anchor="middle" font-size="22" font-weight="700" fill="#101d14">192 (125~288)</text>
+      </g>
     </svg>
-    <p class="bottom-note">판정: 틀린 값 아님 → 추정판·연도 미기재, 설명 필요</p>
+    <p class="bottom-note" data-build="2">판정: 틀린 값 아님 → 추정판·연도 미기재, 설명 필요</p>
   </div>
   <footer><span>WHO 모성사망 추정 2000–2017판 p.91 · 2000–2020판 p.86 · WHO GHO (ODA Intelligence 조회, 2026-11-07)</span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">보고서([표8], p.29)는 "142 (WHO, 2017)"만 적음. 142는 작성 당시 최신판(2000–2017판, 2019 발간)의 2017년 값과 일치. 2000–2020판은 2023-02-22 발간으로 보고서(2023.2)와 같은 달이라 반영하기 어려웠을 수 있음. 현재 WHO GHO 값은 192(2023년). 따라서 "틀린 값"이 아니라 "추정판·연도 미기재 → 설명 필요". 판마다 과거 연도 값도 다시 추정되므로 다른 판의 값을 한 줄에 놓고 비교하면 안 됨. 불확실성 범위가 넓다는 점도 함께 볼 것. 도구 응답에 오래된 데이터는 stale, 결측은 missing_is_zero: false로 표시됨 — 데이터 없음 ≠ 문제 없음. 실습 2에서 AI도 자료/의 WHO 보고서로 같은 결론을 냄.</aside>
@@ -305,25 +386,30 @@
 <!-- 18 -->
 <section class="slide" data-layout="compare" aria-labelledby="t18" hidden>
   <h1 id="t18">LLM 위키 — 문서 관계를 미리 정의</h1>
-  <div class="content compare">
-    <div class="before">
-      <h2>위키 없음</h2>
-      <ul class="points">
-        <li>문서 9종에서 근거 위치를 매번 탐색</li>
-        <li>문서 사이 연결을 실행마다 새로 해석</li>
-      </ul>
+  <div class="content cols">
+    <div>
+      <div class="graph-wrap"><canvas id="wiki-graph" width="1088" height="720" role="img" aria-label="LLM 위키 3D 링크 그래프: 페이지 161개, 링크 504개, 문서 카드 9개. 라임색은 검증 대상인 딜리 예비조사 페이지"></canvas><span class="graph-hint">끌어서 회전</span></div>
+      <div class="legend"><span><i class="lt"></i>검증 대상 (딜리)</span><span><i class="lr"></i>근거 문서</span><span>큰 점 = 문서 카드</span></div>
     </div>
-    <div class="after">
-      <h2>위키 있음</h2>
-      <ul class="points">
-        <li>문서 카드·관계표에서 바로 출발</li>
-        <li>근거 경로 고정: 위키 페이지 → 원문 쪽</li>
-        <li>여러 문서를 잇는 질문에서 약 25% 빠름</li>
-      </ul>
+    <div>
+      <p class="src-label">문서 4종을 잇는 질문 · 소요 시간 (초)</p>
+      <svg class="dg" viewBox="0 0 544 250" role="img" aria-label="소요 시간: 위키 없음 427초, 376초 / 위키 있음 321초, 285초">
+        <line class="ln-m" x1="170" y1="6" x2="170" y2="218"/>
+        <g class="ts"><text x="170" y="238" text-anchor="middle">0</text><text x="310" y="238" text-anchor="middle">200</text><text x="450" y="238" text-anchor="middle">400</text></g>
+        <text class="tb" x="0" y="54">위키 없음</text>
+        <text class="ts" x="118" y="30">1회</text><rect x="170" y="13" width="298.9" height="34" fill="#c4ccc3"/><text class="t" x="477" y="30" font-size="20">427</text>
+        <text class="ts" x="118" y="78">2회</text><rect x="170" y="61" width="263.2" height="34" fill="#c4ccc3"/><text class="t" x="441" y="78" font-size="20">376</text>
+        <g data-build="1">
+          <text class="tb" x="0" y="170">위키 있음</text>
+          <text class="ts" x="118" y="146">1회</text><rect class="focus" x="170" y="129" width="224.7" height="34"/><text class="t" x="403" y="146" font-size="20">321</text>
+          <text class="ts" x="118" y="194">2회</text><rect class="focus" x="170" y="177" width="199.5" height="34"/><text class="t" x="378" y="194" font-size="20">285</text>
+        </g>
+      </svg>
+      <p class="fig-cap" data-build="1">평균 402초 → 303초 (약 25% 단축)</p>
     </div>
   </div>
-  <footer><span>Claude Code 실측, 2026-11-08, 문서 4종을 잇는 질문 각 2회</span><span class="right"><button class="play" type="button" data-video="V4">V4</button><span class="pg"></span></span></footer>
-  <aside class="notes">LLM 위키는 AI가 참고문서를 미리 읽고 주제별 페이지와 페이지 간 관계(어느 교훈이 어느 제언에서 왔는지, 어느 기준이 어느 지표에 적용되는지)를 정의해 둔 폴더. 반복 작업마다 관계를 제각각 해석하지 않게 하고, 매번 원문을 처음부터 읽는 단계를 줄여 빠름. 위키는 강사가 미리 만들어 배포. 실측: 위키 없음 427·376초, 있음 321·285초. 두 문서·쪽을 질문에 다 적은 좁은 질문에서는 차이 없음 — 위키의 이득은 문서가 많고 어디를 봐야 할지 모를 때. 위키에는 판정을 넣지 않으므로 AI는 위키로 위치를 찾고 원문에서 확인함(스킬 원칙 6).</aside>
+  <footer><span>위키: 실습자료/wiki (페이지 161 · 링크 504) · 시간: Claude Code 실측, 2026-11-08, 조건별 2회</span><span class="right"><button class="play" type="button" data-video="V4">V4</button><span class="pg"></span></span></footer>
+  <aside class="notes">왼쪽: 실제 배포 위키의 링크 구조(README·log 제외 161쪽, 링크 504개). 끌어서 돌려볼 수 있음. 라임색 28쪽이 검증 대상(딜리 예비조사), 회색이 근거 문서(아이나로 종료평가, DAC 평가기준, DHS 2016, NHSSP, KOICA 중기전략·CP, WHO 추정 2판). LLM 위키는 AI가 참고문서를 미리 읽고 주제별 페이지와 페이지 간 관계(어느 교훈이 어느 제언에서 왔는지, 어느 기준이 어느 지표에 적용되는지)를 정의해 둔 폴더. 반복 작업마다 관계를 제각각 해석하지 않게 하고, 매번 원문을 처음부터 읽는 단계를 줄여 빠름. 위키는 강사가 미리 만들어 배포. 오른쪽(클릭): 위키 없음 427·376초, 있음 321·285초. 두 문서·쪽을 질문에 다 적은 좁은 질문에서는 차이 없음 — 위키의 이득은 문서가 많고 어디를 봐야 할지 모를 때. 위키에는 판정을 넣지 않으므로 AI는 위키로 위치를 찾고 원문에서 확인함(스킬 원칙 6).</aside>
 </section>
 
 <!-- 19 -->
@@ -366,21 +452,36 @@
 <!-- 21 -->
 <section class="slide" data-layout="compare" aria-labelledby="t21" hidden>
   <h1 id="t21">CSV로 시작, 쌓이고 공유되면 DB</h1>
-  <div class="content compare">
+  <div class="content cols">
     <div class="before">
       <h2>CSV·엑셀 (오늘)</h2>
-      <ul class="points">
+      <svg class="dg" viewBox="0 0 544 140" role="img" aria-label="사본 파일이 늘어나는 모습: 보고서.xlsx, 보고서_최종.xlsx, 최종_v3_수정.xlsx">
+        <rect class="box-m" x="0" y="0" width="300" height="44"/><text class="t" x="16" y="22" font-size="20">보고서.xlsx</text>
+        <rect class="box-m" x="40" y="48" width="300" height="44"/><text class="t" x="56" y="70" font-size="20">보고서_최종.xlsx</text>
+        <rect class="box" x="80" y="96" width="300" height="44"/><text class="t" x="96" y="118" font-size="20">최종_v3_수정.xlsx</text>
+      </svg>
+      <ul class="points" style="margin-top:24px">
         <li>사업 1~2개, 혼자 분석</li>
         <li>필터·복사 과정은 기록 안 됨</li>
-        <li>사본이 늘면 "최종_v3.xlsx"</li>
+        <li>사본이 늘면 어느 것이 최신인지 모름</li>
       </ul>
     </div>
     <div class="after">
       <h2>DB</h2>
-      <ul class="points">
+      <svg class="dg" viewBox="0 0 544 140" role="img" aria-label="DB 하나를 쿼리 파일, AI, 동료가 함께 조회">
+        <rect class="box-m" x="0" y="48" width="130" height="44"/><text class="t" x="65" y="70" text-anchor="middle" font-size="20">쿼리 파일</text>
+        <path class="ln" d="M130 70 H188" marker-end="url(#arw)"/>
+        <path class="focus" d="M192 22 V112 A80 16 0 0 0 352 112 V22"/>
+        <ellipse class="focus" cx="272" cy="22" rx="80" ry="16"/>
+        <text class="tb" x="272" y="74" text-anchor="middle">project.db</text>
+        <rect class="box-m" x="430" y="4" width="114" height="44"/><text class="t" x="487" y="26" text-anchor="middle" font-size="20">AI</text>
+        <rect class="box-m" x="430" y="92" width="114" height="44"/><text class="t" x="487" y="114" text-anchor="middle" font-size="20">동료</text>
+        <path class="ln" d="M430 26 L356 52" marker-end="url(#arw)"/><path class="ln" d="M430 114 L356 92" marker-end="url(#arw)"/>
+      </svg>
+      <ul class="points" style="margin-top:24px">
         <li>추출 과정 = 쿼리, 기록·재실행</li>
         <li>수백 개 사업·수년치 누적</li>
-        <li>AI·동료가 도구로 조회</li>
+        <li>원본 하나를 AI·동료가 도구로 조회</li>
       </ul>
     </div>
   </div>
@@ -408,13 +509,18 @@
 <section class="slide" data-layout="concept" aria-labelledby="t23" hidden>
   <h1 id="t23">같은 시기 타 기관 사업과 비교</h1>
   <div class="content">
-    <ul class="points">
-      <li><b>에이전틱 브라우저</b>: 유사사업 문서 탐색·비교표 작성</li>
-      <li><b>IATI</b>: 동티모르 모자보건 타 기관 사업 목록</li>
-    </ul>
+    <svg class="dg" viewBox="0 0 1152 220" role="img" aria-label="에이전틱 브라우저와 IATI로 타 기관 사업 비교표를 만들고 보고서의 타 기관 서술과 대조">
+      <rect class="box" x="0" y="0" width="260" height="66"/><text class="tb" x="130" y="22" text-anchor="middle">에이전틱 브라우저</text><text class="ts" x="130" y="48" text-anchor="middle">기관 누리집·보고서 탐색</text>
+      <rect class="box" x="0" y="150" width="260" height="66"/><text class="tb" x="130" y="172" text-anchor="middle">IATI</text><text class="ts" x="130" y="198" text-anchor="middle">공개 사업 목록</text>
+      <path class="ln" d="M260 33 L356 92" marker-end="url(#arw)"/><path class="ln" d="M260 183 L356 126" marker-end="url(#arw)"/>
+      <rect class="box" x="360" y="68" width="350" height="80"/><text class="tb" x="535" y="94" text-anchor="middle">타 기관 사업 비교표</text><text class="ts" x="535" y="122" text-anchor="middle">기관·사업·기간·예산·지역·출처</text>
+      <path class="ln" d="M714 108 H816" marker-start="url(#arw)" marker-end="url(#arw)"/><text class="ts" x="765" y="90" text-anchor="middle">대조</text>
+      <rect class="focus" x="820" y="68" width="332" height="80"/><text class="tb" x="986" y="94" text-anchor="middle">보고서의 타 기관 서술</text><text x="986" y="122" text-anchor="middle" font-size="19">p.56 표34 등</text>
+    </svg>
+    <p class="bottom-note" data-build="1">보고서 안에서도 어긋남: 중복 검토 "해당없음" (p.6) ↔ "JICA 병원 건립 검토, 조율 필요" (p.56)</p>
   </div>
-  <footer><span></span><span class="right"><button class="play" type="button" data-video="V6">V6</button><span class="pg"></span></span></footer>
-  <aside class="notes">영상만. 에이전틱 브라우저는 Aside 등. 오늘 실습 문서도 Aside로 찾았음. 수강생은 수업 후 과제로 시도.</aside>
+  <footer><span>딜리 예비조사 결과보고서 PDF 6·56쪽</span><span class="right"><button class="play" type="button" data-video="V6">V6</button><span class="pg"></span></span></footer>
+  <aside class="notes">영상만. 에이전틱 브라우저(Aside 등)는 여러 기관 누리집·보고서를 열고 읽어 비교표를 만들고, IATI는 기관들이 공개한 사업 목록. IATI 결과에는 여러 나라에 걸친 사업이 섞여 있어 그대로 세면 안 됨(동티모르 13020 분야 2020년 이후 91건 조회, 2026-11-09). 클릭: 실제 사례(검증거리 #10) — 같은 보고서 6쪽의 유사·중복 검토는 "해당없음"인데 56쪽 표34는 JICA 병원 건립 검토와 조율 필요를 적음. 오늘 실습 문서도 Aside로 찾았음. 수강생은 수업 후 과제로 시도.</aside>
 </section>
 
 <!-- 24 간지 5 -->
@@ -425,25 +531,13 @@
 </section>
 
 <!-- 25 -->
-<section class="slide" data-layout="table" aria-labelledby="t25" hidden>
+<section class="slide" data-layout="data" aria-labelledby="t25" hidden>
   <h1 id="t25">구슬 서 말도 꿰어야 보배</h1>
   <div class="content">
-    <div class="table-wrap">
-      <table aria-labelledby="t25">
-        <colgroup><col style="width:28%"><col style="width:32%"><col style="width:40%"></colgroup>
-        <thead><tr><th scope="col">같은 요청 2회</th><th scope="col">"검증해줘"만</th><th scope="col" class="focus">스킬 + AGENTS.md</th></tr></thead>
-        <tbody>
-          <tr><td>점검 범위</td><td>표 수치만 (스스로 좁힘)</td><td>7개 항목 (프레임 4칸 + 내부 수치·논리·평가기준)</td></tr>
-          <tr><td>공식 데이터 조회</td><td>0회</td><td>매번</td></tr>
-          <tr><td>판정·심각도</td><td>없음</td><td>같은 표</td></tr>
-          <tr><td>검증거리 10건 중</td><td>5건·3건 (공통 3)</td><td>7건·7건 (공통 6)</td></tr>
-          <tr><td>도구로 찾은 새 오류</td><td>없음</td><td>CRS 코드 라벨 (2/2)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="bottom-note">스킬 = 기준 (어디서나 같음) · AGENTS.md = 이 폴더의 자원 (사업마다 교체)</p>
+    <svg class="dg" id="hits" viewBox="0 0 1152 290" role="img" aria-label="검증거리 10건 발견: '검증해줘'만 1회 5건, 2회 3건 / 스킬 + AGENTS.md 1회 7건, 2회 7건. 공식 데이터 조회 0회 대 매번, 점검 범위 표 수치만 대 7개 항목, 새 오류 없음 대 CRS 코드 라벨"><text class="ts" x="267" y="18" text-anchor="middle">#1</text><text class="ts" x="311" y="18" text-anchor="middle">#2</text><text class="ts" x="355" y="18" text-anchor="middle">#3</text><text class="ts" x="399" y="18" text-anchor="middle">#4</text><text class="ts" x="443" y="18" text-anchor="middle">#5</text><text class="ts" x="487" y="18" text-anchor="middle">#6</text><text class="ts" x="531" y="18" text-anchor="middle">#7</text><text class="ts" x="575" y="18" text-anchor="middle">A7</text><text class="ts" x="619" y="18" text-anchor="middle">A8</text><text class="ts" x="663" y="18" text-anchor="middle">A9</text><line class="grid" x1="0" y1="134" x2="1152" y2="134"/><text class="tb" x="0" y="79">‘검증해줘’만</text><text class="ts" x="214" y="57">1회</text><rect x="250" y="40" width="34" height="34" fill="#101d14"/><rect class="box-m" x="294" y="40" width="34" height="34"/><rect x="338" y="40" width="34" height="34" fill="#101d14"/><rect class="box-m" x="382" y="40" width="34" height="34"/><rect class="box-m" x="426" y="40" width="34" height="34"/><rect class="box-m" x="470" y="40" width="34" height="34"/><rect class="box-m" x="514" y="40" width="34" height="34"/><rect x="558" y="40" width="34" height="34" fill="#101d14"/><rect x="602" y="40" width="34" height="34" fill="#101d14"/><rect x="646" y="40" width="34" height="34" fill="#101d14"/><text class="tb" x="700" y="57">5건</text><text class="ts" x="214" y="101">2회</text><rect x="250" y="84" width="34" height="34" fill="#101d14"/><rect class="box-m" x="294" y="84" width="34" height="34"/><rect class="box-m" x="338" y="84" width="34" height="34"/><rect class="box-m" x="382" y="84" width="34" height="34"/><rect class="box-m" x="426" y="84" width="34" height="34"/><rect class="box-m" x="470" y="84" width="34" height="34"/><rect class="box-m" x="514" y="84" width="34" height="34"/><rect x="558" y="84" width="34" height="34" fill="#101d14"/><rect x="602" y="84" width="34" height="34" fill="#101d14"/><rect class="box-m" x="646" y="84" width="34" height="34"/><text class="tb" x="700" y="101">3건</text><g data-build="1"><text class="ts" x="214" y="167">1회</text><rect class="focus" x="250" y="150" width="34" height="34"/><rect class="focus" x="294" y="150" width="34" height="34"/><rect class="focus" x="338" y="150" width="34" height="34"/><rect class="box-m" x="382" y="150" width="34" height="34"/><rect class="box-m" x="426" y="150" width="34" height="34"/><rect class="box-m" x="470" y="150" width="34" height="34"/><rect class="focus" x="514" y="150" width="34" height="34"/><rect class="focus" x="558" y="150" width="34" height="34"/><rect class="focus" x="602" y="150" width="34" height="34"/><rect class="focus" x="646" y="150" width="34" height="34"/><text class="tb" x="700" y="167">7건</text></g><g data-build="1"><text class="ts" x="214" y="211">2회</text><rect class="focus" x="250" y="194" width="34" height="34"/><rect class="focus" x="294" y="194" width="34" height="34"/><rect class="focus" x="338" y="194" width="34" height="34"/><rect class="focus" x="382" y="194" width="34" height="34"/><rect class="box-m" x="426" y="194" width="34" height="34"/><rect class="box-m" x="470" y="194" width="34" height="34"/><rect class="focus" x="514" y="194" width="34" height="34"/><rect class="focus" x="558" y="194" width="34" height="34"/><rect class="focus" x="602" y="194" width="34" height="34"/><rect class="box-m" x="646" y="194" width="34" height="34"/><text class="tb" x="700" y="211">7건</text></g><text class="t" x="800" y="64">공식 데이터 조회 0회</text><text class="t" x="800" y="96">점검 범위: 표 수치만</text><g data-build="1"><text class="tb" x="0" y="189">스킬 + AGENTS.md</text><text class="t" x="800" y="160">공식 데이터 조회 매번</text><text class="t" x="800" y="190">점검 범위: 7개 항목</text><text class="t" x="800" y="220">새 오류: CRS 코드 라벨</text></g><rect x="0" y="262" width="16" height="16" fill="#101d14"/><text class="ts" x="24" y="271">발견</text><rect class="box-m" x="84" y="262" width="16" height="16"/><text class="ts" x="108" y="271">놓침</text><text class="ts" x="180" y="271">검증거리 10건: #1~#7 예비조사, A7~A9 사업 데이터</text></svg>
+    <p class="bottom-note" data-build="1">스킬 = 기준 (어디서나 같음) · AGENTS.md = 이 폴더의 자원 (사업마다 교체)</p>
   </div>
-  <footer><span>Claude Code 실험, 2026-11-08, 조건별 2회</span><span class="right"><button class="play" type="button" data-video="V7">V7</button><span class="pg"></span></span></footer>
+  <footer><span>Claude Code 실험, 2026-11-08, 조건별 2회 · 근거_스킬유무_실험.md</span><span class="right"><button class="play" type="button" data-video="V7">V7</button><span class="pg"></span></span></footer>
   <aside class="notes">도구를 아무리 만들어도 AI는 연결돼 있고 존재를 아는 것만, 그때그때 다르게 씀. 스킬과 안내 파일이 도구를 꿰어 사용자가 기대한 방식으로 매번 같게 쓰게 함 — 9장 "스킬 = 수행의 표준화"의 실제. 스킬에는 도구 이름·호출 순서 없이 기준과 근거 우선순위만, AGENTS.md에는 이 폴더에 무엇이 있는지만. AGENTS.md는 Claude Code·Codex·Antigravity가 대화 시작 때 자동으로 읽음. 안내 없이도 AI는 데이터를 찾아 쓰지만 '검증'을 표 수치 재계산으로 좁혀 이해함 — 차이는 '찾느냐'가 아니라 '매번 같은 범위·같은 근거·같은 형식으로 하느냐'. 도구가 연결돼 있어도 스킬이 시키지 않으면 조회하지 않음: CRS 코드 12220 라벨 오기(p.6, 공식 코드표상 12230이 기초 의료 설비)는 공식 코드표를 조회한 쪽만 찾음. 강사가 놓친 실제 오류를 AI가 찾은 사례 2건(#7 원화 환산, #8 CRS 코드). 검증거리 10건 = 예비조사 #1~#7 + 사업 데이터 A7~A9. 7개 항목은 스킬 파일의 점검 항목 표(정량·횡적, 정량·종적, 정량·내부, 정성·종적, 정성·횡적, 논리, 기준). external_ref.csv의 저장값 때문에 Codex가 공식 데이터를 다시 조회하지 않던 문제는 AGENTS.md에 "현재 값은 도구로 조회, 이 파일은 기록" 한 줄로 해소.</aside>
 </section>
 
@@ -463,38 +557,70 @@
 </section>
 
 <!-- 27 -->
-<section class="slide" data-layout="table" aria-labelledby="t27" hidden>
+<section class="slide" data-layout="process" aria-labelledby="t27" hidden>
   <h1 id="t27">AI 지적사항의 3가지 처리</h1>
   <div class="content">
-    <div class="table-wrap">
-      <table aria-labelledby="t27">
-        <colgroup><col style="width:18%"><col style="width:30%"><col style="width:24%"><col style="width:28%"></colgroup>
-        <thead><tr><th scope="col">처리</th><th scope="col">조건</th><th scope="col">기획자 행동</th><th scope="col">스킬 반영</th></tr></thead>
-        <tbody>
-          <tr><td>수용</td><td>근거 확인</td><td>수정 지시</td><td>—</td></tr>
-          <tr><td>기각</td><td>근거 오류·맥락 불일치</td><td>사유 기록</td><td>판정 기준 보완</td></tr>
-          <tr><td>추가 확인</td><td>근거 없음</td><td>직접 확인</td><td>확인 방법 추가</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <svg class="dg" viewBox="0 0 1152 300" role="img" aria-label="AI 지적사항: 근거 확인이면 수용·수정 지시, 근거 오류·맥락 불일치면 기각·사유 기록, 근거 없으면 추가 확인·직접 확인. 기각과 추가 확인은 스킬 버전 업(판정 기준 보완, 확인 방법 추가)으로">
+      <rect class="box" x="0" y="120" width="170" height="60"/><text class="tb" x="85" y="150" text-anchor="middle">AI 지적사항</text>
+      <path class="ln" d="M170 150 H210 M210 40 V260"/>
+      <g data-build="1">
+        <path class="ln" d="M210 40 H436" marker-end="url(#arw)"/><text class="ts" x="222" y="24">근거 확인</text>
+        <rect class="box" x="440" y="15" width="150" height="50"/><text class="tb" x="515" y="40" text-anchor="middle">수용</text>
+        <path class="ln" d="M590 40 H636" marker-end="url(#arw)"/><text class="t" x="648" y="40">수정 지시</text>
+      </g>
+      <g data-build="2">
+        <path class="ln" d="M210 150 H436" marker-end="url(#arw)"/><text class="ts" x="222" y="134">근거 오류·맥락 불일치</text>
+        <rect class="box" x="440" y="125" width="150" height="50"/><text class="tb" x="515" y="150" text-anchor="middle">기각</text>
+        <path class="ln" d="M590 150 H636" marker-end="url(#arw)"/><text class="t" x="648" y="150">사유 기록</text>
+        <path class="ln" d="M770 150 H896" marker-end="url(#arw)"/>
+        <rect class="focus" x="900" y="115" width="252" height="170"/>
+        <text class="tl" x="1026" y="160" text-anchor="middle">스킬 버전 업</text>
+        <text x="1026" y="204" text-anchor="middle" font-size="20">판정 기준 보완</text>
+        <text x="1026" y="236" text-anchor="middle" font-size="20">확인 방법 추가</text>
+      </g>
+      <g data-build="3">
+        <path class="ln" d="M210 260 H436" marker-end="url(#arw)"/><text class="ts" x="222" y="244">근거 없음 · 놓친 항목</text>
+        <rect class="box" x="440" y="235" width="150" height="50"/><text class="tb" x="515" y="260" text-anchor="middle">추가 확인</text>
+        <path class="ln" d="M590 260 H636" marker-end="url(#arw)"/><text class="t" x="648" y="260">직접 확인</text>
+        <path class="ln" d="M770 260 H896" marker-end="url(#arw)"/>
+      </g>
+    </svg>
   </div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">평가 결과도 환각 가능. 놓침도 생김: 같은 스킬·같은 문장으로 Codex는 딜리 인구 대조와 #11을 놓침(점검 2회 모두) → AI 지적사항 표에 없는 것도 사람이 확인해야 하고, 놓친 항목은 "추가 확인"으로 스킬의 확인 방법에 반영. 기각·추가 확인이 나올 때마다 스킬이 고쳐짐 = 스킬 버전 업. 버전이 쌓이면 무엇을 왜 바꿨는지 관리할 도구가 필요 → 다음 장 git.</aside>
+  <aside class="notes">클릭할 때마다 처리 1가지씩. 수용은 스킬을 고치지 않고, 기각·추가 확인은 스킬 버전 업으로 이어짐. 평가 결과도 환각 가능. 놓침도 생김: 같은 스킬·같은 문장으로 Codex는 딜리 인구 대조와 #11을 놓침(점검 2회 모두) → AI 지적사항 표에 없는 것도 사람이 확인해야 하고, 놓친 항목은 "추가 확인"으로 스킬의 확인 방법에 반영. 기각·추가 확인이 나올 때마다 스킬이 고쳐짐 = 스킬 버전 업. 버전이 쌓이면 무엇을 왜 바꿨는지 관리할 도구가 필요 → 다음 장 git.</aside>
 </section>
 
 <!-- 28 -->
 <section class="slide" data-layout="concept" aria-labelledby="t28" hidden>
   <h1 id="t28">스킬 버전 관리는 git으로</h1>
   <div class="content">
-    <p class="key-message long">git = 무엇을, 언제, 왜 바꿨는지 기록하는 도구</p>
-    <ul class="points">
+    <p class="key-message mid">git = 무엇을, 언제, 왜 바꿨는지 기록하는 도구</p>
+    <svg class="dg" viewBox="0 0 1152 210" role="img" aria-label="커밋 이력: v1.0 스킬·판정기준 작성, v1.1 기각 반영(출처 다른 인구값은 설명 필요), 다음 버전 놓친 항목 확인 방법 추가, v1.1에서 v1.0으로 되돌리기 가능">
+      <path class="ln" d="M120 100 H560"/>
+      <circle cx="120" cy="100" r="12" fill="#101d14"/>
+      <text class="tb" x="120" y="140" text-anchor="middle">v1.0</text>
+      <text class="t" x="120" y="172" text-anchor="middle">스킬·판정기준 작성</text>
+      <g data-build="1">
+        <circle class="focus" cx="560" cy="100" r="14"/>
+        <text class="tb" x="560" y="140" text-anchor="middle">v1.1</text>
+        <text class="t" x="560" y="172" text-anchor="middle">기각 반영: 출처 다른 인구값은 '설명 필요'</text>
+      </g>
+      <g data-build="2">
+        <path class="ln-d" d="M574 100 H988"/>
+        <circle cx="1000" cy="100" r="12" fill="#fff" stroke="#101d14" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text class="tb" x="1000" y="140" text-anchor="middle">다음 버전</text>
+        <text class="t" x="1000" y="172" text-anchor="middle">놓친 항목 확인 방법 추가</text>
+        <path class="ln-m" d="M548 86 C 470 20, 210 20, 134 84" marker-end="url(#arw-m)"/>
+        <text class="ts" x="340" y="22" text-anchor="middle">되돌리기 가능</text>
+      </g>
+    </svg>
+    <ul class="points" style="margin-top:24px">
       <li>커밋: 변경 1건 + 이유 1줄</li>
-      <li>이전 상태로 되돌리기 가능</li>
       <li>작업 환경에 내장, AI가 대신 실행</li>
     </ul>
   </div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">27장의 지적사항 처리가 곧 스킬 버전 업. 문서의 "최종_진짜최종_수정3.hwp" 문제를 해결하는 도구. 스킬·위키·CSV 같은 검증 도구는 텍스트 파일이라 git과 잘 맞음. GitHub는 git 이력을 온라인에 두고 공유하는 서비스(선택).</aside>
+  <aside class="notes">27장의 지적사항 처리가 곧 스킬 버전 업. 클릭 1: v1.1 — 딜리 인구(센서스 324,269 vs 보건국 351,907)를 '불일치'로 잡던 지적을 기각하고 판정기준에 한 줄 추가(29장 영상). 클릭 2: 다음 버전과 되돌리기 — 고친 것이 결과를 나쁘게 하면 이전 버전으로 돌아감. 문서의 "최종_진짜최종_수정3.hwp" 문제를 해결하는 도구. 스킬·위키·CSV 같은 검증 도구는 텍스트 파일이라 git과 잘 맞음. GitHub는 git 이력을 온라인에 두고 공유하는 서비스(선택).</aside>
 </section>
 
 <!-- 29 -->
@@ -503,14 +629,13 @@
   <div class="content">
     <ol class="process five">
       <li><h2>사용</h2><p><span>실제 보고서 검증</span></p></li>
-      <li><h2>발견</h2><p><span>잘못된 지적·놓친 항목</span></p></li>
-      <li><h2>수정</h2><p><span>스킬·위키·사업 데이터 보완</span></p></li>
-      <li><h2>재실행</h2><p><span>같은 검증거리로 전후 비교</span></p></li>
-      <li><h2>커밋</h2><p><span>변경과 이유 저장</span></p></li>
+      <li data-build="1"><h2>발견</h2><p><span>잘못된 지적·놓친 항목</span></p></li>
+      <li data-build="2"><h2>수정</h2><p><span>스킬·위키·사업 데이터 보완</span></p></li>
+      <li data-build="3"><h2>재실행</h2><p><span>같은 검증거리로 전후 비교</span></p></li>
+      <li data-build="4"><h2>커밋</h2><p><span>변경과 이유 저장</span></p></li>
     </ol>
     <svg class="cycle" viewBox="0 0 1152 48" aria-hidden="true">
-      <defs><marker id="arrow-up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#101d14"/></marker></defs>
-      <path d="M 974 2 V 36 H 8 V 6" fill="none" stroke="#101d14" stroke-width="1.5" marker-end="url(#arrow-up)"/>
+      <path d="M 974 2 V 36 H 8 V 6" fill="none" stroke="#101d14" stroke-width="1.5" marker-end="url(#arw)" data-build="4"/>
     </svg>
   </div>
   <footer><span></span><span class="right"><button class="play" type="button" data-video="V8">V8</button><span class="pg"></span></span></footer>
@@ -548,6 +673,7 @@
   <button id="notes-toggle" type="button" aria-pressed="false">노트</button>
   <button id="fullscreen" type="button">전체화면</button>
 </nav>
+<script src="assets/wiki-graph.js"></script>
 <script>
 (() => {
   const slides = [...document.querySelectorAll('.slide')];
@@ -561,18 +687,26 @@
   const missing = player.querySelector('.missing');
   const reading = matchMedia('(max-width: 760px), (orientation: portrait)');
   const printing = matchMedia('print');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   slides.forEach((s, i) => s.querySelectorAll('.pg').forEach(p => p.textContent = i + 1));
   let index = Math.max(0, Math.min(slides.length - 1, (Number(location.hash.slice(1)) || 1) - 1));
+  let build = 0;
+  const maxBuild = s => Math.max(0, ...[...s.querySelectorAll('[data-build]')].map(e => Number(e.dataset.build)));
 
+  function applyBuild() {
+    slides.forEach((s, i) => s.querySelectorAll('[data-build]').forEach(e =>
+      e.classList.toggle('on', i === index && Number(e.dataset.build) <= build)));
+  }
   function render() {
     const allVisible = reading.matches || printing.matches;
     slides.forEach((slide, i) => {
       slide.hidden = !allVisible && i !== index;
       slide.inert = !allVisible && i !== index;
     });
+    applyBuild();
     counter.textContent = `${index + 1} / ${slides.length}`;
-    document.querySelector('#prev').disabled = index === 0;
-    document.querySelector('#next').disabled = index === slides.length - 1;
+    document.querySelector('#prev').disabled = index === 0 && build === 0;
+    document.querySelector('#next').disabled = index === slides.length - 1 && build >= maxBuild(slides[index]);
     const note = slides[index].querySelector('.notes');
     notesPanel.textContent = note && note.textContent.trim() ? note.textContent.trim() : '노트 없음';
     if (!allVisible) {
@@ -596,18 +730,28 @@
     video.hidden = true; missing.hidden = false;
     missing.textContent = `${video.getAttribute('src')} 없음`;
   });
-  function move(next) {
+  function move(next, fullBuild = false) {
     closeVideo();
     index = Math.max(0, Math.min(slides.length - 1, next));
+    build = fullBuild ? maxBuild(slides[index]) : 0;
     history.replaceState(null, '', `#${index + 1}`);
     render();
+  }
+  // 다음: 남은 단계가 있으면 하나 더 보이고, 없으면 다음 장
+  function forward() {
+    if (build < maxBuild(slides[index])) { build++; render(); }
+    else if (index < slides.length - 1) move(index + 1);
+  }
+  function backward() {
+    if (build > 0) { build--; render(); }
+    else if (index > 0) move(index - 1, true);
   }
   function toggleNotes() {
     notesPanel.hidden = !notesPanel.hidden;
     notesToggle.setAttribute('aria-pressed', String(!notesPanel.hidden));
   }
-  document.querySelector('#prev').addEventListener('click', () => move(index - 1));
-  document.querySelector('#next').addEventListener('click', () => move(index + 1));
+  document.querySelector('#prev').addEventListener('click', backward);
+  document.querySelector('#next').addEventListener('click', forward);
   notesToggle.addEventListener('click', toggleNotes);
   player.querySelector('.close').addEventListener('click', closeVideo);
   document.querySelectorAll('.play').forEach(b => b.addEventListener('click', () => openVideo(b.dataset.video)));
@@ -627,9 +771,78 @@
       return;
     }
     if (event.key === 'f' || event.key === 'F') { document.querySelector('#fullscreen').click(); return; }
-    const target = {ArrowLeft:index - 1, PageUp:index - 1, ArrowRight:index + 1, PageDown:index + 1, ' ':index + 1, Home:0, End:slides.length - 1}[event.key];
-    if (target !== undefined) { event.preventDefault(); move(target); }
+    if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); forward(); return; }
+    if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); backward(); return; }
+    if (event.key === 'Home') { event.preventDefault(); move(0); return; }
+    if (event.key === 'End') { event.preventDefault(); move(slides.length - 1, true); }
   });
+
+  // 10장: 다시 실행 (웹검색은 실행마다 다른 자료, 도구는 같은 값 — 예시 시뮬레이션)
+  const picks = [...document.querySelectorAll('#web-runs .pick')];
+  const toolRun = document.querySelector('#tool-run');
+  let runs = 1, last = 0;
+  document.querySelector('#rerun-btn')?.addEventListener('click', () => {
+    runs++;
+    let i; do { i = Math.floor(Math.random() * picks.length); } while (i === last);
+    last = i;
+    picks.forEach((r, k) => { r.classList.toggle('focus', k === i); r.classList.toggle('box-m', k !== i); });
+    document.querySelector('#rerun-count').textContent = `실행 ${runs}회째`;
+    if (!reduced.matches) toolRun.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 300 });
+  });
+
+  // 18장: 3D 위키 그래프 (실제 링크 구조, 배치는 build_wiki_graph.py에서 미리 계산)
+  const cv = document.querySelector('#wiki-graph');
+  const G = window.WIKI_GRAPH;
+  if (cv && G) {
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height, R = H * 0.6;
+    let ay = 0.6, ax = 0.3, drag = null;
+    const draw = () => {
+      const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+      const P = G.nodes.map(([x, y, z, g, label]) => {
+        const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
+        const y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+        const f = 4 / (4 + z2);
+        return { X: W / 2 + x1 * R * f, Y: H / 2 - y2 * R * f, z: z2, f, g, label };
+      });
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 1.2;
+      for (const [a, b] of G.edges) {
+        const d = (P[a].z + P[b].z) / 2;
+        ctx.strokeStyle = `rgba(16,29,20,${(0.06 + 0.12 * (1 - d) / 2).toFixed(3)})`;
+        ctx.beginPath(); ctx.moveTo(P[a].X, P[a].Y); ctx.lineTo(P[b].X, P[b].Y); ctx.stroke();
+      }
+      const order = P.map((p, i) => i).sort((a, b) => P[b].z - P[a].z);
+      for (const i of order) {
+        const p = P[i], hub = p.label !== '';
+        const r = (hub ? 11 : p.g === 'target' ? 6.5 : 5) * p.f;
+        ctx.beginPath(); ctx.arc(p.X, p.Y, r, 0, Math.PI * 2);
+        if (p.g === 'target') { ctx.fillStyle = '#a1b61c'; ctx.fill(); ctx.strokeStyle = '#101d14'; ctx.lineWidth = 1.5; ctx.stroke(); }
+        else { ctx.fillStyle = hub ? '#101d14' : '#8a948a'; ctx.fill(); }
+        if (hub) {
+          ctx.font = '600 30px Pretendard, "Apple SD Gothic Neo", sans-serif';
+          ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText(p.label, p.X + r + 6, p.Y + 10);
+          ctx.fillStyle = '#101d14'; ctx.fillText(p.label, p.X + r + 6, p.Y + 10);
+        }
+      }
+    };
+    cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => {
+      if (!drag) return;
+      ay += (e.clientX - drag.x) * 0.008; ax = Math.max(-1.3, Math.min(1.3, ax + (e.clientY - drag.y) * 0.008));
+      drag = { x: e.clientX, y: e.clientY }; draw();
+    });
+    const end = () => { drag = null; };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    const tick = () => {
+      if (!drag && !reduced.matches && cv.offsetParent && !printing.matches) { ay += 0.003; draw(); }
+      requestAnimationFrame(tick);
+    };
+    document.fonts.ready.then(draw);
+    draw();
+    requestAnimationFrame(tick);
+  }
+
   addEventListener('hashchange', () => move((Number(location.hash.slice(1)) || 1) - 1));
   addEventListener('resize', render);
   addEventListener('fullscreenchange', () => requestAnimationFrame(render));

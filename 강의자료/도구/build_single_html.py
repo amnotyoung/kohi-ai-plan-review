@@ -4,6 +4,7 @@
 실행: python3 강의자료/도구/build_single_html.py
 """
 import base64
+import re
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent.parent / "슬라이드"
@@ -23,9 +24,15 @@ html = (SRC / "index.html").read_text(encoding="utf-8")
 link = '<link rel="stylesheet" href="slides.css">'
 assert link in html
 html = html.replace(link, f"<style>\n{css}</style>")
-logo = 'src="assets/any-logo-mono-reference.jpg"'
-assert logo in html
-html = html.replace(logo, f'src="{data_uri(SRC / "assets/any-logo-mono-reference.jpg", "image/jpeg")}"')
+# 이미지: src="assets/..." 를 data URI로
+MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml"}
+for name in sorted(set(re.findall(r'src="assets/([^"]+\.(?:jpg|jpeg|png|svg))"', html))):
+    html = html.replace(f'src="assets/{name}"', f'src="{data_uri(SRC / "assets" / name, MIME[Path(name).suffix])}"')
+# 스크립트: <script src="assets/x.js"></script> 를 인라인으로
+for name in sorted(set(re.findall(r'<script src="assets/([^"]+\.js)"></script>', html))):
+    code = (SRC / "assets" / name).read_text(encoding="utf-8")
+    html = html.replace(f'<script src="assets/{name}"></script>', f"<script>\n{code}</script>")
+assert "assets/" not in re.sub(r"<aside class=\"notes\">.*?</aside>", "", html, flags=re.S), "인라인되지 않은 assets 참조가 남음"
 
 OUT.parent.mkdir(exist_ok=True)
 OUT.write_text(html, encoding="utf-8")
