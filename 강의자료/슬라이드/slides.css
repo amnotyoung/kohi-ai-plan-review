@@ -495,3 +495,12 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
   .design-matrix tbody th, .design-matrix td { display: block; padding: 4px 0; border: 0; }
   .design-matrix tbody th { font-size: 22px; }
 }
+
+.ink-examples { display: grid; grid-template-columns: 1fr 2.4fr; gap: 48px; align-items: start; }
+.ink-examples figure { margin: 0; }
+.ink-examples figcaption { margin-bottom: 16px; font-size: var(--text-label); font-weight: 600; }
+.ink-examples img { display: block; max-width: 100%; height: auto; }
+.ink-examples figure:first-child img { width: 210px; }
+@media screen and (max-width: 760px), screen and (orientation: portrait) {
+  .ink-examples { grid-template-columns: minmax(0,1fr); gap: 24px; }
+}
