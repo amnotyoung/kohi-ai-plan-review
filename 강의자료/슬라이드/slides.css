@@ -317,7 +317,12 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 .browser-path { display: grid; grid-template-columns: 1fr 1.12fr 1.2fr; gap: 42px; }
 .browser-path h2 { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 12px; }
 .browser-path p { font-size: 23px; line-height: 1.5; }
+.class-farewell h1 { font-size: 62px; }
+.farewell-question { font-size: 44px; font-weight: 650; line-height: 1.25; }
+.farewell-action { margin-top: 32px; padding-left: 18px; border-left: 4px solid var(--any-lime); font-size: 25px; }
 @media (max-width: 760px), (orientation: portrait) {
   .browser-path { grid-template-columns: 1fr; gap: 18px; }
-  .browser-request p:last-child { font-size: 22px; }
+  .browser-request p:last-child, .farewell-action { font-size: 22px; }
+  .class-farewell h1 { font-size: 42px; }
+  .farewell-question { font-size: 30px; }
 }
