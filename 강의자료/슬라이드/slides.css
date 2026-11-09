@@ -310,3 +310,14 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
   .sql-grid { grid-template-columns: minmax(0,1fr); }
   .api-table td, .api-table th { padding: 6px 3px; font-size: 16px; overflow-wrap: anywhere; }
 }
+
+.browser-request { border-left: 4px solid var(--any-lime); padding-left: 20px; margin: 24px 0 34px; }
+.browser-request .src-label { margin-bottom: 6px; }
+.browser-request p:last-child { font-size: 29px; font-weight: 600; }
+.browser-path { display: grid; grid-template-columns: 1fr 1.12fr 1.2fr; gap: 42px; }
+.browser-path h2 { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 12px; }
+.browser-path p { font-size: 23px; line-height: 1.5; }
+@media (max-width: 760px), (orientation: portrait) {
+  .browser-path { grid-template-columns: 1fr; gap: 18px; }
+  .browser-request p:last-child { font-size: 22px; }
+}
