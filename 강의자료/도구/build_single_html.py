@@ -1,9 +1,9 @@
-"""제출용 단일 HTML 생성: 슬라이드/index.html에 CSS·글꼴·로고를 넣어 파일 하나로 묶음.
+"""제출용 단일 HTML 생성: 슬라이드와 글꼴·이미지·시연 영상을 파일 하나로 묶음.
 
-영상(media/V#.mp4)은 넣지 않음. 파일 옆에 media 폴더가 있으면 재생됨.
 실행: python3 강의자료/도구/build_single_html.py
 """
 import base64
+import json
 import re
 from pathlib import Path
 
@@ -33,6 +33,13 @@ for name in sorted(set(re.findall(r'<script src="assets/([^"]+\.js)"></script>',
     code = (SRC / "assets" / name).read_text(encoding="utf-8")
     html = html.replace(f'<script src="assets/{name}"></script>', f"<script>\n{code}</script>")
 assert "assets/" not in re.sub(r"<aside class=\"notes\">.*?</aside>", "", html, flags=re.S), "인라인되지 않은 assets 참조가 남음"
+
+# 작은 시연 칸과 큰 재생창이 같은 내장 영상을 사용한다.
+video_ids = sorted(set(re.findall(r'data-video="(V[0-9]+)"', html)))
+videos = {vid: data_uri(SRC / "media" / f"{vid}.mp4", "video/mp4") for vid in video_ids}
+manifest = '<script id="embedded-videos" type="application/json">'
+assert html.count(manifest + "{}</script>") == 1
+html = html.replace(manifest + "{}</script>", manifest + json.dumps(videos) + "</script>")
 
 OUT.parent.mkdir(exist_ok=True)
 OUT.write_text(html, encoding="utf-8")

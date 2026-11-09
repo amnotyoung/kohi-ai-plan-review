@@ -742,6 +742,7 @@
   <button id="notes-toggle" type="button" aria-pressed="false">노트</button>
   <button id="fullscreen" type="button">전체화면</button>
 </nav>
+<script id="embedded-videos" type="application/json">{}</script>
 <script src="assets/wiki-graph.js"></script>
 <script>
 (() => {
@@ -753,6 +754,8 @@
   const notesToggle = document.querySelector('#notes-toggle');
   const player = document.querySelector('#player');
   const video = player.querySelector('video');
+  const embeddedVideos = JSON.parse(document.querySelector('#embedded-videos').textContent);
+  const videoSource = id => embeddedVideos[id] || `media/${id}.mp4`;
   const missing = player.querySelector('.missing');
   const reading = matchMedia('(max-width: 760px), (orientation: portrait)');
   const printing = matchMedia('print');
@@ -798,7 +801,7 @@
           if (fig.closest('.slide') === slides[index] && !reduced.matches) v.play().catch(() => {});
         }, { once: true });
         v.preload = 'auto';
-        v.src = `media/${fig.dataset.video}.mp4`;
+        v.src = videoSource(fig.dataset.video);
       } else if (fig.classList.contains('has-video') && !reduced.matches) {
         v.play().catch(() => {});
       }
@@ -815,13 +818,14 @@
     demos.forEach(fig => fig.querySelector('video').pause());
     missing.hidden = true; video.hidden = false;
     player.hidden = false;
-    video.src = `media/${id}.mp4`;
+    player.dataset.video = id;
+    video.src = videoSource(id);
     video.play().catch(() => {});
   }
   video.addEventListener('error', () => {
     if (player.hidden || !video.getAttribute('src')) return;
     video.hidden = true; missing.hidden = false;
-    missing.textContent = `${video.getAttribute('src')} 없음`;
+    missing.textContent = `${player.dataset.video} 영상을 재생할 수 없습니다.`;
   });
   function move(next, fullBuild = false) {
     closeVideo();
