@@ -3,7 +3,7 @@
 사용: python3 강의자료/도구/demo_video/compose_demo.py <시연용/V9/시각 폴더> [출력.mp4]
 - 기본 출력: 강의자료/슬라이드/media/<영상>.mp4
 - 글자는 PIL로 그린 PNG를 얹음 (이 ffmpeg에는 drawtext가 없음)
-- 화면 위 터미널(높이 930), 아래 자막 띠(150): 진녹색 바탕, 흰 글자. 띠 오른쪽에 'Claude Code 실제 실행 · 날짜'
+- 화면 위 녹화 창(높이 930), 아래 자막 띠(150): 진녹색 바탕, 흰 글자. 띠 오른쪽에 'Claude 데스크톱 앱 실제 실행 · 날짜'(videos.json `_label`로 바꿀 수 있음)
 - 작업 구간 우상단에 배속 표시(×N)
 """
 import datetime
@@ -67,7 +67,7 @@ def font(size, idx=BOLD):
 
 
 date = datetime.datetime.strptime(timing["stamp"][:8], "%Y%m%d").strftime("%Y-%m-%d")
-label = f"Claude Code 실제 실행 · {date}"
+label = f"{CFG.get('_label', 'Claude 데스크톱 앱 실제 실행')} · {date}"
 
 
 def band(text=None):

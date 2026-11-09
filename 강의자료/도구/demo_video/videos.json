@@ -1,4 +1,5 @@
 {
+  "_label": "ChatGPT 데스크톱 앱(Codex) 실제 실행",
   "_tools": "Read,Grep,Glob,Bash,Write,Edit,mcp__claude_ai_oda-intelligence__*,mcp__kordoc__*",
   "V9": {
     "title": "실습 3 · 기준 문서와의 정합성 검토",
