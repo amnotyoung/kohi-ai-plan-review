@@ -33,5 +33,8 @@ else
     -c 'mcp_servers.oda-intelligence.enabled_tools=["country_humanitarian_context"]'
     -c 'mcp_servers.oda-intelligence.tools.country_humanitarian_context.approval_mode="approve"')
 fi
+if [[ $case_id == 1-on ]]; then
+  args+=(-c 'developer_instructions="공개 통계 검색어만 외부로 전송한다. 실습 원문은 로컬에서 읽는다. 이 대화는 공식 통계 조회 실습이다. 최신 관측치는 연결된 ODA 도구에서 국가 코드 TL로 직접 조회하고 실제 응답을 확인한다."')
+fi
 printf '실습 %s | %s\n' "$case_id" "$question" >&2
 exec "$cli" "${args[@]}" "$@" "$question" </dev/null
