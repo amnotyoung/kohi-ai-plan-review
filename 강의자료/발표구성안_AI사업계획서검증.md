@@ -133,7 +133,7 @@
 | Codex | ChatGPT 유료 (Pro로 확인, Plus 미확인) | 플러그인 설치 + 게이트웨이 주소 직접 등록 | kordoc 도구 추가 (Node.js 필요) | 지원 (AGENTS.md 자동 로드) |
 | Antigravity | Google 계정 | `mcp_config.json`에 게이트웨이 주소 직접 등록 | kordoc 도구 추가 (Node.js 필요) | 지원 (AGENTS.md 자동 로드) |
 
-- Codex 항목은 CLI 0.167(ChatGPT 앱 동봉)·Pro 계정에서 실습 A·0~5·8 작동 확인(`근거_시연실습_작동점검.md`). 수강생 배포용 설치 안내 A4 1쪽: `실험기록/2026-11-09_Codex/Codex_설치안내.pdf`
+- Codex 항목은 CLI 0.167(ChatGPT 앱 동봉)·Pro 계정에서 실습 A·0~5·8 작동 확인(`근거_시연실습_작동점검.md`). Codex 쪽이 만든 설치 안내 A4 1쪽 `실험기록/2026-11-09_Codex/Codex_설치안내.pdf`는 기록용(수강생에게 배포하지 않음)
 - Codex 설치 명령
 
 ```sh
@@ -145,8 +145,8 @@ codex mcp list
 ```
 
 - Codex는 플러그인만으로는 실습 0·1에서 도구를 호출하지 않음 → 주소 직접 등록 필수. 실습 0은 웹검색을 끄고 조회 도구 하나만 켠 설정으로 새 대화: `codex -s workspace-write -c 'web_search="disabled"' -c 'mcp_optional_startup_grace_ms=0' -c 'mcp_servers.oda-intelligence.enabled_tools=["country_humanitarian_context"]'`
-- Codex 실습 1은 수업 스크립트(`codex-class.sh`, `실습자료/` 바로 바깥에 배포)로 `bash ../codex-class.sh 1-off` 2번, `bash ../codex-class.sh 1-on` 2번. 끔은 웹만, 켬은 ODA만 켜고 ODA 조회를 지시함
-- Codex 실습 2~5·8은 `codex -s workspace-write`로 새 대화를 열고 슬라이드 문장 그대로 요청(읽기 전용이면 `checks/` 저장이 막힘). kordoc 호출·커밋은 승인 창에서 허용. 스크립트의 3·5는 놓친 항목을 요청문에 넣은 보강 문구라 수강생용으로 쓰지 않음
+- Codex 실습 1 끔·켬은 점검 때 스크립트(`codex-class.sh 1-off`/`1-on`)로 확인. 끔은 웹만, 켬은 ODA만 켜고 ODA 조회를 지시함. 스크립트는 기록용
+- Codex 실습 2~5·8은 `codex -s workspace-write`로 새 대화를 열고 슬라이드 문장 그대로 요청(읽기 전용이면 `checks/` 저장이 막힘). kordoc 호출·커밋은 승인 창에서 허용. 점검 스크립트의 3·5는 놓친 항목을 요청문에 넣은 보강 문구라 쓰지 않음
 - Codex CLI 0.146 이하는 모델 버전 오류(HTTP 400) → ChatGPT 앱 동봉 CLI(`/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex`) 사용
 - Antigravity 항목은 agy CLI 1.4.11에서 실습 0~5·8 작동 확인(`근거_시연실습_작동점검.md`). 데스크톱 앱은 같은 에이전트라 같다고 봄
 - ODA Intelligence 플러그인도 Antigravity에 설치됨(`agy plugin install https://github.com/amnotyoung/oda-intelligence-plugin`, Claude용 매니페스트 자동 변환). 다만 ODA 스킬 4종이 같이 들어와 조회가 늘고 느려짐(실습 0: 72초 vs 직접 등록 39초) → 수강생에게는 직접 등록 안내
@@ -272,7 +272,7 @@ codex mcp list
   3. 도구를 켜고 같은 질문 2번
   4. 네 답의 값·출처·기준 연도 비교
 - 완료 결과: 실행별 값·출처 비교표
-- 노트: Codex는 수업 스크립트로 끔·켬 조건을 만듦(점검 시 끔은 웹 1회, 켬은 ODA 1회, 각 30~40초).
+- 노트: Codex 점검에서 끔은 웹 1회, 켬은 ODA 1회, 각 30~40초(`codex-class.sh`, 기록용).
 
 ### 9. 표
 - 제목: 무엇과, 어느 방향으로 대조하나
@@ -453,9 +453,9 @@ codex mcp list
 - [ ] macOS 한글·공백 경로에서 Antigravity sandbox 명령 오류 여부 (이슈 #2 코멘트의 추정, 로그에서는 재현 안 됨)
 - [x] Codex CLI(Pro 계정)에서 도구 연결·kordoc·실습 A·0~5·8 작동 → [amnotyoung/kohi-ai-plan-review#1](https://github.com/amnotyoung/kohi-ai-plan-review/issues/1), `근거_시연실습_작동점검.md`
 - [ ] ChatGPT Plus 계정의 Codex: 새 설치, 새 대화, ODA 조회, kordoc PDF 호출
-- [x] Codex 실습 1 도구 끔·켬: 수업 스크립트 `codex-class.sh 1-off`/`1-on` (이슈 #1 후속)
+- [x] Codex 실습 1 도구 끔·켬: 점검 스크립트 `codex-class.sh 1-off`/`1-on`로 확인 (이슈 #1 후속)
 - [x] Codex 실습 5를 웹검색 끈 설정으로 실행: 공식 데이터 조회 2회 중 1회, 딜리 인구·#11은 0/2 → 원래 문장 유지, 21장 사례로
-- [ ] Codex 설치 안내 PDF 4절·`codex-class.sh` 3·5를 원래 문장으로 수정 (지금은 보강 문구를 수강생용으로 안내)
+- [x] Codex 설치 안내 PDF·`codex-class.sh`: 수강생에게 배포하지 않음, 점검 기록으로만 둠
 - [x] ODA Intelligence 게이트웨이 30명 동시 접속: 평상시 설정 0/30 → 수업 모드(`강의자료/도구/gateway_class_mode.sh on`) 30/30, 1인 5회 호출도 30/30 (`근거_시연실습_작동점검.md`)
 - [ ] 게이트웨이 수업 모드: 2026-11-08부터 켜 둠(수업 끝까지 유지). 수업 후 `gateway_class_mode.sh off`. 그 사이 `fly deploy` 하면 `on` 다시 실행, 수업 전날 `status`로 확인
 - [ ] KOHI에 강의실 PC 공인 IP 공유 여부 확인
