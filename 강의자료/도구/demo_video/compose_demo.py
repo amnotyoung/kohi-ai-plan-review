@@ -10,6 +10,7 @@ import datetime
 import json
 import pathlib
 import subprocess
+import shutil
 import sys
 
 from PIL import Image, ImageDraw, ImageFont
@@ -70,12 +71,12 @@ date = datetime.datetime.strptime(timing["stamp"][:8], "%Y%m%d").strftime("%Y-%m
 label = f"{CFG.get('_label', 'Claude 데스크톱 앱 실제 실행')} · {date}"
 
 
-def band(text=None):
+def band(text=None, source_label=label):
     im = Image.new("RGB", (W, BAND_H), FOREST)
     d = ImageDraw.Draw(im)
     lf = font(24, MED)
-    lw = d.textlength(label, font=lf)
-    d.text((W - 56 - lw, BAND_H / 2), label, font=lf, fill=MUTED, anchor="lm")
+    lw = d.textlength(source_label, font=lf)
+    d.text((W - 56 - lw, BAND_H / 2), source_label, font=lf, fill=MUTED, anchor="lm")
     if text:
         size = 56
         while d.textlength(text, font=font(size)) > W - 56 - lw - 120 and size > 36:
@@ -140,10 +141,68 @@ fc.append("[1:v]fps=30,format=rgba[ov]")
 fc.append(f"[v0][ov]overlay=0:0:eof_action=repeat,scale={W}:{H},setsar=1,format=yuv420p[final]")
 cur = "final"
 out.parent.mkdir(parents=True, exist_ok=True)
+inserts = cfg.get("window_inserts")
+main_video = tmp / "codex-screen.mp4" if inserts else out
 cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(fc), "-map", f"[{cur}]",
        "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "22", "-preset", "medium", "-movflags", "+faststart",
-       "-t", f"{total:.2f}", str(out)]
+       "-t", f"{total:.2f}", str(main_video)]
 subprocess.run(cmd, check=True)
+# Insert additional recorded window footage at anchors in the original screencast.
+if inserts:
+    raw_info = json.loads((base / inserts["recording"]).read_text())
+    input_groups, filters, streams = [], [], []
+    cursor = offset = 0.0
+    shifts, added_subs = [], []
+
+    def add_clip(path, start, seconds, crop=None, caption=None):
+        idx = len(input_groups)
+        input_groups.append(["-ss", f"{start:.6f}", "-t", f"{seconds:.6f}", "-i", str(path)])
+        tag = f"clip{idx}"
+        vf = "fps=30,setpts=PTS-STARTPTS"
+        if caption:
+            if crop:
+                vf += f",crop={crop}"
+            vf += f",scale={W}:{TERM_H}:force_original_aspect_ratio=decrease,pad={W}:{TERM_H}:(ow-iw)/2:(oh-ih)/2:white"
+            stripe = tmp / f"insert-band-{idx}.png"
+            band(caption, inserts["label"]).save(stripe)
+            stripe_idx = len(input_groups)
+            input_groups.append(["-i", str(stripe)])
+            filters.append(f"[{idx}:v]{vf},setsar=1[top{idx}]")
+            filters.append(f"[top{idx}][{stripe_idx}:v]vstack,setsar=1,format=yuv420p[{tag}]")
+        else:
+            filters.append(f"[{idx}:v]{vf},setsar=1,format=yuv420p[{tag}]")
+        streams.append(f"[{tag}]")
+
+    for shot in inserts["shots"]:
+        cut = round(at(shot["at"]) * 30) / 30
+        if cut < cursor:
+            raise ValueError("추가 녹화 장면의 기준점 순서를 확인하세요.")
+        if cut > cursor:
+            add_clip(main_video, cursor, cut - cursor)
+        seconds = shot["seconds"]
+        add_clip(raw_info["media"], shot["start"], seconds, shot.get("crop"), shot["caption"])
+        added_subs.append((shot["caption"], cut + offset, cut + offset + seconds))
+        shifts.append((at(shot["at"]), seconds))
+        cursor, offset = cut, offset + seconds
+    if cursor < total:
+        add_clip(main_video, cursor, total - cursor)
+    filters.append("".join(streams) + f"concat=n={len(streams)}:v=1:a=0[v]")
+    staging = tmp / "with-inserts.mp4"
+    shot_inputs = [arg for group in input_groups for arg in group]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *shot_inputs, "-filter_complex",
+                    ";".join(filters), "-map", "[v]", "-an", "-c:v", "libx264",
+                    "-crf", "19", "-pix_fmt", "yuv420p", "-preset", "veryfast",
+                    "-movflags", "+faststart", str(staging)], check=True)
+    shutil.copyfile(staging, out)
+    new_subs = []
+    for tx, a, b in subs:
+        boundaries = sorted({a, b, *(t for t, _ in shifts if a < t < b)})
+        for lo, hi in zip(boundaries, boundaries[1:]):
+            shift = sum(length for t, length in shifts if t <= lo)
+            new_subs.append((tx, lo + shift, hi + shift))
+    subs = sorted(new_subs + added_subs, key=lambda sub: sub[1])
+    total += offset
+
 info = {"out": str(out), "speed": speed, "work_sec": round(work_len, 1), "hold_sec": round(hold_len, 1),
         "total_sec": round(total, 1), "subtitles": [(tx, round(a, 1), round(b, 1)) for tx, a, b in subs]}
 (base / "compose.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")

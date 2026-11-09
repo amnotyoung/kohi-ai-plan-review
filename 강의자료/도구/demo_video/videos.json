@@ -56,6 +56,53 @@
         "to": "hold1:1.00",
         "text": "NHSSP 58–59쪽 · 모성보건 전략은 응급산과와 전원을 명시"
       }
-    ]
+    ],
+    "window_inserts": {
+      "recording": "obsidian/timing_raw.json",
+      "label": "Obsidian  ·  실습 위키 실제 화면",
+      "shots": [
+        {
+          "at": "work1:0.50",
+          "start": 2,
+          "seconds": 4,
+          "caption": "Obsidian에서 딜리 예비조사와 기준 문서의 연결을 엽니다"
+        },
+        {
+          "at": "work1:0.50",
+          "start": 57.5,
+          "seconds": 4.5,
+          "crop": "1000:620:1490:600",
+          "caption": "딜리 전략 노트에서 중기전략·CP 성과지표로 선이 이어집니다"
+        },
+        {
+          "at": "work1:0.50",
+          "start": 62,
+          "seconds": 8.5,
+          "crop": "1980:960:490:306",
+          "caption": "CP 노드를 열면 보건 지표 옆에 원문 4쪽이 표시됩니다"
+        },
+        {
+          "at": "work1:0.50",
+          "start": 80,
+          "seconds": 8,
+          "crop": "1980:960:490:464",
+          "caption": "보건 프로그램 노드에서 SO1과 중기전략 24쪽을 확인합니다"
+        },
+        {
+          "at": "hold1:0.71",
+          "start": 105.5,
+          "seconds": 8,
+          "crop": "1980:960:490:305",
+          "caption": "딜리 모자보건 현황에서 NHSSP 모성보건 노트를 엽니다"
+        },
+        {
+          "at": "hold1:0.71",
+          "start": 122,
+          "seconds": 4.5,
+          "crop": "1980:960:490:306",
+          "caption": "응급산과·신생아 관리가 적힌 NHSSP 58쪽을 확인합니다"
+        }
+      ]
+    }
   }
 }
