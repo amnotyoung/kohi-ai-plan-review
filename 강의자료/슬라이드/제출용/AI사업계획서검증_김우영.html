@@ -513,6 +513,12 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 @media screen and (max-width: 760px), screen and (orientation: portrait) {
   .ink-examples { grid-template-columns: minmax(0,1fr); gap: 24px; }
 }
+
+.api-example h2 { font-size: var(--text-label); margin-bottom: 16px; }
+.api-example p { font-size: var(--text-label); margin: 12px 0; }
+.api-example table { min-width: 0; table-layout: auto; }
+.api-example td, .api-example th { font-size: 20px; padding: 8px 4px; }
+.api-example td:not(:first-child), .api-example th:not(:first-child) { text-align: right; }
 </style>
 </head>
 <body>
@@ -579,20 +585,19 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
     <span id="copy-status" class="prompt-status" role="status"></span>
   </div>
   <footer><span>설치 지연 시 5장 강사 화면으로 합류</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">각자 쓰는 앱의 대화창에 화면 문장을 그대로 보낸다. 앱이 설치나 연결 승인을 요청하면 안내를 따른다. 이미 설치한 수강생은 바로 다음 장의 질문을 실행한다. 연결 지연이 있는 수강생은 강사 화면에서 같은 호출을 확인한다.</aside>
+  <aside class="notes">새 대화창에서 설치 요청을 보내고 플러그인 목록에서 ODA Intelligence의 설치 상태를 확인한다. 이어지는 5장에서는 강사가 게이트웨이와 자료원의 관계를 짚는다. 실제 통계 조회는 14장에서 시작한다.</aside>
 </section>
 
 <!-- 5 -->
-<section class="slide" data-layout="exercise" aria-labelledby="plugin-architecture" hidden>
-  <h1 id="plugin-architecture">함께 해보기 · ODA Intelligence의 첫 조회</h1>
+<section class="slide" data-layout="concept" aria-labelledby="plugin-architecture" hidden>
+  <h1 id="plugin-architecture">ODA Intelligence로 연결하는 공식 자료원</h1>
   <div class="content">
-    <p class="guide-location">AI 앱에서 <b>실습자료/</b> 폴더 열기</p>
-    <div class="student-prompt"><p id="ex0-lookup" data-prompt-text="lookup">ODA Intelligence로 동티모르 모성사망비를 조회해 줘.</p><button type="button" data-copy-prompt="ex0-lookup" aria-describedby="ex0-lookup">문장 복사</button></div><p class="prompt-status" role="status"></p>
-    <figure class="lookup-diagram" aria-label="AI 앱이 MCP를 통해 게이트웨이에 국가 코드 TL을 보낸다. 게이트웨이는 WHO 자료를 조회하고 결과와 출처를 앱에 반환한다.">
+    <p class="lookup-question">지표에 맞는 공식 API 선택과 조회</p>
+    <figure class="lookup-diagram" aria-label="AI 앱이 MCP를 통해 게이트웨이에 국가 코드 TL을 보낸다. 게이트웨이는 질문에 맞는 공식 자료원을 조회하고 결과와 출처를 앱에 반환한다.">
       <div class="lookup-node"><svg viewBox="0 0 150 90" aria-hidden="true">
   <rect class="device-surface" x="17" y="8" width="113" height="68" rx="6"/><rect x="25" y="16" width="97" height="52" rx="2"/>
   <path class="device-highlight" d="M39 29h52v20H58l-9 8v-8H39z"/><path d="M49 38h30"/>
-  <path class="device-surface" d="M17 76h113l12 7H6z"/></svg><div><h2>내 AI 앱과 플러그인</h2><p>조회 도구 선택<br>국가 코드 TL 전달</p></div></div>
+  <path class="device-surface" d="M17 76h113l12 7H6z"/></svg><div><h2>내 AI 앱과 플러그인</h2><p>조회 도구 선택<br>국가·지표 전달</p></div></div>
       <div class="lookup-link"><span>MCP 호출</span><svg viewBox="0 0 110 36" aria-hidden="true"><path d="M3 10h102m-8-7 9 7-9 7"/><path class="answer-arrow" d="M107 26H5m8-7-9 7 9 7"/></svg></div>
       <div class="lookup-node"><svg viewBox="0 0 150 90" aria-hidden="true">
   <rect class="device-surface" x="28" y="7" width="94" height="74" rx="6"/>
@@ -604,13 +609,12 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
       <div class="lookup-node"><svg viewBox="0 0 150 90" aria-hidden="true">
   <path class="device-surface" d="M32 21c0-8 19-13 43-13s43 5 43 13v47c0 8-19 14-43 14s-43-6-43-14z"/>
   <ellipse class="device-highlight" cx="75" cy="21" rx="43" ry="13"/>
-  <path d="M32 39c0 8 19 14 43 14s43-6 43-14M32 57c0 8 19 14 43 14s43-6 43-14"/></svg><div><h2>WHO GHO</h2><p>동티모르의 연도별<br>모성사망비 제공</p></div></div>
+  <path d="M32 39c0 8 19 14 43 14s43-6 43-14M32 57c0 8 19 14 43 14s43-6 43-14"/></svg><div><h2>공식 자료원</h2><p>WHO GHO · 보건 통계<br>World Bank · 개발 지표<br>OECD · 원조 통계</p></div></div>
     </figure>
-    <div class="lookup-result"><p><b>호출 확인</b> <code>country_humanitarian_context</code></p>
-      <p><b>응답 예시</b> WHO GHO · 2023년 · 출생아 10만 명당 192명 (125~288)</p></div>
+    <div class="lookup-result"><p><b>조회 결과</b> 값과 함께 자료원·단위·기준연도 확인</p></div>
   </div>
-  <footer><span>호출이 안 보이면 강사 화면에서 출처와 연도를 기록하세요.　·　MCP는 AI의 외부 도구 호출 규약</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">실습자료 폴더에서 새 대화를 열고 화면의 질문을 보낸다. 플러그인은 조회 지침(스킬)과 원격 게이트웨이 주소를 제공한다. 진한 화살표는 AI가 게이트웨이에 국가 코드 TL을 보내고 서버가 WHO 자료를 요청하는 방향이다. 연한 화살표는 결과가 돌아오는 방향이다. 서버는 캐시된 관측값을 사용할 수 있다. 대화의 도구 호출을 펼쳐 ODA Intelligence의 country_humanitarian_context와 WHO GHO 출처·기준연도를 함께 확인한다. 공식 수치가 개정될 수 있으므로 화면의 예시와 숫자가 같다는 사실만으로 연결 여부를 판단하지 않는다. 호출이 없으면 새 대화에서 “ODA Intelligence로 TL을 조회해 줘”라고 다시 요청한다.</aside>
+  <footer><span>MCP는 AI의 외부 도구 호출 규약</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">강사가 구조를 보여준다. 이 강의에서 플러그인은 여러 공식 API의 정량 자료를 AI에서 이용하는 통로다. WHO GHO는 보건, World Bank는 개발 지표, OECD는 원조 통계를 제공한다. 조회 경로에 따라 제공되는 지표와 연도 범위가 다르고 캐시를 쓸 수 있다. 실습 1에서 WHO, 실습 2에서 World Bank의 사망률까지 연결한다.</aside>
 </section>
 
 <!-- 6 간지 1 -->
@@ -746,7 +750,7 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
     </svg>
   </div>
   <footer><span>원 API 신청처와 업무용 플러그인 포크 안내는 실습_요청문.md 끝의 심화 참고</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">국제개발협력 분야는 World Bank·OECD·WHO 등이 이미 다양한 API를 공개하고 있음. LLM에 이 API를 도구로 연결하면 보고서의 수치를 공신력 있는 데이터와 바로 대조할 수 있어 정량 검증이 강력해짐. 강의 때는 시간 절약을 위해 여러 API를 하나로 묶은 ODA Intelligence를 쓰지만 장기 제공 서비스가 아님. 바람직한 것은 수강생 각자가 원 API를 이용해 자기 도구를 개발하는 것(실습 요청문의 심화 참고). 플러그인 저장소는 만드는 방법의 예시. 플러그인의 연결 설정이 원격 MCP 서버를 가리킨다. 실습 0에서 확인한 WHO 조회가 이 연결의 한 예다. 여기서는 자료원마다 어떤 통계와 사업기록을 제공하는지 비교한다.</aside>
+  <aside class="notes">국제개발협력 분야는 World Bank·OECD·WHO 등이 이미 다양한 API를 공개하고 있음. LLM에 이 API를 도구로 연결하면 보고서의 수치를 공신력 있는 데이터와 바로 대조할 수 있어 정량 검증이 강력해짐. 강의 때는 시간 절약을 위해 여러 API를 하나로 묶은 ODA Intelligence를 쓰지만 장기 제공 서비스가 아님. 바람직한 것은 수강생 각자가 원 API를 이용해 자기 도구를 개발하는 것(실습 요청문의 심화 참고). 플러그인 저장소는 만드는 방법의 예시. 플러그인의 연결 설정이 원격 MCP 서버를 가리킨다. 다음 실습에서는 WHO와 World Bank의 공식 지표를 차례로 사용한다. 여기서는 자료원마다 어떤 통계와 사업기록을 제공하는지 비교한다.</aside>
 </section>
 
 <!-- 13 -->
@@ -785,38 +789,32 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 
 <!-- 14 -->
 <section class="slide" data-layout="exercise" aria-labelledby="lookup-exercise" hidden>
-  <h1 id="lookup-exercise">선택 실습 1 · 조회 도구 유무 비교</h1>
+  <h1 id="lookup-exercise">실습 1 · WHO 공식값 한 행 읽기</h1>
   <div class="content ex-grid">
-    <div class="prompt-guide"><p class="guide-location">딜리 PDF 29쪽 표 8 · 같은 질문으로 도구 끔·켬 각 2회</p>
-      <div class="student-prompt"><p id="ex14-compare" data-prompt-text="compare">보고서 29쪽 [표8]의 동티모르 모성사망비 142(WHO, 2017)가 최신 공식 수치와 맞는지 확인해줘. 출처와 기준 연도를 같이 적어줘.</p><button type="button" data-copy-prompt="ex14-compare" aria-describedby="ex14-compare">문장 복사</button></div>
+    <div class="prompt-guide"><p class="guide-location">딜리 PDF 29쪽 표 8 · ODA Intelligence</p>
+      <div class="student-prompt"><p id="ex14-compare" data-prompt-text="compare">ODA Intelligence로 동티모르 모성사망비를 WHO GHO에서 조회해줘. 표 8의 142(2017년) 옆에 조회값·단위·기준연도·출처를 적고, 같은 연도인지 알려줘.</p><button type="button" data-copy-prompt="ex14-compare" aria-describedby="ex14-compare">문장 복사</button></div>
       <p class="prompt-status" role="status"></p>
-      <p class="practice-outcome"><b>완료</b> 값·출처·기준연도 비교표</p><p class="practice-outcome"><b>막히면</b> 전환이 어려우면 V2의 두 답 비교 · 다음 실습은 도구 켜기</p>
+      <p class="practice-outcome"><b>완료</b> WHO 값·단위·기준연도·출처 한 행</p><p class="practice-outcome"><b>막히면</b> 강사 조회 예시에서 두 기준연도 확인</p>
     </div>
-    <figure class="demo" data-video="V2">
-      <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V2">V2 크게</button><div class="demo-still"><p class="demo-head">완료 결과 예시</p><table class="demo-table"><thead><tr><th>실행</th><th>답</th><th>출처</th></tr></thead><tbody><tr><td>도구 끔 1</td><td>출처 확인 실패</td><td>2차 사이트</td></tr><tr><td>도구 끔 2</td><td>204 / 192</td><td>WHO 2020판 · WB 포털</td></tr><tr class="ok"><td>도구 켬 1·2</td><td>192 [125~288]</td><td>WHO GHO 2023</td></tr></tbody></table></div></div>
-      <figcaption><span class="cap-still">강사 시험 실행 · Claude Code (2026-11-08)</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
-    </figure>
+    <div class="api-example"><h2>강사 조회 예시</h2><p>보고서　2017년 <b>142</b><br>WHO GHO　2023년 <b>192</b> (125~288)</p><p>출생아 10만 명당 모성사망<br>기준연도가 달라 직접 판정 보류</p></div>
   </div>
-  <footer><span>도구 전환　Claude Code /mcp · Cowork Search and tools · Codex 설정 → MCP servers · Antigravity Manage MCP Servers</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">직접 실행은 선택이다. 늦으면 화면에 적힌 대안으로 같은 근거를 확인하고 다음 장에 합류한다. 영상 V2: 실습 전에 한 번 크게(오른쪽 칸 누르기 또는 V 키), 실습 중에는 작은 칸에서 소리 없이 반복. 영상 파일이 없으면 칸에 강사 시험 실행의 결과 예시가 보임. Codex 점검에서 끔은 웹 1회, 켬은 ODA 1회, 각 30~40초(codex-class.sh, 기록용). 요청문의 환경별 전환표를 먼저 연다. 끔에서는 웹검색을 허용하고, 켬에서는 ODA Intelligence의 실제 호출 표시를 확인한다. 전환이 어려우면 V2의 두 답에서 값·출처·기준연도를 찾아 같은 비교표에 기록한다.</aside>
+  <footer><span>WHO GHO · 2026.11.10 조회 · V2는 기존 도구 유무 비교 녹화</span><span class="right"><button class="play" type="button" data-video="V2">V2 참고 영상</button><span class="pg"></span></span></footer>
+  <aside class="notes">웹검색·도구 전환 반복은 V2 참고 영상에 둔다. 수강생은 공식 API를 한 번 호출하고 도구명과 자료원, 단위, 연도를 읽는다. WHO 값 192가 과거 보고서의 142를 반박하는지 질문하고 15~16장의 당시판 대조로 연결한다.</aside>
 </section>
 
 <!-- 15 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t15" hidden>
-  <h1 id="t15">선택 실습 2 · 보고서 수치 대조</h1>
+  <h1 id="t15">실습 2 · WHO·World Bank로 표 8 대조</h1>
   <div class="content ex-grid">
-    <div class="prompt-guide"><p class="guide-location">AI 앱에서 실습자료/ 열기 · 딜리 PDF 29쪽</p>
-      <div class="student-prompt"><p id="ex15-quant" data-prompt-text="quant">모든 수치를 공식 데이터와 대조해 표로</p><button type="button" data-copy-prompt="ex15-quant" aria-describedby="ex15-quant">문장 복사</button></div>
+    <div class="prompt-guide"><p class="guide-location">딜리 PDF 29쪽 표 8 · 실습 1과 같은 대화</p>
+      <div class="student-prompt"><p id="ex15-quant" data-prompt-text="quant">표 8의 모성사망비는 실습 1 결과와 WHO 2000–2017판으로 확인해줘. 신생아·5세 미만 사망률은 World Bank API의 동티모르 2019년 값과 대조해줘. 세 행에 보고값·공식값·연도·단위·출처·판정을 적고, 조회 실패는 확인 불가로 남겨줘.</p><button type="button" data-copy-prompt="ex15-quant" aria-describedby="ex15-quant">문장 복사</button></div>
       <p class="prompt-status" role="status"></p>
-      <p class="practice-outcome"><b>완료</b> 모성사망비 한 행의 값·기준연도·출처</p><p class="practice-outcome"><b>막히면</b> V3에서 142를 찾아 16장 WHO 2017년 값과 대조</p>
+      <p class="practice-outcome"><b>완료</b> 공식값·근거·판정이 담긴 3행 대조표</p><p class="practice-outcome"><b>막히면</b> 하단 World Bank API 링크에서 2019년 값 확인</p>
     </div>
-    <figure class="demo" data-video="V3">
-      <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V3">V3 크게</button><div class="demo-still"><p class="demo-head">완료 결과 예시</p><table class="demo-table"><thead><tr><th>보고서 수치</th><th>대조</th><th>판정</th></tr></thead><tbody><tr><td>모성사망비 142 (p.29)</td><td>WHO 2017판 p.91</td><td>일치 · 판 미기재</td></tr><tr><td>ANC4 77% (p.29)</td><td>DHS 2016</td><td>출처 표기 차이</td></tr><tr><td>원화 1,448백만원 (p.6)</td><td>재계산 14,448</td><td>불일치</td></tr></tbody></table></div></div>
-      <figcaption><span class="cap-still">강사 시험 실행 · Claude Code·Antigravity</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
-    </figure>
+    <div class="api-example"><h2>강사 조회 예시</h2><table><thead><tr><th>지표·연도</th><th>보고값</th><th>공식값</th></tr></thead><tbody><tr><td>모성사망비 · 2017</td><td>142</td><td>142</td></tr><tr><td>신생아 사망률 · 2019</td><td>20</td><td>23.5</td></tr><tr><td>5세 미만 사망률 · 2019</td><td>44</td><td>54.8</td></tr></tbody></table><p>모성사망비(출생아 10만 명당)는 당시판과 일치<br>두 사망률(출생아 1,000명당)은 차이 발생 · 당시판 확인</p></div>
   </div>
-  <footer><span>실습자료/는 AI 앱에서 여는 폴더입니다.</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">직접 실행은 선택이다. 늦으면 화면에 적힌 대안으로 같은 근거를 확인하고 다음 장에 합류한다. 영상 V3: 실습 전에 한 번 크게(오른쪽 칸 누르기 또는 V 키), 실습 중에는 작은 칸에서 소리 없이 반복. 영상 파일이 없으면 칸에 강사 시험 실행의 결과 예시가 보임. 추가 과제로 타 공여기관 현황 서술을 IATI로 확인. 실습 폴더에서는 AI가 자료/의 DHS·WHO 문서를 먼저 쓰고 공식 데이터 조회로 보완함(점검 시 #1 일치 판정, #6 출처 표기 차이 발견, 약 1분 30초). 도구 범위 밖 지표는 확인 불가로 남음. Antigravity는 약 12분, Codex는 약 9분 → 요청 후 16장 설명을 먼저 진행.</aside>
+  <footer><span>WHO 2000–2017판 PDF 91쪽 · World Bank API <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.NMRT?date=2019&amp;format=json">신생아</a> / <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.MORT?date=2019&amp;format=json">5세 미만</a> · 2026.11.10 조회</span><span class="right"><button class="play" type="button" data-video="V3">V3 참고 영상</button><span class="pg"></span></span></footer>
+  <aside class="notes">모성사망비는 출생아 10만 명당, 두 아동 사망률은 출생아 1,000명당이다. World Bank API의 TLS, 2019, SH.DYN.NMRT와 SH.DYN.MORT를 확인한다. 플러그인에 해당 과거 관측치가 없으면 하단 공식 API 링크를 직접 열어 value를 본다. 같은 기준연도라도 자료판 차이가 남는다. 보고서 작성 당시의 World Bank 자료판을 확인하기 전에는 오기로 단정하지 않는다. V3는 이전 전수 대조 녹화다.</aside>
 </section>
 
 <!-- 16 -->

@@ -504,3 +504,9 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 @media screen and (max-width: 760px), screen and (orientation: portrait) {
   .ink-examples { grid-template-columns: minmax(0,1fr); gap: 24px; }
 }
+
+.api-example h2 { font-size: var(--text-label); margin-bottom: 16px; }
+.api-example p { font-size: var(--text-label); margin: 12px 0; }
+.api-example table { min-width: 0; table-layout: auto; }
+.api-example td, .api-example th { font-size: 20px; padding: 8px 4px; }
+.api-example td:not(:first-child), .api-example th:not(:first-child) { text-align: right; }
