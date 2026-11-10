@@ -82,6 +82,7 @@ a:focus-visible { outline: 2px solid var(--any-forest); outline-offset: 2px; }
 /* 과정 */
 .process { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; list-style: none; padding: 0; margin: 0; }
 .process.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 96px; }
+.process.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .process.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .process li { position: relative; display: flex; flex-direction: column; min-width: 0; align-items: flex-start; }
 .process h2 { margin-bottom: 16px; white-space: nowrap; }
@@ -144,7 +145,7 @@ button:disabled { opacity: .45; cursor: default; }
   .keynum { font-size: 72px; }
   .keynum-row { flex-direction: column; gap: 8px; }
   .compare { grid-template-columns: 1fr; gap: 32px; }
-  .process, .process.two { grid-template-columns: 1fr; gap: 28px; }
+  .process, .process.two, .process.three { grid-template-columns: 1fr; gap: 28px; }
   .process li::after, .cycle { display: none; }
   .table-wrap { overflow-x: auto; }
   table { min-width: 900px; }
@@ -210,9 +211,6 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
 .verdict b { font-weight: 600; }
 
 /* 10장 다시 실행 */
-.rerun { margin-top: 20px; display: flex; align-items: center; gap: 16px; font-size: var(--text-caption); color: var(--text-muted); }
-.rerun button { padding: 8px 16px; border: 1px solid var(--any-forest); font: 600 18px var(--font-sans); }
-.dg .pick { transition: fill .2s ease; }
 
 /* 13장 행렬 */
 .matrix { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 0; }
@@ -234,7 +232,7 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
 .legend .lt { background: var(--any-lime); }
 .legend .lr { background: #8a948a; border-color: #8a948a; }
 
-@media print { [data-build] { opacity: 1 !important; } .rerun button, .graph-hint { display: none; } }
+@media print { [data-build] { opacity: 1 !important; } .graph-hint { display: none; } }
 @media screen and (max-width: 760px), screen and (orientation: portrait) {
   [data-build] { opacity: 1 !important; }
   .cols, .doc-row { grid-template-columns: 1fr; gap: 28px; }

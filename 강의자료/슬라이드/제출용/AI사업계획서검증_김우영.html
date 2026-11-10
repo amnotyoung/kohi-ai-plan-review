@@ -91,6 +91,7 @@ a:focus-visible { outline: 2px solid var(--any-forest); outline-offset: 2px; }
 /* 과정 */
 .process { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; list-style: none; padding: 0; margin: 0; }
 .process.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 96px; }
+.process.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .process.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .process li { position: relative; display: flex; flex-direction: column; min-width: 0; align-items: flex-start; }
 .process h2 { margin-bottom: 16px; white-space: nowrap; }
@@ -153,7 +154,7 @@ button:disabled { opacity: .45; cursor: default; }
   .keynum { font-size: 72px; }
   .keynum-row { flex-direction: column; gap: 8px; }
   .compare { grid-template-columns: 1fr; gap: 32px; }
-  .process, .process.two { grid-template-columns: 1fr; gap: 28px; }
+  .process, .process.two, .process.three { grid-template-columns: 1fr; gap: 28px; }
   .process li::after, .cycle { display: none; }
   .table-wrap { overflow-x: auto; }
   table { min-width: 900px; }
@@ -219,9 +220,6 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
 .verdict b { font-weight: 600; }
 
 /* 10장 다시 실행 */
-.rerun { margin-top: 20px; display: flex; align-items: center; gap: 16px; font-size: var(--text-caption); color: var(--text-muted); }
-.rerun button { padding: 8px 16px; border: 1px solid var(--any-forest); font: 600 18px var(--font-sans); }
-.dg .pick { transition: fill .2s ease; }
 
 /* 13장 행렬 */
 .matrix { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 0; }
@@ -243,7 +241,7 @@ table.mini td.hl { background: #eef3d2; font-weight: 600; }
 .legend .lt { background: var(--any-lime); }
 .legend .lr { background: #8a948a; border-color: #8a948a; }
 
-@media print { [data-build] { opacity: 1 !important; } .rerun button, .graph-hint { display: none; } }
+@media print { [data-build] { opacity: 1 !important; } .graph-hint { display: none; } }
 @media screen and (max-width: 760px), screen and (orientation: portrait) {
   [data-build] { opacity: 1 !important; }
   .cols, .doc-row { grid-template-columns: 1fr; gap: 28px; }
@@ -684,60 +682,32 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 </section>
 
 <!-- 10 -->
-<section class="slide" data-layout="concept" aria-labelledby="t11" hidden>
-  <h1 id="t11">공신력 데이터는 이미 API로 공개</h1>
+<section class="slide" data-layout="compare" aria-labelledby="t11" hidden>
+  <h1 id="t11">표 8의 보건지표를 대조할 공식 자료원</h1>
   <div class="content">
-    <p class="key-message mid">공신력 데이터 API + LLM = 정량 검증</p>
-    <svg class="dg" viewBox="0 0 1152 250" role="img" aria-label="AI가 원 API(WHO GHO, World Bank, OECD, IATI)에 닿는 두 길: 바람직한 것은 원 API를 직접 연결한 자기 도구, 오늘은 시간 절약용으로 여러 API를 묶은 ODA Intelligence">
-      <rect class="box" x="0" y="95" width="150" height="60"/><text class="tl" x="75" y="116" text-anchor="middle">AI</text><text class="ts" x="75" y="139" text-anchor="middle">작업 환경</text>
-      <path class="ln" d="M150 115 L296 66" marker-end="url(#arw)"/>
-      <path class="ln-m" d="M150 135 L296 184" marker-end="url(#arw-m)"/>
-      <rect class="focus" x="300" y="22" width="320" height="76"/><text class="tb" x="460" y="48" text-anchor="middle">자기 도구 · 바람직</text><text x="460" y="76" text-anchor="middle" font-size="19">원 API를 직접 연결해 각자 개발</text>
-      <rect class="box-d" x="300" y="148" width="320" height="76"/><text class="tb" x="460" y="174" text-anchor="middle">ODA Intelligence · 오늘</text><text class="ts" x="460" y="202" text-anchor="middle">시간 절약용 묶음 · 장기 제공 아님</text>
-      <path class="ln" d="M620 60 L756 92" marker-end="url(#arw)"/>
-      <path class="ln-m" d="M620 186 L756 156" marker-end="url(#arw-m)"/>
-      <rect class="box" x="760" y="10" width="392" height="230"/>
-      <text class="tb" x="784" y="40">원 API (공개)</text>
-      <g font-size="20"><text x="784" y="84">WHO GHO</text><text x="784" y="122">World Bank</text><text x="784" y="160">OECD</text><text x="784" y="198">IATI</text></g>
-      <g class="ts"><text x="1128" y="84" text-anchor="end">보건 통계</text><text x="1128" y="122" text-anchor="end">개발 지표</text><text x="1128" y="160" text-anchor="end">원조 통계·CRS</text><text x="1128" y="198" text-anchor="end">공여기관 사업</text></g>
-    </svg>
+    <div class="compare">
+      <div><h2>모성사망비</h2><ul class="points"><li>보고서 기준연도　2017년</li><li>대조 자료원　WHO 보건통계(GHO)</li></ul></div>
+      <div><h2>신생아·5세 미만 사망률</h2><ul class="points"><li>보고서 기준연도　2019년</li><li>대조 자료원　World Bank 개발지표</li></ul></div>
+    </div>
+    <p class="bottom-note">공식 API　국가와 지표를 지정해 기관의 공개 통계를 조회하는 통로</p>
   </div>
-  <footer><span>원 API 신청처와 업무용 플러그인 포크 안내는 실습_요청문.md 끝의 심화 참고</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">국제개발협력 분야는 World Bank·OECD·WHO 등이 이미 다양한 API를 공개하고 있음. LLM에 이 API를 도구로 연결하면 보고서의 수치를 공신력 있는 데이터와 바로 대조할 수 있어 정량 검증이 강력해짐. 강의 때는 시간 절약을 위해 여러 API를 하나로 묶은 ODA Intelligence를 쓰지만 장기 제공 서비스가 아님. 바람직한 것은 수강생 각자가 원 API를 이용해 자기 도구를 개발하는 것(실습 요청문의 심화 참고). 플러그인 저장소는 만드는 방법의 예시. 플러그인의 연결 설정이 원격 MCP 서버를 가리킨다. 다음 실습에서는 WHO와 World Bank의 공식 지표를 차례로 사용한다. 여기서는 자료원마다 어떤 통계와 사업기록을 제공하는지 비교한다.</aside>
+  <footer><span>딜리 예비조사 PDF 29쪽 표 8 · 동티모르 국가 지표</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">9장의 정량 검토 중 보건지표를 선택한다. 표 8의 세 지표를 가리키며 이번에 대조할 기관을 짝짓는다. 모두 동티모르 국가 통계다. 자료원을 골랐으면 다음 장에서 어떤 조건이 맞아야 두 수치를 비교할 수 있는지 묻는다.</aside>
 </section>
 
 <!-- 11 -->
-<section class="slide" data-layout="compare" aria-labelledby="lookup-replay" hidden>
-  <h1 id="lookup-replay">같은 통계를 다시 조회하는 조건</h1>
+<section class="slide" data-layout="process" aria-labelledby="lookup-replay" hidden>
+  <h1 id="lookup-replay">보고값과 공식값을 비교하는 조건</h1>
   <div class="content">
-    <div class="cols">
-      <div class="before">
-        <h2>도구 없음 (웹검색)</h2>
-        <svg class="dg" id="web-runs" viewBox="0 0 544 214" role="img" aria-label="웹검색은 실행마다 WHO 2000–2017판 142, 2000–2020판 204, WHO GHO 192, 기사·보고서 재인용 중 다른 자료를 고를 수 있음">
-          <g class="ln-m"><path d="M140 107 L220 28"/><path d="M140 107 L220 82"/><path d="M140 107 L220 136"/><path d="M140 107 L220 190"/></g>
-          <rect class="box" x="0" y="79" width="140" height="56"/><text class="tb" x="70" y="107" text-anchor="middle">웹검색</text>
-          <rect class="focus pick" x="220" y="7" width="324" height="42"/><text class="t" x="236" y="28" font-size="20">WHO 2000–2017판 · 142</text>
-          <rect class="box-m pick" x="220" y="61" width="324" height="42"/><text class="t" x="236" y="82" font-size="20">WHO 2000–2020판 · 204</text>
-          <rect class="box-m pick" x="220" y="115" width="324" height="42"/><text class="t" x="236" y="136" font-size="20">WHO GHO · 192</text>
-          <rect class="box-m pick" x="220" y="169" width="324" height="42"/><text class="t" x="236" y="190" font-size="20">기사·보고서 재인용</text>
-        </svg>
-        <p class="fig-cap">실행마다 고르는 자료가 달라질 수 있음 (예시)</p>
-      </div>
-      <div class="after">
-        <h2>도구 있음</h2>
-        <svg class="dg" viewBox="0 0 544 214" role="img" aria-label="같은 WHO GHO 지표와 기준연도, 자료판을 선택한 예시에서 192를 반환">
-          <rect class="box" x="0" y="79" width="190" height="56"/><text class="tb" x="95" y="107" text-anchor="middle">데이터 조회 도구</text>
-          <path class="ln" d="M190 107 H266" marker-end="url(#arw)"/>
-          <rect class="focus" id="tool-run" x="270" y="86" width="274" height="42"/><text class="t" x="286" y="107" font-size="20">WHO GHO · 2023 · 192</text>
-        </svg>
-        <p class="fig-cap">같은 지표·기준연도·자료판으로 대조</p>
-      </div>
-    </div>
-    <div class="rerun"><button type="button" id="rerun-btn">모의 실행</button><span id="rerun-count">실행 1회째</span></div>
-    <p class="bottom-note">공식 통계도 개정될 수 있으므로 출처·자료판·조회일을 함께 기록</p>
+    <ol class="process three">
+      <li><h2>지표 정의·단위</h2><p>같은 국가와 대상인가?<br>출생아 몇 명당 사망인가?</p></li>
+      <li><h2>기준연도</h2><p>두 값이 어느 해의<br>상황을 나타내는가?</p></li>
+      <li><h2>자료판</h2><p>보고서 작성자가 인용한 판은<br>어느 시점에 발표됐는가?</p></li>
+    </ol>
+    <p class="bottom-note">같은 해의 값이 다르면 인용 당시 자료판 확인 · 재조회를 위해 출처와 조회일 기록</p>
   </div>
-  <footer><span>값: WHO 모성사망 추정 2000–2017판·2000–2020판, WHO GHO (16장)</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">모의 실행을 누르면 왼쪽에서 선택된 자료가 바뀐다. 오른쪽은 2026년 11월 7일 조회한 WHO GHO의 2023년 값을 예시로 고정했다. 실제 조회에서 통계가 개정되면 같은 연도의 값도 바뀔 수 있다. 16장의 WHO 사례에서 기준연도와 추정판을 확인한다.</aside>
+  <footer><span>딜리 예비조사 PDF 29쪽 표 8</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">표 8의 ‘WHO, 2017’만 보고 2017년이 통계의 기준연도인지 간행물의 발행연도인지 구별할 수 있는지 묻는다. 원문에서 확인할 항목을 짚은 뒤, 이 조건을 가지고 공식 통계를 조회할 도구를 설치한다.</aside>
 </section>
 
 <!-- 12 -->
@@ -760,10 +730,10 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 
 <!-- 13 -->
 <section class="slide" data-layout="concept" aria-labelledby="plugin-architecture" hidden>
-  <h1 id="plugin-architecture">ODA Intelligence로 연결하는 공식 자료원</h1>
+  <h1 id="plugin-architecture">ODA Intelligence 플러그인의 조회 경로</h1>
   <div class="content">
-    <p class="lookup-question">지표에 맞는 공식 API 선택과 조회</p>
-    <figure class="lookup-diagram" aria-label="AI 앱이 MCP를 통해 게이트웨이에 국가 코드 TL을 보낸다. 게이트웨이는 질문에 맞는 공식 자료원을 조회하고 결과와 출처를 앱에 반환한다.">
+    <p class="lookup-question">강사 해설 · 동티모르 모성사망비 조회 예시</p>
+    <figure class="lookup-diagram" aria-label="AI 앱이 플러그인의 조회 도구로 동티모르 모성사망비를 요청한다. ODA Intelligence 서버가 WHO 공식 통계 또는 저장된 관측값을 찾아 값·기준연도·출처를 앱에 돌려준다.">
       <div class="lookup-node"><svg viewBox="0 0 150 90" aria-hidden="true">
   <rect class="device-surface" x="17" y="8" width="113" height="68" rx="6"/><rect x="25" y="16" width="97" height="52" rx="2"/>
   <path class="device-highlight" d="M39 29h52v20H58l-9 8v-8H39z"/><path d="M49 38h30"/>
@@ -779,42 +749,42 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
       <div class="lookup-node"><svg viewBox="0 0 150 90" aria-hidden="true">
   <path class="device-surface" d="M32 21c0-8 19-13 43-13s43 5 43 13v47c0 8-19 14-43 14s-43-6-43-14z"/>
   <ellipse class="device-highlight" cx="75" cy="21" rx="43" ry="13"/>
-  <path d="M32 39c0 8 19 14 43 14s43-6 43-14M32 57c0 8 19 14 43 14s43-6 43-14"/></svg><div><h2>공식 자료원</h2><p>WHO GHO · 보건 통계<br>World Bank · 개발 지표<br>OECD · 원조 통계</p></div></div>
+  <path d="M32 39c0 8 19 14 43 14s43-6 43-14M32 57c0 8 19 14 43 14s43-6 43-14"/></svg><div><h2>공식 자료원</h2><p>이 질문의 출처<br>WHO GHO 모성사망비</p></div></div>
     </figure>
     <div class="lookup-result"><p><b>조회 결과</b> 값과 함께 자료원·단위·기준연도 확인</p></div>
   </div>
   <footer><span>MCP는 AI의 외부 도구 호출 규약</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">강사가 구조를 보여준다. 이 강의에서 플러그인은 여러 공식 API의 정량 자료를 AI에서 이용하는 통로다. WHO GHO는 보건, World Bank는 개발 지표, OECD는 원조 통계를 제공한다. 조회 경로에 따라 제공되는 지표와 연도 범위가 다르고 캐시를 쓸 수 있다. 실습 1에서 WHO, 실습 2에서 World Bank의 사망률까지 연결한다.</aside>
+  <aside class="notes">이 장은 강사가 설명한다. 위 화살표를 따라 국가와 지표가 전달되는 경로를, 아래 화살표를 따라 값과 출처가 돌아오는 경로를 짚는다. 서버가 보관한 값도 있으므로 응답의 기준연도를 확인한다. 다음 장에서 수강생이 직접 첫 조회를 한다.</aside>
 </section>
 
 <!-- 14 -->
 <section class="slide" data-layout="exercise" aria-labelledby="lookup-exercise" hidden>
   <h1 id="lookup-exercise">실습 1 · WHO 공식값 한 행 읽기</h1>
   <div class="content ex-grid">
-    <div class="prompt-guide"><p class="guide-location">딜리 PDF 29쪽 표 8 · ODA Intelligence</p>
+    <div class="prompt-guide"><p class="guide-location">딜리 PDF 29쪽 표 8 · 플러그인을 설치한 AI 앱 대화창</p>
       <div class="student-prompt"><p id="ex14-compare" data-prompt-text="compare">ODA Intelligence로 동티모르 모성사망비를 WHO GHO에서 조회해줘. 표 8의 142(2017년) 옆에 조회값·단위·기준연도·출처를 적고, 같은 연도인지 알려줘.</p><button type="button" data-copy-prompt="ex14-compare" aria-describedby="ex14-compare">문장 복사</button></div>
       <p class="prompt-status" role="status"></p>
       <p class="practice-outcome"><b>완료</b> WHO 값·단위·기준연도·출처 한 행</p><p class="practice-outcome"><b>막히면</b> 강사 조회 예시에서 두 기준연도 확인</p>
     </div>
     <div class="api-example"><h2>강사 조회 예시</h2><p>보고서　2017년 <b>142</b><br>WHO GHO　2023년 <b>192</b> (125~288)</p><p>출생아 10만 명당 모성사망<br>기준연도가 달라 직접 판정 보류</p></div>
   </div>
-  <footer><span>WHO GHO · 2026.11.10 조회 · V2 · WHO GHO 실제 조회 · 35초</span><span class="right"><button class="play" type="button" data-video="V2">V2 시연</button><span class="pg"></span></span></footer>
-  <aside class="notes">웹검색·도구 전환 반복은 V2 시연에 둔다. 수강생은 공식 API를 한 번 호출하고 도구명과 자료원, 단위, 연도를 읽는다. WHO 값 192가 과거 보고서의 142를 반박하는지 질문하고 15~16장의 당시판 대조로 연결한다.</aside>
+  <footer><span>WHO GHO · 2026.11.10 조회</span><span class="right"><button class="play" type="button" data-video="V2">V2 시연 · 35초</button><span class="pg"></span></span></footer>
+  <aside class="notes">V2는 WHO 모성사망비 한 건을 조회하는 화면이다. 보고서의 2017년과 조회 결과의 2023년을 가리키고 판정을 보류한다. 다음 장에서 이 대화를 그대로 열어 2017년 당시판을 찾는다.</aside>
 </section>
 
 <!-- 15 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t15" hidden>
   <h1 id="t15">실습 2 · WHO·World Bank로 표 8 대조</h1>
   <div class="content ex-grid">
-    <div class="prompt-guide"><p class="guide-location">딜리 PDF 29쪽 표 8 · 실습 1과 같은 대화</p>
+    <div class="prompt-guide"><p class="guide-location">딜리 PDF 29쪽 표 8 · WHO 한 행을 만든 대화창</p>
       <div class="student-prompt"><p id="ex15-quant" data-prompt-text="quant">표 8의 모성사망비는 실습 1 결과와 WHO 2000–2017판으로 확인해줘. 신생아·5세 미만 사망률은 World Bank API의 동티모르 2019년 값과 대조해줘. 세 행에 보고값·공식값·연도·단위·출처·판정을 적고, 조회 실패는 확인 불가로 남겨줘.</p><button type="button" data-copy-prompt="ex15-quant" aria-describedby="ex15-quant">문장 복사</button></div>
       <p class="prompt-status" role="status"></p>
-      <p class="practice-outcome"><b>완료</b> 공식값·근거·판정이 담긴 3행 대조표</p><p class="practice-outcome"><b>막히면</b> 하단 World Bank API 링크에서 2019년 값 확인</p>
+      <p class="practice-outcome"><b>완료</b> WHO 당시판 1행 + World Bank 2행 대조표</p><p class="practice-outcome"><b>막히면</b> V3의 세 행으로 합류 · World Bank 값은 하단 링크</p>
     </div>
     <div class="api-example"><h2>강사 조회 예시</h2><table><thead><tr><th>지표·연도</th><th>보고값</th><th>공식값</th></tr></thead><tbody><tr><td>모성사망비 · 2017</td><td>142</td><td>142</td></tr><tr><td>신생아 사망률 · 2019</td><td>20</td><td>23.5</td></tr><tr><td>5세 미만 사망률 · 2019</td><td>44</td><td>54.8</td></tr></tbody></table><p>모성사망비(출생아 10만 명당)는 당시판과 일치<br>두 사망률(출생아 1,000명당)은 차이 발생 · 당시판 확인</p></div>
   </div>
   <footer><span>WHO 2000–2017판 PDF 91쪽 · World Bank API <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.NMRT?date=2019&amp;format=json">신생아</a> / <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.MORT?date=2019&amp;format=json">5세 미만</a> · 2026.11.10 조회</span><span class="right"><button class="play" type="button" data-video="V3">V3 시연 · 49초</button><span class="pg"></span></span></footer>
-  <aside class="notes">모성사망비는 출생아 10만 명당, 두 아동 사망률은 출생아 1,000명당이다. World Bank API의 TLS, 2019, SH.DYN.NMRT와 SH.DYN.MORT를 확인한다. 플러그인에 해당 과거 관측치가 없으면 하단 공식 API 링크를 직접 열어 value를 본다. 같은 기준연도라도 자료판 차이가 남는다. 보고서 작성 당시의 World Bank 자료판을 확인하기 전에는 오기로 단정하지 않는다. V3은 같은 시연 대화에서 실습 1의 응답을 이어받아 WHO 당시판과 World Bank API 두 지표를 대조한 녹화다.</aside>
+  <aside class="notes">먼저 실습 1에서 보류한 WHO 행을 당시판으로 확인하고, World Bank 두 행을 더한다. 모성사망비는 출생아 10만 명당, 두 아동 사망률은 출생아 1,000명당이다. World Bank API의 TLS, 2019, SH.DYN.NMRT와 SH.DYN.MORT를 확인한다. 플러그인에 해당 과거 관측치가 없으면 하단 공식 API 링크를 직접 열어 value를 본다. 같은 기준연도라도 자료판 차이가 남는다. 보고서 작성 당시의 World Bank 자료판을 확인하기 전에는 오기로 단정하지 않는다. V3은 같은 시연 대화에서 실습 1의 응답을 이어받아 WHO 당시판과 World Bank API 두 지표를 대조한 녹화다.</aside>
 </section>
 
 <!-- 16 -->
@@ -1726,19 +1696,6 @@ window.WIKI_GRAPH = {"nodes":[[-0.2536,0.7416,0.588,"ref",""],[-0.2404,0.6713,0.
       slides[target].querySelector('h1').setAttribute('tabindex', '-1');
       slides[target].querySelector('h1').focus({preventScroll: true});
     });
-  });
-
-  // 13장: 다시 실행 (웹검색은 실행마다 다른 자료, 도구는 같은 값 — 예시 시뮬레이션)
-  const picks = [...document.querySelectorAll('#web-runs .pick')];
-  const toolRun = document.querySelector('#tool-run');
-  let runs = 1, last = 0;
-  document.querySelector('#rerun-btn')?.addEventListener('click', () => {
-    runs++;
-    let i; do { i = Math.floor(Math.random() * picks.length); } while (i === last);
-    last = i;
-    picks.forEach((r, k) => { r.classList.toggle('focus', k === i); r.classList.toggle('box-m', k !== i); });
-    document.querySelector('#rerun-count').textContent = `실행 ${runs}회째`;
-    if (!reduced.matches) toolRun.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 300 });
   });
 
   // 18장: 3D 위키 그래프 (실제 링크 구조, 배치는 build_wiki_graph.py에서 미리 계산)
