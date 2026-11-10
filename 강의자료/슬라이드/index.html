@@ -251,25 +251,25 @@
       <p class="prompt-status" role="status"></p>
       <p class="practice-outcome"><b>완료</b> 지표마다 판정과 출처·연도 읽기</p><p class="practice-outcome"><b>막히면</b> 오른쪽 강사 실행 결과로 합류</p>
     </div>
-    <div class="api-example text-table"><h2>강사 실행 결과</h2><table><thead><tr><th>AI 판정</th><th>지표</th></tr></thead><tbody><tr><td>일치 4</td><td>모성사망비 142 · 시설분만 · 산전·산후관리</td></tr><tr><td>확인 불가 6</td><td>신생아·5세 미만 사망률 등</td></tr></tbody></table><p>AI의 단서　최신 192는 2023년 값 · 연도가 달라 오류 아님</p></div>
+    <div class="api-example text-table"><h2>강사 실행 결과</h2><table><thead><tr><th>AI 판정</th><th>지표</th></tr></thead><tbody><tr><td>일치 9</td><td>모성사망비 142 · 신생아 20 · 5세 미만 44 등</td></tr><tr><td>설명 필요 1</td><td>연 출산 38,000건 · 인용 연도 불명</td></tr></tbody></table><p>AI의 단서　사망률 3개는 당시판과 일치 · 지금 값은 개정돼 다름</p></div>
   </div>
-  <footer><span>강사 실행 2026.11.10 · Codex GPT-6 Astra medium · 101초</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">새 대화에 요청문 한 줄만 보낸다. 어느 지표가 틀렸을지 미리 알려주지 않아도 AI가 표 8의 지표를 하나씩 출처와 대조한다. 강사 실행에서는 10개 중 4개 일치, 6개 확인 불가였다. 모성사망비 142는 WHO가 2019년에 발간한 2017년 추정치와 일치한다고 했다. 연결 도구로 조회한 최신값 192는 2023년 값이라 오류의 근거가 아니라고 덧붙였다. 수강생의 결과는 앱과 모델에 따라 다르다. 판정 수보다 각 행의 출처와 연도를 읽게 한다. 확인 불가로 남은 항목은 다음 장에서 같은 대화로 이어 묻는다.</aside>
+  <footer><span>강사 실행 2026.11.10 · ChatGPT 데스크톱 Codex · GPT-6 Astra High · 약 5분</span><span class="right"><button class="play" type="button" data-video="V2">V2 시연 · 30초</button><span class="pg"></span></span></footer>
+  <aside class="notes">새 대화에 요청문 한 줄만 보낸다. 어느 지표가 틀렸을지 미리 알려주지 않아도 AI가 표 8의 지표를 하나씩 출처와 대조한다. 강사 실행(ChatGPT 데스크톱 Codex, 웹검색 켬)에서는 10개 중 9개가 작성 당시 공식 통계와 일치했고, 연 출산 38,000건은 인용 연도가 불분명해 설명 필요였다. 모성사망비 142는 WHO 2000–2017판의 2017년 값, 신생아 20과 5세 미만 44는 UN IGME 2020년판의 2019년 값과 일치한다고 했다. 같은 해의 지금 값은 각각 269, 23.5, 54.8로 개정됐다고 덧붙였다. 웹검색을 끈 Codex CLI 실행에서는 4개 일치, 6개 확인 불가였다. 같은 문장도 앱 설정에 따라 결과가 다르다. 판정 수보다 각 행의 출처와 연도를 읽게 한다. V2는 이 실행의 녹화다. 다음 장에서 지금 값과 왜 다른지 같은 대화로 묻는다.</aside>
 </section>
 
 <!-- 15 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t15" hidden>
-  <h1 id="t15">선택 실습 2 · 확인 불가 항목 이어서 묻기</h1>
+  <h1 id="t15">선택 실습 2 · 지금 값과 다른 이유 묻기</h1>
   <div class="content ex-grid">
     <div class="prompt-guide"><p class="guide-location">실습 1의 같은 대화</p>
-      <div class="student-prompt"><p id="ex15-quant" data-prompt-text="quant">확인 불가로 남은 항목은 다른 방법으로 더 찾아볼 수 있어?</p><button type="button" data-copy-prompt="ex15-quant" aria-describedby="ex15-quant">문장 복사</button></div>
+      <div class="student-prompt"><p id="ex15-quant" data-prompt-text="quant">지금 공식 통계와 다른 값은 왜 다른 거야?</p><button type="button" data-copy-prompt="ex15-quant" aria-describedby="ex15-quant">문장 복사</button></div>
       <p class="prompt-status" role="status"></p>
-      <p class="practice-outcome"><b>완료</b> 새로 찾은 값의 출처·조회일 확인</p><p class="practice-outcome"><b>막히면</b> 오른쪽 결과 · 하단 World Bank 링크</p>
+      <p class="practice-outcome"><b>완료</b> 같은 해의 값이 판마다 다른 이유 읽기</p><p class="practice-outcome"><b>막히면</b> 오른쪽 결과 · 하단 World Bank 링크</p>
     </div>
-    <div class="api-example"><h2>강사 실행 결과 · World Bank 2019년</h2><table><thead><tr><th>지표</th><th>보고값</th><th>현행값</th></tr></thead><tbody><tr><td>신생아 사망률</td><td>20</td><td>23.5</td></tr><tr><td>5세 미만 사망률</td><td>44</td><td>54.8</td></tr><tr><td>평균 자녀수</td><td>3.9</td><td>3.1</td></tr></tbody></table><p>AI의 단서　같은 연도라도 추정판이 바뀌면 값이 달라짐 · 당시판 확인 전 오류 단정 불가</p></div>
+    <div class="api-example"><h2>강사 실행 결과 · 같은 해의 두 값</h2><table><thead><tr><th>지표 · 연도</th><th>당시판</th><th>지금</th></tr></thead><tbody><tr><td>모성사망비 · 2017</td><td>142</td><td>269</td></tr><tr><td>신생아 사망률 · 2019</td><td>20</td><td>23.5</td></tr><tr><td>5세 미만 사망률 · 2019</td><td>44</td><td>54.8</td></tr></tbody></table><p>AI의 설명　새 자료가 들어오면 과거 연도 값도 다시 계산 · 142와 최신 192를 바로 비교하면 추세를 거꾸로 읽음</p></div>
   </div>
-  <footer><span>World Bank API <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.NMRT?date=2019&amp;format=json">신생아</a> / <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.MORT?date=2019&amp;format=json">5세 미만</a> / <a href="https://api.worldbank.org/v2/country/TLS/indicator/SP.DYN.TFRT.IN?date=2019&amp;format=json">합계출산율</a> · 강사 실행 2026.11.10 · 177초</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">실습 1의 답을 읽은 사람이 자연스럽게 할 질문이다. 강사 실행에서 AI는 World Bank API를 직접 조회해 2019년 신생아 사망률 23.5, 5세 미만 사망률 54.8, 합계출산율 3.116을 가져왔다. 보고서의 20, 44, 3.9와 다르다. 청소년 출산율 42명과 제왕절개 4%는 DHS 2016 최종보고서에서 일치를 확인했다. AI는 스스로 현재 공표값과 달라도 보고서 작성 당시의 추정판을 확인하기 전에는 오류로 단정할 수 없다고 했다. 두 사망률은 출생아 1,000명당이다. 다음 장에서 이 말이 무슨 뜻인지 모성사망비로 확인한다.</aside>
+  <footer><span>World Bank API <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.NMRT?date=2019&amp;format=json">신생아</a> / <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.MORT?date=2019&amp;format=json">5세 미만</a> / <a href="https://api.worldbank.org/v2/country/TLS/indicator/SP.DYN.TFRT.IN?date=2019&amp;format=json">합계출산율</a> · 강사 실행 2026.11.10 · 같은 대화 약 1분</span><span class="right"><button class="play" type="button" data-video="V3">V3 시연 · 32초</button><span class="pg"></span></span></footer>
+  <aside class="notes">실습 1의 답에서 ‘지금 값은 개정돼 다르다’는 말을 본 사람이 자연스럽게 할 질문이다. 강사 실행에서 AI는 공식 통계도 새 자료가 들어오면 과거 연도의 추정값을 다시 계산한다고 답했다. 같은 2017년 모성사망비가 당시판 142에서 지금 판 269로 바뀌었고, 같은 판 안에서는 2017년 269에서 2023년 192로 줄었다. 그래서 보고서의 142와 최신 192를 바로 비교해 ‘늘었다’고 읽으면 추세를 거꾸로 읽게 된다. 신생아 사망률은 같은 2019년이 20에서 23.5로, 5세 미만 사망률은 44에서 54.8로 개정됐다. 단위는 모성사망비가 출생아 10만 명당, 두 사망률이 출생아 1,000명당이다. 하단 World Bank 링크로 지금 값을 직접 열어 볼 수 있다. V3는 같은 대화의 녹화다. 다음 장에서 이 설명을 원문으로 확인한다.</aside>
 </section>
 
 <!-- 16 -->
@@ -317,7 +317,7 @@
     <p class="bottom-note" data-build="2">142는 인용한 판·연도에서만 확인 → AI의 ‘일치’는 WHO 보고서 91쪽으로 확인 · 보고서에 ‘2019 발간, 2017년 추정치’ 명시 요청</p>
   </div>
   <footer><span>WHO 모성사망 추정 2000–2017판 p.91 · 2000–2020판 p.86 · WHO GHO (2026-11-10 조회)</span><span class="right"><a class="case-back" data-case-slide href="#33">종합안 33장</a><span class="pg"></span></span></footer>
-  <aside class="notes">실습 1에서 AI는 142가 WHO 2019년 발간본의 2017년 추정치와 일치한다고 했고, 최신 192와 다른 것은 오류가 아니라고 했다. 실습 2에서는 현재 값과 달라도 당시 추정판을 확인하기 전에는 오류로 단정할 수 없다고 했다. 이 장은 그 판단을 사람이 원문으로 확인하는 장이다. 같은 동티모르 모성사망비에 공식값이 넷 있다. 2019년 발간판의 2017년 값은 142로 보고서와 같다. 2023년 발간판의 2020년 값은 204다. 지금 WHO GHO에서 같은 2017년을 조회하면 269, 2023년은 192다. 연도만 맞춰도 269가 나오므로, 보고서가 인용한 판까지 맞춰야 142가 확인된다. 그래서 AI의 ‘일치’는 WHO 2000–2017판 PDF 91쪽을 열어 확인하고, 보고서에는 인용한 판과 연도를 함께 적도록 요청한다. 15장의 World Bank 두 사망률도 같은 이유로 바로 오류로 판정하지 않는다.</aside>
+  <aside class="notes">실습 1에서 AI는 142가 WHO 2000–2017판의 2017년 추정치와 일치한다고 했다. 실습 2에서는 같은 2017년이 지금 판에서는 269이고, 142와 최신 192를 바로 비교하면 추세를 거꾸로 읽는다고 설명했다. 이 장은 그 판단을 사람이 원문으로 확인하는 장이다. 같은 동티모르 모성사망비에 공식값이 넷 있다. 2019년 발간판의 2017년 값은 142로 보고서와 같다. 2023년 발간판의 2020년 값은 204다. 지금 WHO GHO에서 같은 2017년을 조회하면 269, 2023년은 192다. 연도만 맞춰도 269가 나오므로, 보고서가 인용한 판까지 맞춰야 142가 확인된다. 그래서 AI의 ‘일치’는 WHO 2000–2017판 PDF 91쪽을 열어 확인하고, 보고서에는 인용한 판과 연도를 함께 적도록 요청한다. 15장의 두 사망률도 지금 값과 다르지만 당시판(UN IGME 2020)으로는 일치한다.</aside>
 </section>
 
 <!-- 17 -->
@@ -367,10 +367,10 @@
       <p class="prompt-status" role="status"></p>
       <p class="practice-outcome"><b>완료</b> 판정 한 행을 골라 원문 쪽 열기</p><p class="practice-outcome"><b>막히면</b> 오른쪽 결과에서 딜리 23쪽과 중기전략 23쪽 대조</p>
     </div>
-    <div class="api-example text-table"><h2>강사 실행 결과</h2><table><thead><tr><th>보고서 서술</th><th>AI 판정</th></tr></thead><tbody><tr><td>모자보건 → 중기전략 SO1</td><td>일치</td></tr><tr><td>CP 성과지표 기여</td><td>설명 필요</td></tr><tr><td>CPS 적용 (p.9·21·22)</td><td>불일치</td></tr><tr><td>신남방 (p.9 ↔ p.24)</td><td>불일치</td></tr></tbody></table><p>위키로 위치를 찾고 판정은 원문 쪽으로 표시</p></div>
+    <div class="api-example text-table"><h2>강사 실행 결과</h2><table><thead><tr><th>보고서 서술</th><th>AI 판정</th></tr></thead><tbody><tr><td>NHSSP·중기전략 SO1</td><td>일치</td></tr><tr><td>CP 성과지표 기여</td><td>설명 필요</td></tr><tr><td>CPS·신남방 (p.9·21–24)</td><td>불일치</td></tr><tr><td>SDG 3.2 분모 (p.19)</td><td>불일치</td></tr></tbody></table><p>위키로 위치를 찾고 판정은 원문 쪽으로 표시</p></div>
   </div>
-  <footer><span>강사 실행 2026.11.10 · Codex GPT-6 Astra medium · 76초</span><span class="right"><a class="case-back" data-case-slide href="#33">종합안 33장</a><span class="pg"></span></span></footer>
-  <aside class="notes">직접 실행은 선택이다. 문서 이름이나 위키 위치를 알려주지 않아도, 폴더 안내(AGENTS.md)에 따라 AI가 위키에서 전략 문서를 찾고 원문 쪽으로 대조한다. 강사 실행에서는 NHSSP와 중기전략 SO1 모자보건에 대한 방향은 일치, CP 성과지표와의 연결은 설명 필요, CPS 적용 시점과 신남방정책 서술은 보고서 안에서 서로 다르다고 했다. CP 2022 PDF 4쪽의 성생식모자청소년보건 지표는 학령기 아동 중심이라 딜리의 산전진찰·분만과 직접 대응하지 않는다. 한 행을 골라 원문을 연다. 예를 들어 딜리 PDF 23·26쪽과 보건 중기전략 PDF 23쪽에서 SO1을 확인한다. CPS 행은 AI가 불일치라고 했지만 28장에서 사람이 다시 나눠 판정한다.</aside>
+  <footer><span>강사 실행 2026.11.10 · ChatGPT 데스크톱 Codex · GPT-6 Astra Medium · 약 2분</span><span class="right"><button class="play" type="button" data-video="V9">V9 시연 · 32초</button><a class="case-back" data-case-slide href="#33">종합안 33장</a><span class="pg"></span></span></footer>
+  <aside class="notes">직접 실행은 선택이다. 문서 이름이나 위키 위치를 알려주지 않아도, 폴더 안내(AGENTS.md)에 따라 AI가 위키에서 전략 문서를 찾고 원문 쪽으로 대조한다. 강사 실행(ChatGPT 데스크톱 Codex)에서는 국가개발계획, NHSSP, 중기전략 SO1 모자보건과는 일치, CP 성과지표와의 연결은 설명 필요, CPS 적용과 신남방정책 서술은 보고서 안에서 서로 다르다고 했다. 새로 찾은 지적도 있다. 딜리 PDF 19쪽은 SDG 3.2의 신생아·5세 미만 사망률 목표를 ‘100,000명당 12명·25명’으로 적었는데, SDG 원문은 출생아 1,000명당이다. 강사가 19쪽 원문으로 확인했다. V9는 이 실행의 녹화다. CP 2022 PDF 4쪽의 성생식모자청소년보건 지표는 학령기 아동 중심이라 딜리의 산전진찰·분만과 직접 대응하지 않는다. 한 행을 골라 원문을 연다. 예를 들어 딜리 PDF 23·26쪽과 보건 중기전략 PDF 23쪽에서 SO1을 확인한다. CPS 행은 AI가 불일치라고 했지만 28장에서 사람이 다시 나눠 판정한다.</aside>
 </section>
 
 <!-- 20 간지 3 -->
@@ -467,10 +467,10 @@
       <p class="prompt-status" role="status"></p>
       <p class="practice-outcome"><b>완료</b> 지적 한 줄을 PDF 49쪽 표 26에서 확인</p><p class="practice-outcome"><b>막히면</b> 23장의 ‘② 합계율 재계산’</p>
     </div>
-    <div class="api-example text-table"><h2>강사 실행 결과 · 표 26 (p.49)</h2><table><thead><tr><th>AI 지적</th><th>판정</th></tr></thead><tbody><tr><td>합계율 113.4% → 108.87%</td><td>불일치</td></tr><tr><td>철분 처방 열 = ANC4 열</td><td>설명 필요</td></tr><tr><td>Formosa 산전진찰 195%</td><td>설명 필요</td></tr></tbody></table><p>건수 합계는 모두 맞음 · 비율 합계 8개가 단순평균</p></div>
+    <div class="api-example text-table"><h2>강사 실행 결과 · 표 26 (p.49)</h2><table><thead><tr><th>AI 지적</th><th>판정</th></tr></thead><tbody><tr><td>합계율 113.4% → 108.9%</td><td>불일치</td></tr><tr><td>철분 처방 열 = ANC4 열</td><td>설명 필요</td></tr><tr><td>Formosa 산전진찰 195%</td><td>설명 필요</td></tr></tbody></table><p>건수 합계는 모두 맞음 · 비율 합계 8개가 단순평균</p></div>
   </div>
-  <footer><span>강사 실행 2026.11.10 · Codex GPT-6 Astra medium · 같은 대화 28초 + 91초</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">직접 실행은 선택이다. 데이터 폴더의 CSV는 딜리·아이나로 보고서 표의 숫자를 한 칸씩 옮긴 것이다. 한 줄에 문서, 쪽, 지역, 지표, 분자, 분모, 값이 있다. 23장에서 강사가 SQL로 조회한 것도 이 자료다. 4-1로 무엇이 들어 있는지 AI에게 먼저 묻는다. 강사 실행에서는 파일마다 쉬운 말로 설명하고, 월별 실적은 연습용 가상 자료이며 빈칸은 0이 아니라고 짚었다. 4-2는 무엇이 틀렸는지 알려주지 않고 점검만 요청한다. 강사 실행에서 AI는 건수 합계는 맞지만 표 26·27의 총합 비율 8개가 보건소 비율의 단순평균이라고 했다. ANC1은 113.4%가 아니라 11,949 ÷ 10,975 = 108.87%다. 철분 처방 열이 ANC4 열과 같다는 점, Formosa의 100% 초과도 설명 필요로 남겼다. 지적 한 줄을 골라 PDF 49쪽 표 26에서 확인한다. 판정은 ‘오류’보다 ‘설명 필요’부터.</aside>
+  <footer><span>강사 실행 2026.11.10 · ChatGPT 데스크톱 Codex · 같은 대화 약 35초 + 1분 45초</span><span class="right"><button class="play" type="button" data-video="V5">V5 시연 · 38초</button><span class="pg"></span></span></footer>
+  <aside class="notes">직접 실행은 선택이다. 데이터 폴더의 CSV는 딜리·아이나로 보고서 표의 숫자를 한 칸씩 옮긴 것이다. 한 줄에 문서, 쪽, 지역, 지표, 분자, 분모, 값이 있다. 23장에서 강사가 SQL로 조회한 것도 이 자료다. 4-1로 무엇이 들어 있는지 AI에게 먼저 묻는다. 강사 실행에서는 파일마다 쉬운 말로 설명하고, 월별 실적은 연습용 가상 자료이며 빈칸은 0이 아니라고 짚었다. 4-2는 무엇이 틀렸는지 알려주지 않고 점검만 요청한다. 강사 실행에서 AI는 건수 합계는 맞지만 표 26·27의 총합 비율 8개가 보건소 비율의 단순평균이라고 했다. ANC1은 113.4%가 아니라 11,949 ÷ 10,975 = 108.87%다. 철분 처방 열이 ANC4 열과 같다는 점, Formosa의 100% 초과도 설명 필요로 남겼다. 지적 한 줄을 골라 PDF 49쪽 표 26에서 확인한다. 판정은 ‘오류’보다 ‘설명 필요’부터. V5는 ChatGPT 데스크톱 Codex에서 같은 두 문장을 보낸 녹화다.</aside>
 </section>
 
 <!-- 25 -->
