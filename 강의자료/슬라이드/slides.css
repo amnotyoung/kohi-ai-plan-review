@@ -65,6 +65,7 @@ a:focus-visible { outline: 2px solid var(--any-forest); outline-offset: 2px; }
 .steps li { margin-bottom: 24px; padding-left: 8px; }
 .steps li:last-child { margin-bottom: 0; }
 .steps li::marker { color: var(--any-forest); font-weight: 600; }
+.step-note { display: block; margin-top: 4px; font-size: var(--text-caption); color: var(--text-muted); }
 .completion { margin-top: 44px; padding-left: 20px; border-left: 4px solid var(--any-lime); }
 .completion span { display: block; font-size: var(--text-caption); color: var(--text-muted); margin-bottom: 8px; }
 
