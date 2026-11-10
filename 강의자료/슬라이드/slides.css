@@ -542,3 +542,5 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 .api-example.text-table td:first-child { white-space: nowrap; padding-right: 16px; }
 .rerun-guide { margin: 22px 0 0; }
 .rerun-guide + .rerun-prompts { margin-top: 8px; }
+/* 21장: 주장과 원문 대조 결과를 한 항목에 */
+.claim-check .points li small { display: block; margin-top: 4px; font-size: var(--text-caption); color: var(--text-muted); line-height: 1.35; }
