@@ -508,3 +508,37 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 .api-example table { min-width: 0; table-layout: auto; }
 .api-example td, .api-example th { font-size: 20px; padding: 8px 4px; }
 .api-example td:not(:first-child), .api-example th:not(:first-child) { text-align: right; }
+
+/* 2장: 강의 목차. 간지와 같은 번호·제목을 쓴다. */
+.toc { list-style: none; padding: 0; margin: 0; }
+.toc li { display: grid; grid-template-columns: 64px minmax(0, 1fr) 220px; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.toc li:first-child { border-top: 1px solid var(--line); }
+.toc-no { font-size: 44px; font-weight: 700; line-height: 1; color: var(--any-forest); }
+.toc h2 { margin: 0 0 8px; }
+.toc p { margin: 0; font-size: var(--text-label); color: var(--text-muted); }
+.toc-when { font-size: var(--text-label); color: var(--text-muted); text-align: right; white-space: nowrap; }
+/* 10장: 원문 표 이미지 */
+.table-shot { margin: 0 auto; }
+.table-shot img { display: block; max-width: 100%; max-height: 440px; height: auto; margin: 0 auto; border: 1px solid var(--line); }
+@media screen and (max-width: 760px), screen and (orientation: portrait) {
+  .toc li { grid-template-columns: 40px minmax(0, 1fr); gap: 6px 14px; }
+  .toc-no { font-size: 32px; }
+  .toc-when { grid-column: 2; text-align: left; }
+}
+/* 29장: 1차 검증의 한계 장면 → 스킬 수정 요청 → 재검증 결과 */
+.rerun-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+.rerun-flow h2 { font-size: var(--text-label); margin-bottom: 12px; }
+.rerun-flow blockquote { margin: 0 0 12px; padding: 10px 16px; border-left: 4px solid var(--line); font-size: 21px; line-height: 1.4; }
+.rerun-flow p, .rerun-flow li { font-size: 21px; line-height: 1.4; }
+.rerun-flow ul { margin: 0; padding-left: 1.1em; }
+.rerun-flow li { margin: 6px 0; }
+.rerun-flow small { display: block; font-size: var(--text-caption); color: var(--text-muted); }
+.rerun-prompts { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; margin-top: 22px; }
+.rerun-prompts .student-prompt p { font-size: 21px; }
+@media screen and (max-width: 760px), screen and (orientation: portrait) {
+  .rerun-flow, .rerun-prompts { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+.api-example.text-table td, .api-example.text-table th { text-align: left; }
+.api-example.text-table td:first-child { white-space: nowrap; padding-right: 16px; }
+.rerun-guide { margin: 22px 0 0; }
+.rerun-guide + .rerun-prompts { margin-top: 8px; }

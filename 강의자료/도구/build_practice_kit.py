@@ -1,4 +1,4 @@
-"""수강생 요청문과 Git에 등록된 실습 파일을 한 ZIP으로 배포한다."""
+"""수강생 요청문과 Git에 등록된 실습 파일을 한 ZIP으로 배포한다. (29장 도구 경로를 빼면서 실습_시작코드는 배포하지 않는다.)"""
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -20,7 +20,7 @@ def main():
         pending = Path(temp.name)
     try:
         with ZipFile(pending, "w", ZIP_DEFLATED) as archive:
-            for file in [Path("실습_요청문.md"), Path("실습_시작코드/consistency.py"), *files]:
+            for file in [Path("실습_요청문.md"), *files]:
                 archive.write(ROOT / file, arcname=file.as_posix())
         with ZipFile(pending) as archive:
             if archive.testzip() is not None:
@@ -29,7 +29,7 @@ def main():
         pending.replace(OUT)
     finally:
         pending.unlink(missing_ok=True)
-    print(f"{OUT} ({len(files) + 2}개 파일)")
+    print(f"{OUT} ({len(files) + 1}개 파일)")
 
 
 if __name__ == "__main__":

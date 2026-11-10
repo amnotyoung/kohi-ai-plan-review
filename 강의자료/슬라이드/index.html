@@ -25,20 +25,19 @@
   <aside class="notes"></aside>
 </section>
 
-<!-- 2 검증 흐름 -->
-<section class="slide" data-layout="process" aria-labelledby="t2" hidden>
-  <h1 id="t2">사업계획서 검증 흐름</h1>
+<!-- 2 강의 목차 -->
+<section class="slide" data-layout="table" aria-labelledby="t2" hidden>
+  <h1 id="t2">강의 목차</h1>
   <div class="content">
-    <ol class="process">
-      <li><h2>원문 전처리</h2><p>15:05<br>문서·표 구조 확인</p></li>
-      <li><h2>검증 근거 선택</h2><p>15:11<br>정량 자료·정성 근거</p></li>
-      <li><h2>비교 대상 선택</h2><p>16:10<br>종적·횡적 대조</p></li>
-      <li><h2>종합 감수</h2><p>16:26<br>AI 지적 재검토·조치 결정</p></li>
+    <ol class="toc">
+      <li><span class="toc-no">1</span><div><h2>전처리</h2><p>파싱 (kordoc)</p></div><span class="toc-when">4~6장 · 15:05</span></li>
+      <li><span class="toc-no">2</span><div><h2>기준 ① 무엇으로 검증하나</h2><p>정량 — 공신력 데이터 API · 정성 — 가이드라인과 LLM 위키</p></div><span class="toc-when">7~19장 · 15:11</span></li>
+      <li><span class="toc-no">3</span><div><h2>기준 ② 무엇과 비교하나</h2><p>종적 — LLM 위키 · 사업 데이터 DB · 횡적 — 에이전틱 브라우저</p></div><span class="toc-when">20~25장 · 16:10</span></li>
+      <li><span class="toc-no">4</span><div><h2>AI의 지적을 사람이 감수하기</h2><p>근거 확인 · 스킬 개선 · 재검증</p></div><span class="toc-when">26~33장 · 16:26</span></li>
     </ol>
-    <p class="bottom-note">강의 결과물　항목별 근거·판정·조치를 담은 딜리 사업계획 감수표</p>
   </div>
-  <footer><span>실습 1~5 선택 참여 · 스킬·점검 도구 개선 29장 · 휴식 15:50~16:00</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">전체 흐름은 원문 전처리, 검증 근거 선택, 비교 대상 선택, AI 지적을 재검토하는 종합 감수다. 강사 예시와 시연·선택 실습에서 확인한 행을 모아 33장의 감수표로 돌아온다. 29장에서는 AI의 1차 검증이 놓친 원인에 맞게 스킬 또는 계산 도구를 바꾸고 같은 입력으로 다시 검증한다.</aside>
+  <footer><span>감수 사례 · 동티모르 딜리 모자보건 사업계획 · 휴식 15:50~16:00 · 질의응답 16:47</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">강의는 네 부분이다. 각 부분이 시작될 때 같은 제목의 간지가 나온다. 1에서는 AI가 보고서의 표를 제대로 읽게 하는 전처리를 본다. 2와 3은 검증의 두 기준이다. 무엇을 근거로 검증할지(정량·정성), 무엇과 비교할지(종적·횡적)를 딜리 사업계획에 차례로 적용한다. 4에서는 AI가 낸 지적을 사람이 원문으로 확인하고, 반복되는 실수는 스킬을 고쳐 다시 검증한다. 33장에서 강의 중 확인한 항목을 감수표로 묶는다.</aside>
 </section>
 
 <!-- 3 -->
@@ -164,24 +163,21 @@
         <tr><th scope="row">횡적</th><td>같은 시기 다른 기관 사업과의 중복 가능성</td><td>기관별 사업기록의 기간·지역·활동 비교</td></tr>
       </tbody>
     </table>
-    <p class="bottom-note" data-build="1">예산 환산 · 강사 검산 예시　1,120만 달러 × 1,290원/달러 = 14,448백만원<br>원화 표기 1,448백만원과 불일치 · 6쪽 환산액 정정 요청</p>
+    <p class="bottom-note">이 순서로 진행　정량 10~16장 · 정성 17~19장 · 종적 21~24장 · 횡적 25장</p>
   </div>
-  <footer><span>딜리 예비조사 PDF 6·10~11·23·29·56~58쪽</span><span class="right"><a class="case-back" data-case-slide href="#33">종합안 33장</a><span class="pg"></span></span></footer>
-  <aside class="notes">정량·정성은 어떤 근거를 쓸지, 종적·횡적은 무엇과 비교할지를 묻는 서로 다른 기준이다. 예산과 성과, 정책, 다른 사업과의 관계에서 판단에 영향을 주는 주장을 먼저 고른다. 검토 질문에 맞춰 API, 위키, DB, 브라우저를 쓰고 원문에서 판단한다. 클릭하면 검산 근거와 수정 요청을 한 행에 기록한 예가 나타난다. 다른 항목도 같은 방식으로 기록해 33장에서 사업계획의 종합 감수표로 묶는다.</aside>
+  <footer><span>딜리 예비조사 PDF 6·10~11·23·29·56~58쪽</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">정량·정성은 어떤 근거를 쓸지, 종적·횡적은 무엇과 비교할지를 묻는 서로 다른 기준이다. 예산과 성과, 정책, 다른 사업과의 관계에서 판단에 영향을 주는 주장을 먼저 고른다. 검토 질문에 맞춰 API, 위키, DB, 브라우저를 쓰고 원문에서 판단한다. 아래 줄의 순서대로 네 칸을 하나씩 실제로 해 본다. 각 칸에서 확인한 항목은 33장 감수표로 모인다.</aside>
 </section>
 
 <!-- 10 -->
-<section class="slide" data-layout="compare" aria-labelledby="t11" hidden>
-  <h1 id="t11">표 8의 보건지표를 대조할 공식 자료원</h1>
+<section class="slide" data-layout="concept" aria-labelledby="t11" hidden>
+  <h1 id="t11">보고서의 보건지표, 공식 통계와 맞을까?</h1>
   <div class="content">
-    <div class="compare">
-      <div><h2>모성사망비</h2><ul class="points"><li>보고서 기준연도　2017년</li><li>대조 자료원　WHO 보건통계(GHO)</li></ul></div>
-      <div><h2>신생아·5세 미만 사망률</h2><ul class="points"><li>보고서 기준연도　2019년</li><li>대조 자료원　World Bank 개발지표</li></ul></div>
-    </div>
-    <p class="bottom-note">공식 API　국가와 지표를 지정해 기관의 공개 통계를 조회하는 통로</p>
+    <figure class="table-shot"><img src="assets/dili-table8.png" alt="딜리 예비조사 PDF 29쪽 표 8 동티모르 모자보건 현황. 지표 10개의 값과 연도 및 출처. 모성사망비 142는 WHO, 2017, 신생아 사망률 20명과 5세 미만 사망률 44명은 World Bank, 2019"></figure>
+    <p class="bottom-note">출처 칸의 WHO·World Bank는 공개 통계를 API로 제공 → 같은 지표를 직접 조회해 대조</p>
   </div>
-  <footer><span>딜리 예비조사 PDF 29쪽 표 8 · 동티모르 국가 지표</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">9장의 정량 검토 중 보건지표를 선택한다. 표 8의 세 지표를 가리키며 이번에 대조할 기관을 짝짓는다. 모두 동티모르 국가 통계다. 자료원을 골랐으면 다음 장에서 어떤 조건이 맞아야 두 수치를 비교할 수 있는지 묻는다.</aside>
+  <footer><span>딜리 예비조사 PDF 29쪽(인쇄 31쪽) 표 8 · 동티모르 전국 지표</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">정량 검증의 첫 사례다. 딜리 보고서는 29쪽 표 8에 동티모르 전국의 모자보건 지표 10개를 출처와 함께 실었다. 사업의 필요성을 설명하는 숫자이므로 인용이 맞는지 먼저 확인한다. 출처 칸의 WHO와 World Bank는 공개 통계를 API로 제공하므로 같은 지표를 직접 조회할 수 있다. 조회하기 전에 다음 장에서 두 수치를 비교할 때 확인할 조건을 본다.</aside>
 </section>
 
 <!-- 11 -->
@@ -248,74 +244,80 @@
 
 <!-- 14 -->
 <section class="slide" data-layout="exercise" aria-labelledby="lookup-exercise" hidden>
-  <h1 id="lookup-exercise">선택 실습 1 · WHO 공식값 한 행 읽기</h1>
+  <h1 id="lookup-exercise">선택 실습 1 · 표 8을 공식 통계와 대조</h1>
   <div class="content ex-grid">
-    <div class="prompt-guide"><p class="guide-location">딜리 PDF 29쪽 표 8 · 플러그인을 설치한 AI 앱 대화창</p>
-      <div class="student-prompt"><p id="ex14-compare" data-prompt-text="compare">ODA Intelligence로 동티모르 모성사망비를 WHO GHO에서 조회해줘. 표 8의 142(2017년) 옆에 조회값·단위·기준연도·출처를 적고, 같은 연도인지 알려줘.</p><button type="button" data-copy-prompt="ex14-compare" aria-describedby="ex14-compare">문장 복사</button></div>
+    <div class="prompt-guide"><p class="guide-location">플러그인을 설치한 AI 앱 · 새 대화</p>
+      <div class="student-prompt"><p id="ex14-compare" data-prompt-text="compare">딜리 보고서 29쪽 표 8의 보건지표가 공식 통계와 맞는지 확인해줘.</p><button type="button" data-copy-prompt="ex14-compare" aria-describedby="ex14-compare">문장 복사</button></div>
       <p class="prompt-status" role="status"></p>
-      <p class="practice-outcome"><b>완료</b> WHO 값·단위·기준연도·출처 한 행</p><p class="practice-outcome"><b>막히면</b> 강사 조회 예시에서 두 기준연도 확인</p>
+      <p class="practice-outcome"><b>완료</b> 지표마다 판정과 출처·연도 읽기</p><p class="practice-outcome"><b>막히면</b> 오른쪽 강사 실행 결과로 합류</p>
     </div>
-    <div class="api-example"><h2>강사 조회 예시</h2><p>보고서　2017년 <b>142</b><br>WHO GHO　2023년 <b>192</b> (125~288)</p><p>출생아 10만 명당 모성사망<br>기준연도가 달라 직접 판정 보류</p></div>
+    <div class="api-example text-table"><h2>강사 실행 결과</h2><table><thead><tr><th>AI 판정</th><th>지표</th></tr></thead><tbody><tr><td>일치 4</td><td>모성사망비 142 · 시설분만 · 산전·산후관리</td></tr><tr><td>확인 불가 6</td><td>신생아·5세 미만 사망률 등</td></tr></tbody></table><p>AI의 단서　최신 192는 2023년 값 · 연도가 달라 오류 아님</p></div>
   </div>
-  <footer><span>WHO GHO · 2026.11.10 조회</span><span class="right"><button class="play" type="button" data-video="V2">V2 시연 · 35초</button><span class="pg"></span></span></footer>
-  <aside class="notes">V2는 WHO 모성사망비 한 건을 조회하는 화면이다. 보고서의 2017년과 조회 결과의 2023년을 가리키고 판정을 보류한다. 다음 장에서 이 대화를 그대로 열어 2017년 당시판을 찾는다. 수강생 AI가 현행 GHO의 2017년 값 269(197~365)를 가져와 ‘같은 연도인데 불일치’라고 답할 수 있다. 그때는 연도가 같아도 추정 자료판이 다르다는 점을 짚고 16장에서 다시 본다.</aside>
+  <footer><span>강사 실행 2026.11.10 · Codex GPT-6 Astra medium · 101초</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">새 대화에 요청문 한 줄만 보낸다. 어느 지표가 틀렸을지 미리 알려주지 않아도 AI가 표 8의 지표를 하나씩 출처와 대조한다. 강사 실행에서는 10개 중 4개 일치, 6개 확인 불가였다. 모성사망비 142는 WHO가 2019년에 발간한 2017년 추정치와 일치한다고 했다. 연결 도구로 조회한 최신값 192는 2023년 값이라 오류의 근거가 아니라고 덧붙였다. 수강생의 결과는 앱과 모델에 따라 다르다. 판정 수보다 각 행의 출처와 연도를 읽게 한다. 확인 불가로 남은 항목은 다음 장에서 같은 대화로 이어 묻는다.</aside>
 </section>
 
 <!-- 15 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t15" hidden>
-  <h1 id="t15">선택 실습 2 · WHO·World Bank로 표 8 대조</h1>
+  <h1 id="t15">선택 실습 2 · 확인 불가 항목 이어서 묻기</h1>
   <div class="content ex-grid">
-    <div class="prompt-guide"><p class="guide-location">딜리 PDF 29쪽 표 8 · WHO 한 행을 만든 대화창</p>
-      <div class="student-prompt"><p id="ex15-quant" data-prompt-text="quant">표 8의 모성사망비는 실습 1 결과와 WHO 2000–2017판으로 확인해줘. 신생아·5세 미만 사망률은 World Bank API의 동티모르 2019년 값과 대조해줘. 세 행에 보고값·공식값·연도·단위·출처·판정을 적고, 조회 실패는 확인 불가로 남겨줘.</p><button type="button" data-copy-prompt="ex15-quant" aria-describedby="ex15-quant">문장 복사</button></div>
+    <div class="prompt-guide"><p class="guide-location">실습 1의 같은 대화</p>
+      <div class="student-prompt"><p id="ex15-quant" data-prompt-text="quant">확인 불가로 남은 항목은 다른 방법으로 더 찾아볼 수 있어?</p><button type="button" data-copy-prompt="ex15-quant" aria-describedby="ex15-quant">문장 복사</button></div>
       <p class="prompt-status" role="status"></p>
-      <p class="practice-outcome"><b>완료</b> WHO 당시판 1행 + World Bank 2행 대조표</p><p class="practice-outcome"><b>막히면</b> V3의 세 행으로 합류 · World Bank 값은 하단 링크</p>
+      <p class="practice-outcome"><b>완료</b> 새로 찾은 값의 출처·조회일 확인</p><p class="practice-outcome"><b>막히면</b> 오른쪽 결과 · 하단 World Bank 링크</p>
     </div>
-    <div class="api-example"><h2>강사 조회 예시</h2><table><thead><tr><th>지표·연도</th><th>보고값</th><th>공식값</th></tr></thead><tbody><tr><td>모성사망비 · 2017</td><td>142</td><td>142</td></tr><tr><td>신생아 사망률 · 2019</td><td>20</td><td>23.5</td></tr><tr><td>5세 미만 사망률 · 2019</td><td>44</td><td>54.8</td></tr></tbody></table><p>모성사망비(출생아 10만 명당)는 당시판과 일치<br>두 사망률(출생아 1,000명당)은 차이 발생 · 당시판 확인</p></div>
+    <div class="api-example"><h2>강사 실행 결과 · World Bank 2019년</h2><table><thead><tr><th>지표</th><th>보고값</th><th>현행값</th></tr></thead><tbody><tr><td>신생아 사망률</td><td>20</td><td>23.5</td></tr><tr><td>5세 미만 사망률</td><td>44</td><td>54.8</td></tr><tr><td>평균 자녀수</td><td>3.9</td><td>3.1</td></tr></tbody></table><p>AI의 단서　같은 연도라도 추정판이 바뀌면 값이 달라짐 · 당시판 확인 전 오류 단정 불가</p></div>
   </div>
-  <footer><span>WHO 2000–2017판 PDF 91쪽 · World Bank API <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.NMRT?date=2019&amp;format=json">신생아</a> / <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.MORT?date=2019&amp;format=json">5세 미만</a> · 2026.11.10 조회</span><span class="right"><button class="play" type="button" data-video="V3">V3 시연 · 49초</button><span class="pg"></span></span></footer>
-  <aside class="notes">먼저 실습 1에서 보류한 WHO 행을 당시판으로 확인하고, World Bank 두 행을 더한다. 모성사망비는 출생아 10만 명당, 두 아동 사망률은 출생아 1,000명당이다. World Bank API의 TLS, 2019, SH.DYN.NMRT와 SH.DYN.MORT를 확인한다. 플러그인에 해당 과거 관측치가 없으면 하단 공식 API 링크를 직접 열어 value를 본다. 같은 기준연도라도 자료판 차이가 남는다. 보고서 작성 당시의 World Bank 자료판을 확인하기 전에는 오기로 단정하지 않는다. V3은 같은 시연 대화에서 실습 1의 응답을 이어받아 WHO 당시판과 World Bank API 두 지표를 대조한 녹화다.</aside>
+  <footer><span>World Bank API <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.NMRT?date=2019&amp;format=json">신생아</a> / <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.MORT?date=2019&amp;format=json">5세 미만</a> / <a href="https://api.worldbank.org/v2/country/TLS/indicator/SP.DYN.TFRT.IN?date=2019&amp;format=json">합계출산율</a> · 강사 실행 2026.11.10 · 177초</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">실습 1의 답을 읽은 사람이 자연스럽게 할 질문이다. 강사 실행에서 AI는 World Bank API를 직접 조회해 2019년 신생아 사망률 23.5, 5세 미만 사망률 54.8, 합계출산율 3.116을 가져왔다. 보고서의 20, 44, 3.9와 다르다. 청소년 출산율 42명과 제왕절개 4%는 DHS 2016 최종보고서에서 일치를 확인했다. AI는 스스로 현재 공표값과 달라도 보고서 작성 당시의 추정판을 확인하기 전에는 오류로 단정할 수 없다고 했다. 두 사망률은 출생아 1,000명당이다. 다음 장에서 이 말이 무슨 뜻인지 모성사망비로 확인한다.</aside>
 </section>
 
 <!-- 16 -->
 <section class="slide" data-layout="data" aria-labelledby="t16" hidden>
-  <h1 id="t16">최신값이 다르면, 먼저 같은 연도를 비교했는지 확인</h1>
+  <h1 id="t16">AI가 말한 ‘142 일치’를 사람이 확인하기</h1>
   <div class="content">
-    <p class="keynum-label">동티모르 모성사망비 · 출생아 10만 명당 · 점추정과 불확실성 범위</p>
-    <svg class="range-chart" viewBox="0 0 1152 300" role="img" aria-label="2000–2017판 2017년 142(102~192), 2000–2020판 2020년 204(147~283), WHO GHO 조회값 2023년 192(125~288)">
+    <p class="keynum-label">동티모르 모성사망비 · 출생아 10만 명당 · WHO 추정판·연도별 공식값</p>
+    <svg class="range-chart" viewBox="0 0 1152 380" role="img" aria-label="2000–2017판 2017년 142(102~192), 2000–2020판 2020년 204(147~283), 현행 WHO GHO 2017년 269(197~365), 현행 WHO GHO 2023년 192(125~288)">
       <g stroke="#eef1ee" stroke-width="1">
-        <line x1="330" y1="16" x2="330" y2="262"/><line x1="603" y1="16" x2="603" y2="262"/><line x1="877" y1="16" x2="877" y2="262"/><line x1="1150" y1="16" x2="1150" y2="262"/>
+        <line x1="330" y1="16" x2="330" y2="342"/><line x1="535" y1="16" x2="535" y2="342"/><line x1="740" y1="16" x2="740" y2="342"/><line x1="945" y1="16" x2="945" y2="342"/><line x1="1150" y1="16" x2="1150" y2="342"/>
       </g>
-      <line x1="330" y1="262" x2="1150" y2="262" stroke="#566151" stroke-width="1.5"/>
+      <line x1="330" y1="342" x2="1150" y2="342" stroke="#566151" stroke-width="1.5"/>
       <g font-size="19" fill="#566151" text-anchor="middle">
-        <text x="330" y="290">0</text><text x="603" y="290">100</text><text x="877" y="290">200</text><text x="1150" y="290" text-anchor="end">300</text>
+        <text x="330" y="370">0</text><text x="535" y="370">100</text><text x="740" y="370">200</text><text x="945" y="370">300</text><text x="1150" y="370" text-anchor="end">400</text>
       </g>
-      <!-- 2000–2017판: 142 (102~192) -->
+      <!-- 2000–2017판 · 2017년: 142 (102~192) -->
       <text x="0" y="56" font-size="22" font-weight="600" fill="#101d14">2000–2017판 · 2017년</text>
-      <text x="0" y="82" font-size="19" fill="#566151">2019 발간 · 보고서 인용값</text>
-      <rect x="609" y="53" width="246" height="14" fill="#e8ece7" stroke="#101d14" stroke-width="1"/>
-      <rect x="709" y="51" width="18" height="18" fill="#a1b61c" stroke="#101d14" stroke-width="1.5"/>
-      <text x="718" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#101d14">142 (102~192)</text>
+      <text x="0" y="82" font-size="19" fill="#566151">2019 발간 · 보고서 인용</text>
+      <rect x="539" y="53" width="185" height="14" fill="#e8ece7" stroke="#101d14" stroke-width="1"/>
+      <rect x="612" y="51" width="18" height="18" fill="#a1b61c" stroke="#101d14" stroke-width="1.5"/>
+      <text x="621" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#101d14">142 (102~192)</text>
       <g data-build="1">
-      <!-- 2000–2020판: 204 (147~283) -->
+      <!-- 2000–2020판 · 2020년: 204 (147~283) -->
       <text x="0" y="136" font-size="22" font-weight="600" fill="#101d14">2000–2020판 · 2020년</text>
       <text x="0" y="162" font-size="19" fill="#566151">2023-02 발간</text>
-      <rect x="732" y="133" width="372" height="14" fill="#e8ece7" stroke="#101d14" stroke-width="1"/>
-      <rect x="880" y="132" width="16" height="16" fill="#101d14"/>
-      <text x="888" y="120" text-anchor="middle" font-size="22" font-weight="700" fill="#101d14">204 (147~283)</text>
+      <rect x="631" y="133" width="279" height="14" fill="#e8ece7" stroke="#101d14" stroke-width="1"/>
+      <rect x="740" y="132" width="16" height="16" fill="#101d14"/>
+      <text x="748" y="120" text-anchor="middle" font-size="22" font-weight="700" fill="#101d14">204 (147~283)</text>
       </g>
       <g data-build="2">
-      <!-- GHO 현재: 192 (125~288) -->
-      <text x="0" y="216" font-size="22" font-weight="600" fill="#101d14">WHO GHO 조회값 · 2023년</text>
-      <text x="0" y="242" font-size="19" fill="#566151">2026-11 조회</text>
-      <rect x="672" y="213" width="446" height="14" fill="#e8ece7" stroke="#101d14" stroke-width="1"/>
-      <rect x="847" y="212" width="16" height="16" fill="#101d14"/>
-      <text x="855" y="200" text-anchor="middle" font-size="22" font-weight="700" fill="#101d14">192 (125~288)</text>
+      <!-- 현행 GHO · 2017년: 269 (197~365) -->
+      <text x="0" y="216" font-size="22" font-weight="600" fill="#101d14">현행 GHO · 2017년</text>
+      <text x="0" y="242" font-size="19" fill="#566151">2026-11 조회 · 같은 해, 다른 판</text>
+      <rect x="734" y="213" width="344" height="14" fill="#e8ece7" stroke="#101d14" stroke-width="1"/>
+      <rect x="873" y="212" width="16" height="16" fill="#101d14"/>
+      <text x="881" y="200" text-anchor="middle" font-size="22" font-weight="700" fill="#101d14">269 (197~365)</text>
+      <!-- 현행 GHO · 2023년: 192 (125~288) -->
+      <text x="0" y="296" font-size="22" font-weight="600" fill="#101d14">현행 GHO · 2023년</text>
+      <text x="0" y="322" font-size="19" fill="#566151">2026-11 조회 · 실습 1의 최신값</text>
+      <rect x="586" y="293" width="334" height="14" fill="#e8ece7" stroke="#101d14" stroke-width="1"/>
+      <rect x="716" y="292" width="16" height="16" fill="#101d14"/>
+      <text x="724" y="280" text-anchor="middle" font-size="22" font-weight="700" fill="#101d14">192 (125~288)</text>
       </g>
     </svg>
-    <p class="bottom-note" data-build="2">142는 2000–2017판의 2017년 추정치와 일치 · 현행 GHO의 2017년은 269 · 인용 간행물과 표 명시</p>
+    <p class="bottom-note" data-build="2">142는 인용한 판·연도에서만 확인 → AI의 ‘일치’는 WHO 보고서 91쪽으로 확인 · 보고서에 ‘2019 발간, 2017년 추정치’ 명시 요청</p>
   </div>
   <footer><span>WHO 모성사망 추정 2000–2017판 p.91 · 2000–2020판 p.86 · WHO GHO (2026-11-10 조회)</span><span class="right"><a class="case-back" data-case-slide href="#33">종합안 33장</a><span class="pg"></span></span></footer>
-  <aside class="notes">딜리 보고서 29쪽 표 8은 동티모르 모성사망비를 142, 출처를 ‘WHO, 2017’로 적었다. WHO의 2000–2017판(2019년 발간) 부록 5, 91쪽 동티모르 행에서 2017년 추정치 142를 확인할 수 있다. 204는 2020년, 192는 2023년 추정치다. 보고서 수치를 검증할 때에는 먼저 기준연도를 맞춘다. 연도만 맞추면 충분하지 않다. 현행 GHO에서 같은 2017년을 조회하면 269(197~365)로, 이후 판에서 시계열 전체가 다시 추정됐기 때문이다. 그래서 보고서가 인용한 2000–2017판까지 맞춰야 142가 확인된다. 판이 바뀌며 추정치가 얼마나 수정됐는지 보려면 두 판에서 같은 연도의 값을 찾아 대조한다.</aside>
+  <aside class="notes">실습 1에서 AI는 142가 WHO 2019년 발간본의 2017년 추정치와 일치한다고 했고, 최신 192와 다른 것은 오류가 아니라고 했다. 실습 2에서는 현재 값과 달라도 당시 추정판을 확인하기 전에는 오류로 단정할 수 없다고 했다. 이 장은 그 판단을 사람이 원문으로 확인하는 장이다. 같은 동티모르 모성사망비에 공식값이 넷 있다. 2019년 발간판의 2017년 값은 142로 보고서와 같다. 2023년 발간판의 2020년 값은 204다. 지금 WHO GHO에서 같은 2017년을 조회하면 269, 2023년은 192다. 연도만 맞춰도 269가 나오므로, 보고서가 인용한 판까지 맞춰야 142가 확인된다. 그래서 AI의 ‘일치’는 WHO 2000–2017판 PDF 91쪽을 열어 확인하고, 보고서에는 인용한 판과 연도를 함께 적도록 요청한다. 15장의 World Bank 두 사망률도 같은 이유로 바로 오류로 판정하지 않는다.</aside>
 </section>
 
 <!-- 17 -->
@@ -358,20 +360,17 @@
 
 <!-- 19 -->
 <section class="slide" data-layout="exercise" aria-labelledby="policy-exercise" hidden>
-  <h1 id="policy-exercise">선택 실습 3 · 정책 근거 찾기</h1>
+  <h1 id="policy-exercise">선택 실습 3 · 정책 부합성 서술 확인</h1>
   <div class="content ex-grid">
-    <div class="prompt-guide"><p class="guide-location">실습자료/wiki/README.md · 딜리 PDF 23쪽</p>
-      <div class="student-prompt"><p id="ex19-policy" data-prompt-text="policy">보고서의 정책 부합성 서술을 위키의 KOICA 보건 중기전략·국가지원계획 2022·동티모르 국가보건전략(NHSSP)과 대조해 표로 정리해줘. 위키 페이지와 원문 쪽을 같이 적어줘.</p><button type="button" data-copy-prompt="ex19-policy" aria-describedby="ex19-policy">문장 복사</button></div>
+    <div class="prompt-guide"><p class="guide-location">실습자료/ 폴더를 연 AI 앱 · 새 대화</p>
+      <div class="student-prompt"><p id="ex19-policy" data-prompt-text="policy">딜리 보고서가 &#x27;정책에 부합한다&#x27;고 쓴 부분이 실제 전략 문서와 맞는지 확인해줘.</p><button type="button" data-copy-prompt="ex19-policy" aria-describedby="ex19-policy">문장 복사</button></div>
       <p class="prompt-status" role="status"></p>
-      <p class="practice-outcome"><b>완료</b> 정책 대조표 한 행을 원문 쪽에서 확인</p><p class="practice-outcome"><b>막히면</b> V9 시청 후 딜리 23쪽과 보건 중기전략 23쪽 대조</p>
+      <p class="practice-outcome"><b>완료</b> 판정 한 행을 골라 원문 쪽 열기</p><p class="practice-outcome"><b>막히면</b> 오른쪽 결과에서 딜리 23쪽과 중기전략 23쪽 대조</p>
     </div>
-    <figure class="demo" data-video="V9">
-      <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V9">V9 크게</button><div class="demo-still"><p class="demo-head">완료 결과 예시</p><table class="demo-table"><thead><tr><th>보고서 서술</th><th>기준 문서</th><th>판정</th></tr></thead><tbody><tr><td>중기전략 연계 (p.23·26)</td><td>모자보건 = SO1</td><td>설명 필요</td></tr><tr><td>"CP에 부합" (p.24)</td><td>산전진찰·분만과 직접 대응하는 CP 지표 없음</td><td>설명 필요</td></tr><tr><td>신남방 추진 (p.24)</td><td>같은 보고서 p.9 "X"</td><td>불일치</td></tr></tbody></table></div></div>
-      <figcaption><span class="cap-still">강사 시험 실행 · Claude Code 실행 92초</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
-    </figure>
+    <div class="api-example text-table"><h2>강사 실행 결과</h2><table><thead><tr><th>보고서 서술</th><th>AI 판정</th></tr></thead><tbody><tr><td>모자보건 → 중기전략 SO1</td><td>일치</td></tr><tr><td>CP 성과지표 기여</td><td>설명 필요</td></tr><tr><td>CPS 적용 (p.9·21·22)</td><td>불일치</td></tr><tr><td>신남방 (p.9 ↔ p.24)</td><td>불일치</td></tr></tbody></table><p>위키로 위치를 찾고 판정은 원문 쪽으로 표시</p></div>
   </div>
-  <footer><span>V9 · CP 보건 지표와 딜리 산전진찰·분만 지표의 직접 연계는 설명 필요</span><span class="right"><a class="case-back" data-case-slide href="#33">종합안 33장</a><span class="pg"></span></span></footer>
-  <aside class="notes">직접 실행은 선택이다. 늦으면 화면에 적힌 대안으로 같은 근거를 확인하고 다음 장에 합류한다. V9에서 딜리의 첫 산전진찰 시점과 중기전략의 진찰 횟수를 비교한다. CP 2022 PDF 4쪽에는 성생식모자청소년보건 프로그램이 있고 제시 지표는 학령기 아동 중심이다. 딜리의 산전진찰·분만과 직접 대응하는 지표를 찾기 어려워 추가 설명을 요청한다. 요청문 3을 실행한 뒤 설명이 필요한 항목 하나를 골라 원문을 연다. 예를 들어 딜리 PDF 23·26쪽과 보건 중기전략 PDF 23쪽에서 모자보건 SO1의 근거를 확인한다. 강사 시험에서 Claude Code 92초, Codex 95초가 걸렸다.</aside>
+  <footer><span>강사 실행 2026.11.10 · Codex GPT-6 Astra medium · 76초</span><span class="right"><a class="case-back" data-case-slide href="#33">종합안 33장</a><span class="pg"></span></span></footer>
+  <aside class="notes">직접 실행은 선택이다. 문서 이름이나 위키 위치를 알려주지 않아도, 폴더 안내(AGENTS.md)에 따라 AI가 위키에서 전략 문서를 찾고 원문 쪽으로 대조한다. 강사 실행에서는 NHSSP와 중기전략 SO1 모자보건에 대한 방향은 일치, CP 성과지표와의 연결은 설명 필요, CPS 적용 시점과 신남방정책 서술은 보고서 안에서 서로 다르다고 했다. CP 2022 PDF 4쪽의 성생식모자청소년보건 지표는 학령기 아동 중심이라 딜리의 산전진찰·분만과 직접 대응하지 않는다. 한 행을 골라 원문을 연다. 예를 들어 딜리 PDF 23·26쪽과 보건 중기전략 PDF 23쪽에서 SO1을 확인한다. CPS 행은 AI가 불일치라고 했지만 28장에서 사람이 다시 나눠 판정한다.</aside>
 </section>
 
 <!-- 20 간지 3 -->
@@ -460,22 +459,18 @@
 
 <!-- 24 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t22" hidden>
-  <h1 id="t22">선택 실습 4 · 보건소 수치 다시 계산하기</h1>
+  <h1 id="t22">선택 실습 4 · 보고서 표의 숫자를 데이터로 점검</h1>
   <div class="content ex-grid">
-    <div class="prompt-guide"><p class="guide-location">실습자료/데이터/ · 같은 대화에서 차례로 전송</p>
-      <div class="student-prompt"><span class="prompt-number">4-1</span><p id="ex24-data-1" data-prompt-text="data-1">데이터/데이터_설명.md를 읽고 데이터 구조를 요약해줘.</p><button type="button" data-copy-prompt="ex24-data-1" aria-describedby="ex24-data-1">4-1 복사</button></div>
-      <div class="student-prompt"><span class="prompt-number">4-2</span><p id="ex24-data-2" data-prompt-text="data-2">데이터/observations.csv를 데이터/indicator_rules.csv의 규칙으로 점검하고, 위반 후보를 원문 쪽과 함께 표로 보여줘.</p><button type="button" data-copy-prompt="ex24-data-2" aria-describedby="ex24-data-2">4-2 복사</button></div>
-      <div class="student-prompt"><span class="prompt-number">4-3</span><p id="ex24-data-3" data-prompt-text="data-3">점검에 쓴 코드를 이 실습 폴더의 checks/consistency.py에 저장해줘.</p><button type="button" data-copy-prompt="ex24-data-3" aria-describedby="ex24-data-3">4-3 복사</button></div>
+    <div class="prompt-guide"><p class="guide-location">실습자료/데이터/ · 보고서 표의 숫자를 한 칸씩 옮긴 표, 칸마다 쪽 번호</p>
+      <div class="student-prompt"><span class="prompt-number">4-1</span><p id="ex24-data-1" data-prompt-text="data-1">데이터 폴더에 뭐가 들어 있는지 쉽게 설명해줘.</p><button type="button" data-copy-prompt="ex24-data-1" aria-describedby="ex24-data-1">4-1 복사</button></div>
+      <div class="student-prompt"><span class="prompt-number">4-2</span><p id="ex24-data-2" data-prompt-text="data-2">이 데이터로 딜리 보고서 표의 숫자들이 서로 맞는지 점검해줘.</p><button type="button" data-copy-prompt="ex24-data-2" aria-describedby="ex24-data-2">4-2 복사</button></div>
       <p class="prompt-status" role="status"></p>
-      <p class="practice-outcome"><b>완료</b> 전체율 108.9%와 checks/consistency.py 확인</p><p class="practice-outcome"><b>막히면</b> V5 또는 23장의 ‘② 합계율 재계산’</p>
+      <p class="practice-outcome"><b>완료</b> 지적 한 줄을 PDF 49쪽 표 26에서 확인</p><p class="practice-outcome"><b>막히면</b> 23장의 ‘② 합계율 재계산’</p>
     </div>
-    <figure class="demo" data-video="V5">
-      <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V5">V5 크게</button><div class="demo-still"><p class="demo-head">완료 결과 예시</p><table class="demo-table"><thead><tr><th>위반 (쪽)</th><th>내용</th><th>판정</th></tr></thead><tbody><tr><td>합계 행 (p.49)</td><td>ANC1 113.4 → 108.9%</td><td>불일치</td></tr><tr><td>철분제 열 (p.49)</td><td>= ANC4 열</td><td>설명 필요</td></tr><tr><td>아이나로 ANC1 (p.34)</td><td>2019년 111%</td><td>설명 필요</td></tr></tbody></table><p class="demo-tool"><i></i>checks/consistency.py 저장</p></div></div>
-      <figcaption><span class="cap-still">강사 시험 실행 · Claude Code</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
-    </figure>
+    <div class="api-example text-table"><h2>강사 실행 결과 · 표 26 (p.49)</h2><table><thead><tr><th>AI 지적</th><th>판정</th></tr></thead><tbody><tr><td>합계율 113.4% → 108.87%</td><td>불일치</td></tr><tr><td>철분 처방 열 = ANC4 열</td><td>설명 필요</td></tr><tr><td>Formosa 산전진찰 195%</td><td>설명 필요</td></tr></tbody></table><p>건수 합계는 모두 맞음 · 비율 합계 8개가 단순평균</p></div>
   </div>
-  <footer><span>실습자료/는 AI 앱에서 여는 폴더입니다.</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">직접 실행은 선택이다. 늦으면 화면에 적힌 대안으로 같은 근거를 확인하고 다음 장에 합류한다. 영상 V5: 실습 전에 한 번 크게(오른쪽 칸 누르기 또는 V 키), 실습 중에는 작은 칸에서 소리 없이 반복. 영상 파일이 없으면 칸에 강사 시험 실행의 결과 예시가 보임. 모두 실제 KOICA 보고서의 문제 — 딜리 2022 합계 행이 비율의 단순평균(ANC1 113.4% vs 재계산 108.9%), 철분제 열 = ANC4 열, 조력분만 = 가정+시설분만, 아이나로 조력분만율 기초선·종료선이 표마다 다름(48.10 vs 42.00, 75.90 vs 63.00), ANC1 111%. 판정은 "오류"보다 "설명 필요"부터. 가상 월별 실적(monthly_service_가상.csv)은 추가 과제에서만 사용하고, 가상임을 반드시 밝힐 것.</aside>
+  <footer><span>강사 실행 2026.11.10 · Codex GPT-6 Astra medium · 같은 대화 28초 + 91초</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">직접 실행은 선택이다. 데이터 폴더의 CSV는 딜리·아이나로 보고서 표의 숫자를 한 칸씩 옮긴 것이다. 한 줄에 문서, 쪽, 지역, 지표, 분자, 분모, 값이 있다. 23장에서 강사가 SQL로 조회한 것도 이 자료다. 4-1로 무엇이 들어 있는지 AI에게 먼저 묻는다. 강사 실행에서는 파일마다 쉬운 말로 설명하고, 월별 실적은 연습용 가상 자료이며 빈칸은 0이 아니라고 짚었다. 4-2는 무엇이 틀렸는지 알려주지 않고 점검만 요청한다. 강사 실행에서 AI는 건수 합계는 맞지만 표 26·27의 총합 비율 8개가 보건소 비율의 단순평균이라고 했다. ANC1은 113.4%가 아니라 11,949 ÷ 10,975 = 108.87%다. 철분 처방 열이 ANC4 열과 같다는 점, Formosa의 100% 초과도 설명 필요로 남겼다. 지적 한 줄을 골라 PDF 49쪽 표 26에서 확인한다. 판정은 ‘오류’보다 ‘설명 필요’부터.</aside>
 </section>
 
 <!-- 25 -->
@@ -498,7 +493,7 @@
 
 <!-- 26 간지 4 -->
 <section class="slide" data-layout="section" aria-labelledby="s4" hidden>
-  <div class="content"><h1 id="s4" class="section-title"><span class="section-no">4</span>AI의 지적을 사람이 감수하기</h1><p class="section-sub">근거 확인 · 스킬과 도구 개선 · 재검증</p></div>
+  <div class="content"><h1 id="s4" class="section-title"><span class="section-no">4</span>AI의 지적을 사람이 감수하기</h1><p class="section-sub">근거 확인 · 스킬 개선 · 재검증</p></div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes"></aside>
 </section>
@@ -534,33 +529,27 @@
 
 <!-- 29 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t27" hidden>
-  <h1 id="t27">스킬·점검 도구 개선 전후</h1>
-  <div class="content stage-content">
-    <fieldset class="stage-choices"><legend class="sr-only">강사 사전 실측 또는 내 실습 요청문 선택</legend><label><input type="radio" name="prompt-stage" value="measured" checked><span>강사 사전 실측</span></label><label><input type="radio" name="prompt-stage" value="skill-update"><span>스킬 · 개선</span></label><label><input type="radio" name="prompt-stage" value="review"><span>스킬 · 재검증</span></label><label><input type="radio" name="prompt-stage" value="tool-update"><span>도구 · 개선</span></label><label><input type="radio" name="prompt-stage" value="tool-retest"><span>도구 · 재실행</span></label></fieldset>
-    <div class="stage-panels"><section class="stage-panel result-panel" data-stage="measured" aria-label="강사가 같은 입력으로 실행한 Codex 전후 비교">
-        <table class="rerun-results">
-          <colgroup><col style="width:26%"><col style="width:31%"><col style="width:43%"></colgroup>
-          <thead><tr><th scope="col">바꾼 내용</th><th scope="col">개선 전</th><th scope="col">강사 재실행 결과</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">검증 스킬<small>권고별 원문·쪽수 대조 규칙 추가</small></th>
-              <td data-label="개선 전">기자재 수요 협의를 다른 교훈과 묶어 ‘설명 필요’로 판정</td>
-              <td data-label="개선 후">공동 수요 확정은 <b>일치</b><br>현지업체 선정과 한국 전문가 상주교육은 각각 <b>직접 근거 확인 불가</b></td></tr>
-            <tr><th scope="row">점검 도구<small>분모 공란·0 처리와 자동 검산 추가</small></th>
-              <td data-label="개선 전">한 기관의 분모가 비면 실행 중단<br>0이면 전체율을 100%로 표시</td>
-              <td data-label="개선 후">두 경우 모두 <b>확인 불가</b> 표시 후 다음 지표 계산<br>합산율 83.33%를 단순평균 70%로 잘못 계산하면 <b>테스트 실패</b></td></tr>
-          </tbody>
-        </table>
-        <p class="rerun-control">스킬은 같은 보고서·질문으로 새 대화에서 비교. 도구는 같은 CSV로 비교하며, 원자료 ANC1 합산율은 전후 모두 <b>108.87%</b>(33장 표기 108.9%).</p>
-      </section><section class="stage-panel" data-stage="skill-update" aria-label="스킬 · 개선" hidden><h2 class="print-stage-title">스킬 · 개선</h2><p class="stage-help">기자재 권고의 근거를 뭉뚱그린 경우 · 내 사본에서 AI에게 파일 수정 요청</p><div class="student-prompt"><p id="ex29-skill-update" data-prompt-text="skill-update">내 실습용 사본에서 skills/plan-review/SKILL.md를 실제로 고쳐줘. 선행사업의 교훈을 검증할 때는 한 문단에 섞인 권고를 주장별로 나누고, 각각을 직접 뒷받침하는 선행 평가의 원문과 쪽수를 대조하도록 해줘. 직접 근거가 없으면 후속 사업의 제안과 구분해 확인 불가로 남겨줘. 이 사업의 정답이나 수치는 규칙에 넣지 말고, 수정한 파일과 변경 전후 규칙을 보여줘.</p><button type="button" data-copy-prompt="ex29-skill-update" aria-describedby="ex29-skill-update">문장 복사</button></div></section>
-<section class="stage-panel" data-stage="review" aria-label="스킬 · 재검증" hidden><h2 class="print-stage-title">스킬 · 재검증</h2><p class="stage-help">수정된 SKILL.md 확인 → 새 대화에서 개선 전과 같은 질문</p><div class="student-prompt"><p id="ex29-review" data-prompt-text="review">딜리 예비조사 보고서 검증해줘.</p><button type="button" data-copy-prompt="ex29-review" aria-describedby="ex29-review">문장 복사</button></div></section>
-<section class="stage-panel" data-stage="tool-update" aria-label="도구 · 개선" hidden><h2 class="print-stage-title">도구 · 개선</h2><p class="stage-help">24장 코드 사용 · 없으면 ZIP의 실습_시작코드/consistency.py를 실습자료/checks/에 복사</p><div class="student-prompt"><p id="ex29-tool-update" data-prompt-text="tool-update">24장에서 만든 내 실습용 사본의 checks/consistency.py를 개선해줘. 보건소별 분자·분모로 전체 이용률을 다시 계산하고 보고서 합계와 나란히 출력해줘. 보고서의 합계 행은 중복 합산하지 말고 분모가 없거나 0이면 확인 불가로 남겨줘. 이미 재계산 기능이 있으면 그것을 재사용해, 분자/분모가 1/2와 9/10인 두 기관에서 비율의 단순평균을 전체율로 쓰는 오류를 잡는 자동 검산을 추가해줘. 원자료나 정답을 코드에 박아 넣지 말고 바뀐 파일과 검산 결과를 보여줘.</p><button type="button" data-copy-prompt="ex29-tool-update" aria-describedby="ex29-tool-update">문장 복사</button></div></section>
-<section class="stage-panel" data-stage="tool-retest" aria-label="도구 · 재실행" hidden><h2 class="print-stage-title">도구 · 재실행</h2><p class="stage-help">같은 CSV와 두 기관 반례로 실행 · 분모 공란·0 처리 및 자동 검산 확인</p><div class="student-prompt"><p id="ex29-tool-retest" data-prompt-text="tool-retest">같은 observations.csv를 개선한 checks/consistency.py로 다시 점검해줘. 표 26 ANC1의 보고율·재계산율과 두 기관 검산 결과를 보여줘. 변경 전 실행과 비교해 어떤 오류를 이제 자동으로 잡는지 설명해줘.</p><button type="button" data-copy-prompt="ex29-tool-retest" aria-describedby="ex29-tool-retest">문장 복사</button></div></section>
-</div>
+  <h1 id="t27">1차 검증이 놓친 것 → 스킬 고치기 → 다시 검증</h1>
+  <div class="content">
+    <div class="rerun-flow">
+      <div><h2>개선 전 · AI의 1차 검증</h2>
+        <blockquote>“딜리는 기자재 공동 수요확정, CM 인수인계·공기 확보, 시설별 교육인력 전근 위험을 반영했다.” → 설명 필요</blockquote>
+        <p>아이나로 교훈 여러 개를 한 줄로 판정<small>원문 확인: 아이나로 평가서 38쪽의 권고는 ‘공동 협의 후 수요 확정’뿐 · 딜리 58쪽의 현지업체 선정·한국 전문가 상주는 출처 미확인</small></p>
+      </div>
+      <div data-build="1"><h2>개선 후 · 새 대화, 같은 질문</h2>
+        <p>딜리 58쪽의 권고 19개를 하나씩 대조</p>
+        <ul><li>공동 협의 후 수요 확정 <b>일치</b> · 아이나로 38쪽</li><li>현지업체 선정 <b>확인 불가</b></li><li>한국 전문가 상주 <b>확인 불가</b></li></ul>
+      </div>
+    </div>
+    <p class="guide-location rerun-guide">① 스킬 고치기 → 바뀐 파일 확인 → ② 새 대화에서 같은 질문 · 재검증 5~6분은 30~31장 동안 계속</p>
+    <div class="rerun-prompts">
+      <div class="student-prompt"><span class="prompt-number">①</span><p id="ex29-skill-update" data-prompt-text="skill-update">선행사업 교훈을 검증할 때 여러 권고를 한꺼번에 판정하지 말고, 권고마다 원래 평가서에 그런 권고가 실제로 있는지 따로 확인하도록 검증 스킬을 고쳐줘.</p><button type="button" data-copy-prompt="ex29-skill-update" aria-describedby="ex29-skill-update">① 복사</button></div>
+      <div class="student-prompt"><span class="prompt-number">②</span><p id="ex29-review" data-prompt-text="review">딜리 예비조사 보고서 검증해줘.</p><button type="button" data-copy-prompt="ex29-review" aria-describedby="ex29-review">② 복사</button></div>
+    </div>
     <p class="prompt-status" role="status"></p>
-    <p class="practice-outcome"><b>내 실습</b> 선택한 경로에서 내가 바꾼 파일과 재실행 결과 확인</p>
   </div>
-  <footer><span>강사 리허설 · 2026.11.10 · Codex GPT-6 Astra medium · 경로별 1회</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">먼저 두 경로의 실측 전후를 읽는다. 스킬은 11월 10일 새 대화 재검증에서 기자재 권고별 근거를 분리했다(딜리 58쪽, 아이나로 35·38쪽). 이는 31장 V8과 별도 실행이다. 도구는 원자료의 보고율 113.4%, 합산율 108.87%를 수정 전부터 올바르게 계산했다. 달라진 점은 한 기관 분모가 공란 또는 0일 때의 처리와 회귀검산이다. 가상 두 기관 1/2와 9/10에서 10/12는 83.33%, 단순평균은 70%다. 실제 테스트는 단순평균 또는 합계 행 중복 집계 결함을 넣으면 실패했다. 비교 뒤 화면 위에서 경로와 단계를 선택해 해당 요청문을 복사한다. 실습자료 사본을 개인 폴더에 두고 진행한다. 선택 기준은 1차 검증이 놓친 이유다. 스킬 경로는 기자재 교훈을 한 판정에 묶었던 실제 사례다. AI에게 개별 사업의 답 대신 반복 적용할 검증 규칙을 스킬 파일에 추가시키고 변경 전후 차이를 확인한다. 새 대화에서 28장의 동일 요청을 보내 현지업체 선정과 상주 교육의 출처를 각각 판정하는지 대조한다. 도구 경로는 24장 코드를 개선한다. 파일이 없으면 수강생 ZIP의 실습_시작코드/consistency.py를 개인 사본의 checks/에 넣어 먼저 실행한다. 분모가 다른 두 기관의 반례를 AI에게 주고 점검 도구를 개선시킨다. 같은 관측자료로 다시 실행해 보고율 113.4%, 합산율 108.9% 및 반례의 합산율 83.3%를 확인한다. 누락 원인에 따라 한 경로를 선택하면 된다. 11월 10일 스킬 경로 리허설에서 1차 검증 4분 49초, 규칙 편집 44초, 재검증 6분 3초였다. 5분은 개선 요청과 변경 확인을 위한 시간이다. 전체 보고서 재실행이 오래 걸리면 30~31장 시연 중 계속한다. 파일 수정이 어려우면 강사 V8에서 실제 스킬 변경과 동일 입력 재검증 결과를 비교한다. V8에서 바뀐 추적 파일은 SKILL.md 한 개다. 도구 경로의 코드 수정은 별도의 실습으로 시연 영상의 실측 결과에 포함하지 않는다.</aside>
+  <footer><span>강사 실행 2026.11.10 · Codex GPT-6 Astra medium · 1차 4분 49초 · 스킬 수정 34초 · 재검증 5분 29초</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">먼저 왼쪽만 보여준다. 28장과 같은 질문에 대한 AI의 실제 1차 답이다. 딜리 보고서 58쪽은 아이나로 사업의 교훈이라며 기자재 수요 공동 확정, 현지 업체 선정, 한국 전문가 상주교육 등을 한 문단에 적었다. AI는 이를 공사 인수인계, 인력 전근과 함께 한 줄로 묶어 ‘반영했다’고 했다. 원문을 열면 아이나로 평가서 38쪽의 권고는 워크숍을 통한 공동 협의 후 수요 확정뿐이다. 현지 업체 선정과 상주교육이 아이나로의 권고인지 AI는 확인하지 않았다. 이런 실수는 다음 보고서에서도 반복된다. 그래서 이번 답만 고치지 않고 검증 기준을 적은 스킬을 고친다. ① 요청은 무엇을 바꿀지 평소 말로 설명한다. 강사 실행에서 AI는 34초 만에 스킬 파일에 ‘선행사업 교훈·권고의 개별 검증’ 절차를 추가했다. 바뀐 파일을 확인한 뒤 ②를 새 대화에서 보낸다. 클릭하면 오른쪽이 나온다. 재검증은 권고 19개를 하나씩 대조해 공동 협의 후 수요 확정만 일치, 현지업체 선정과 상주교육은 확인 불가로 나눴다. 재검증은 5~6분 걸리므로 30~31장 시연 동안 계속 둔다. 파일을 고칠 수 없으면 31장 V8의 전후를 본다. 개선 전 답은 같은 스킬과 같은 질문으로 한 리허설 실행이며, 개선 후는 화면의 ① 요청문 그대로 실행했다. 각 1회의 결과다.</aside>
 </section>
 
 <!-- 30 -->
@@ -621,15 +610,15 @@
   <h1 id="repeat-review">현업 사업계획서에 적용하는 네 단계</h1>
   <div class="content">
     <ol class="repeat-steps">
-      <li><b>검토 범위 설정</b><p>계획의 예산·성과지표·정책·사업 간 연계에서 주요 주장 추출</p></li>
-      <li><b>근거와 기법 선택</b><p>수치·정책 원문 선정, 필요한 시점과 선행·유사사업 지정</p></li>
-      <li><b>AI 판정 재검토</b><p>AI가 제시한 원문 위치·대조 결과 확인 · 일치 / 불일치 / 설명 필요 / 확인 불가</p></li>
-      <li><b>종합 의견 작성</b><p>사업 판단에 미치는 영향을 기준으로 정정·보완·추가 확인의 우선순위 결정</p></li>
+      <li><b>검토 범위 정하기</b><p>예산·성과지표·정책·다른 사업과의 관계 중 사업 판단에 중요한 주장 고르기</p></li>
+      <li><b>비교할 근거 고르기</b><p>수치는 공식 통계·원자료, 서술은 기준 문서, 계획은 선행·유사사업</p></li>
+      <li><b>AI 판정 확인</b><p>AI가 붙인 원문 쪽을 직접 열기 · 일치 / 불일치 / 설명 필요 / 확인 불가</p></li>
+      <li><b>고칠 순서 정하기</b><p>사업 판단에 영향이 큰 것부터 정정·보완·추가 확인</p></li>
     </ol>
-    <details class="work-prompt"><summary>현업용 AI 요청문 보기</summary><div class="student-prompt"><p id="ex32-work" data-prompt-text="work">이 계획에서 예산·성과지표·정책·사업 간 연계에 영향을 주는 주장을 검토 항목으로 나눠줘. 각 항목에 근거 쪽과 비교 대상, 사용한 기법, 대조 결과와 조치를 붙여줘. 반복되는 오판이 있으면 원인을 찾아 스킬 또는 도구의 변경안을 제시해줘. 내가 선택한 변경을 실습 사본에 적용한 뒤 같은 입력으로 재검증해 전후 차이를 보여줘.</p><button type="button" data-copy-prompt="ex32-work" aria-describedby="ex32-work">문장 복사</button></div><p class="prompt-status" role="status"></p></details>
+    <details class="work-prompt"><summary>내 업무에서 쓸 요청문 보기</summary><div class="student-prompt"><p id="ex32-work" data-prompt-text="work">이 사업계획서를 검증해줘. 고쳐야 할 곳은 근거 쪽수와 함께 중요한 순서로 정리해줘.</p><button type="button" data-copy-prompt="ex32-work" aria-describedby="ex32-work">문장 복사</button></div><p class="prompt-status" role="status"></p></details>
   </div>
-  <footer><span>반복 오류 · 스킬 또는 도구 개선 후 같은 입력으로 재검증</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">내일 검토할 실제 사업계획에서 예산, 성과목표, 정책 부합성과 중복 가능성 중 중요한 쟁점을 먼저 정하게 한다. 원문과 데이터를 검토하고 항목별로 판단한 뒤 계획 수정에 미치는 영향순으로 묶는다. 확정할 근거가 부족한 항목은 요청할 자료와 함께 남긴다. 이 순서를 마음에 두고 다음 장의 강사 종합안을 본다. 방금 각자가 확인한 결과와 견줄 때에는 선택한 경로에 해당하는 항목부터 읽는다.</aside>
+  <footer><span>AI가 같은 실수를 반복하면 → 말로 설명하고 스킬 고치기 → 같은 질문으로 재검증</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">내일 검토할 실제 사업계획에서 예산, 성과목표, 정책 부합성과 중복 가능성 중 중요한 쟁점을 먼저 정하게 한다. 원문과 데이터를 검토하고 항목별로 판단한 뒤 계획 수정에 미치는 영향순으로 묶는다. 확정할 근거가 부족한 항목은 요청할 자료와 함께 남긴다. 이 순서를 마음에 두고 다음 장의 강사 종합안을 본다. 방금 각자가 확인한 결과와 견줄 때에는 직접 해 본 실습에 해당하는 항목부터 읽는다.</aside>
 </section>
 
 <!-- 33 -->
@@ -641,19 +630,19 @@
       <colgroup><col style="width:17%"><col style="width:22%"><col style="width:31%"><col style="width:30%"></colgroup>
       <thead><tr><th scope="col">감수 항목</th><th scope="col">검증 유형 · 기법</th><th scope="col">대조 결과</th><th scope="col">실무 조치</th></tr></thead>
       <tbody>
-<tr><th scope="row">예산 환산<small>6쪽</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정량</b> <a class="lesson-origin" data-case-slide href="#9" aria-label="예산 환산 근거, 9장 강사 예시">9장 강사 예시</a></span>환율 재계산</td><td data-label="대조 결과">1,120만 달러 × 1,290원 = 14,448백만원</td><td data-label="실무 조치">원화 환산액 1,448 → 14,448백만원</td></tr>
 <tr><th scope="row">철분 처방 산모<small>49쪽 표 26</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정량</b> <a class="lesson-origin" data-case-slide href="#5" aria-label="철분 처방 산모 근거, 5장 파싱 시연">5장 파싱 시연</a></span>표 파싱 · 원표 확인</td><td data-label="대조 결과">철분 6,174명 · PNC2 5,139명</td><td data-label="실무 조치">원표 유지, AI 답의 열 오독 수정</td></tr>
 <tr><th scope="row">모성사망비<small>29쪽 표 8</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정량</b> <a class="lesson-origin" data-case-slide href="#16" aria-label="모성사망비 근거, 16장 통계 대조">16장 통계 대조</a></span>WHO API · 당시 간행물</td><td data-label="대조 결과">2017년 142와 당시판 일치. 2023년 192</td><td data-label="실무 조치">142 유지. 기준연도·추정판 병기</td></tr>
 <tr><th scope="row">모자보건 목표<small>23·26쪽 · CP 4쪽</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정성</b> <a class="lesson-origin" data-case-slide href="#19" aria-label="모자보건 목표 근거, 19장 선택 실습">19장 선택 실습</a></span>LLM 위키 · 전략 지표 대조</td><td data-label="대조 결과">CP와 산전진찰·분만 지표 간 연결 불명확</td><td data-label="실무 조치">중기전략 SO1과 사업 지표의 연계 설명</td></tr>
 <tr><th scope="row">산전진찰 합계율<small>49쪽 표 26</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정량</b> <a class="lesson-origin" data-case-slide data-evidence-query="total" href="#23" aria-label="산전진찰 합계율 근거, 23장 DB 시연">23장 DB 시연</a></span>DB 조회 · 건수 합산</td><td data-label="대조 결과">단순평균 113.4%, 건수 합산 108.9%</td><td data-label="실무 조치">전체율 108.9%로 표시, 분모 확인</td></tr>
 <tr><th scope="row">유사사업<small>6·56쪽</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정성 · 횡적</b> <a class="lesson-origin" data-case-slide href="#25" aria-label="유사사업 근거, 25장 탐색 시연">25장 탐색 시연</a></span>브라우저 · 기관자료 확인</td><td data-label="대조 결과">JICA 조율 필요 기재 · 일본 지원 발표는 2024년</td><td data-label="실무 조치">당시 조율 기록 확인, 후속 동향 구분</td></tr>
+<tr><th scope="row">예산 환산<small>6쪽</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정량</b> <a class="lesson-origin" data-case-slide href="#28" aria-label="예산 환산 근거, 28장 AI 1차 지적">28장 AI 1차 지적</a></span>환율 재계산</td><td data-label="대조 결과">1,120만 달러 × 1,290원 = 14,448백만원</td><td data-label="실무 조치">원화 환산액 1,448 → 14,448백만원</td></tr>
 <tr><th scope="row">정책 표기<small>9·22·24쪽</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정성</b> <a class="lesson-origin" data-case-slide href="#28" aria-label="정책 표기 근거, 28장 강사 대조">28장 강사 대조</a></span>LLM 위키 · 정책 원문 대조</td><td data-label="대조 결과">신남방 표기 충돌 · CPS 적용 시점 차이</td><td data-label="실무 조치">신남방 표기 정정, 1기 CPS 인용 근거 보완</td></tr>
 <tr><th scope="row">기자재 교훈<small>58쪽 · 선행평가 38쪽</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정성 · 종적</b> <a class="lesson-origin" data-case-slide href="#31" aria-label="기자재 교훈 근거, 31장 V8 녹화">31장 V8 녹화</a></span>LLM 위키 · 권고별 원문 대조</td><td data-label="대조 결과">공동 수요 확정만 직접 근거 확인</td><td data-label="실무 조치">현지업체 선정·상주교육은 출처 요청</td></tr>
 </tbody>
     </table>
   </div>
   <footer><span>강사가 원문으로 대조한 8개 항목 · 장 번호 선택 시 해당 근거 화면으로 이동 · 쪽수는 PDF 기준</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">이 표는 강사가 수업 중 공개한 여덟 사례를 장 순서로 묶은 종합안이다. 수강생이 여덟 건을 직접 처리했다고 소개하지 않는다. 각 장 링크를 눌러 그때의 원표, 시연, 선택 실습이나 강사 대조로 돌아갈 수 있다. 29장에서 각자 스킬·도구를 고친 결과와 31장 영상의 사전 실측 결과도 구분한다. 유형 표시는 8장의 두 기준을 따른다. 원화·처방 수·합계율·모성사망비는 수치 검증, 목표와 정책 표기는 서술 검증이다. 모성사망비의 다른 연도 국가 추정치는 시대를 구분하기 위한 참고값이다. 기자재는 선행사업 평가에 귀속한 권고를 추적하므로 정성·종적, 유사사업은 타 기관 개입과 비교하므로 정성·횡적이다. 먼저 원화 환산과 합계율처럼 계산으로 수정할 수 있는 항목을 짚는다. 예산은 11,200,000 × 1,290원이다. ANC1 전체율은 11,949 ÷ 10,975 × 100이다. 철분 처방에서는 보고서의 값이 맞고 AI가 옆 열을 읽었다. WHO GHO API의 192는 2023년 값이며, 보고서의 142는 WHO 2000–2017판 PDF 91쪽의 2017년 값과 일치한다. 위키는 근거 위치를 찾는 데 썼고 정책·권고의 최종 판정은 PDF에서 했다. CP 2022의 보건 지표와 딜리의 산전진찰·분만 지표가 어떻게 이어지는지도 추가 설명이 필요하다. V6은 기관자료를 찾은 경로다. 2024년 발표를 근거로 2023년 작성자의 누락이나 사업 중복을 확정하지 않는다. 이 표는 수업에서 실제 대조한 항목의 감수 결과다. 여유가 있으면 34장 글자색 여담을 거쳐 35장 질의응답으로 넘어간다. 시간이 부족하면 End 키로 바로 질의응답을 연다.</aside>
+  <aside class="notes">이 표는 강사가 수업 중 공개한 여덟 사례를 장 순서로 묶은 종합안이다. 수강생이 여덟 건을 직접 처리했다고 소개하지 않는다. 각 장 링크를 눌러 그때의 원표, 시연, 선택 실습이나 강사 대조로 돌아갈 수 있다. 29장에서 각자 스킬을 고친 결과와 31장 영상의 사전 실측 결과도 구분한다. 유형 표시는 8장의 두 기준을 따른다. 원화·처방 수·합계율·모성사망비는 수치 검증, 목표와 정책 표기는 서술 검증이다. 모성사망비의 다른 연도 국가 추정치는 시대를 구분하기 위한 참고값이다. 기자재는 선행사업 평가에 귀속한 권고를 추적하므로 정성·종적, 유사사업은 타 기관 개입과 비교하므로 정성·횡적이다. 먼저 원화 환산과 합계율처럼 계산으로 수정할 수 있는 항목을 짚는다. 예산 환산은 28장에서 AI가 1차 검증으로 지적한 항목이다. 강사가 6쪽의 환율로 다시 계산해 11,200,000 × 1,290원 = 14,448백만원임을 확인했다. ANC1 전체율은 11,949 ÷ 10,975 × 100이다. 철분 처방에서는 보고서의 값이 맞고 AI가 옆 열을 읽었다. WHO GHO API의 192는 2023년 값이며, 보고서의 142는 WHO 2000–2017판 PDF 91쪽의 2017년 값과 일치한다. 위키는 근거 위치를 찾는 데 썼고 정책·권고의 최종 판정은 PDF에서 했다. CP 2022의 보건 지표와 딜리의 산전진찰·분만 지표가 어떻게 이어지는지도 추가 설명이 필요하다. V6은 기관자료를 찾은 경로다. 2024년 발표를 근거로 2023년 작성자의 누락이나 사업 중복을 확정하지 않는다. 이 표는 수업에서 실제 대조한 항목의 감수 결과다. 여유가 있으면 34장 글자색 여담을 거쳐 35장 질의응답으로 넘어간다. 시간이 부족하면 End 키로 바로 질의응답을 연다.</aside>
 </section>
 
 <!-- 34 선택 여담 -->
@@ -847,7 +836,7 @@
     });
   });
   const stageChoices = document.querySelector('.stage-choices');
-  stageChoices.addEventListener('change', event => {
+  if (stageChoices) stageChoices.addEventListener('change', event => {
     document.querySelectorAll('.stage-panel').forEach(panel => {
       panel.hidden = panel.dataset.stage !== event.target.value;
     });
