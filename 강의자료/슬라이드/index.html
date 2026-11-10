@@ -38,7 +38,7 @@
     <p class="bottom-note">강의 결과물　항목별 근거·판정·조치를 담은 딜리 사업계획 감수표</p>
   </div>
   <footer><span>실습 1~5 선택 참여 · 스킬·점검 도구 개선 29장 · 휴식 15:50~16:00</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">전체 흐름은 원문 전처리, 근거와 비교 대상 선택, 역검증, 종합 감수다. 강사 예시와 시연·선택 실습에서 확인한 행을 모아 33장의 감수표로 돌아온다. 29장에서는 AI의 1차 검증이 놓친 원인에 맞게 스킬 또는 계산 도구를 바꾸고 같은 입력으로 다시 검증한다.</aside>
+  <aside class="notes">전체 흐름은 원문 전처리, 검증 근거 선택, 비교 대상 선택, AI 지적을 재검토하는 종합 감수다. 강사 예시와 시연·선택 실습에서 확인한 행을 모아 33장의 감수표로 돌아온다. 29장에서는 AI의 1차 검증이 놓친 원인에 맞게 스킬 또는 계산 도구를 바꾸고 같은 입력으로 다시 검증한다.</aside>
 </section>
 
 <!-- 3 -->
@@ -117,7 +117,7 @@
     </svg>
   </div>
   <footer><span><a href="https://github.com/chrisryugj/kordoc">github.com/chrisryugj/kordoc</a></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">사람이 파싱해서 결과를 넘기는 것이 아니라, AI가 쓸 수 있는 파싱 도구를 연결해 둠. 클릭 1: AI가 필요한 문서·쪽을 골라 kordoc에 요청하고, kordoc이 문서를 읽음. 클릭 2: 표 구조가 보존된 텍스트를 돌려받음. 작업 환경에 파일을 그대로 올리면 서비스별 내부 파서가 처리하고, 특히 HWP는 읽지 못하거나 표가 풀리는 경우가 많음(당일 전 실제 비교 필요). 실습 폴더에는 시간을 아끼려고 kordoc 파싱본을 함께 넣어 두었지만, 실무에서 새 문서는 AI가 kordoc으로 직접 파싱.</aside>
+  <aside class="notes">사람이 파싱해서 결과를 넘기는 것이 아니라, AI가 쓸 수 있는 파싱 도구를 연결해 둠. 클릭 1: AI가 필요한 문서·쪽을 골라 kordoc에 요청하고, kordoc이 문서를 읽음. 클릭 2: 표 구조가 보존된 텍스트를 돌려받음. 작업 환경에 파일을 그대로 올리면 서비스별 내부 파서가 처리하고, 특히 HWP는 읽지 못하거나 표가 풀리는 경우가 많음. 실습 폴더에는 시간을 아끼려고 kordoc 파싱본을 함께 넣어 두었지만, 실무에서 새 문서는 AI가 kordoc으로 직접 파싱.</aside>
 </section>
 
 <!-- 7 간지 2 -->
@@ -248,7 +248,7 @@
 
 <!-- 14 -->
 <section class="slide" data-layout="exercise" aria-labelledby="lookup-exercise" hidden>
-  <h1 id="lookup-exercise">실습 1 · WHO 공식값 한 행 읽기</h1>
+  <h1 id="lookup-exercise">선택 실습 1 · WHO 공식값 한 행 읽기</h1>
   <div class="content ex-grid">
     <div class="prompt-guide"><p class="guide-location">딜리 PDF 29쪽 표 8 · 플러그인을 설치한 AI 앱 대화창</p>
       <div class="student-prompt"><p id="ex14-compare" data-prompt-text="compare">ODA Intelligence로 동티모르 모성사망비를 WHO GHO에서 조회해줘. 표 8의 142(2017년) 옆에 조회값·단위·기준연도·출처를 적고, 같은 연도인지 알려줘.</p><button type="button" data-copy-prompt="ex14-compare" aria-describedby="ex14-compare">문장 복사</button></div>
@@ -258,12 +258,12 @@
     <div class="api-example"><h2>강사 조회 예시</h2><p>보고서　2017년 <b>142</b><br>WHO GHO　2023년 <b>192</b> (125~288)</p><p>출생아 10만 명당 모성사망<br>기준연도가 달라 직접 판정 보류</p></div>
   </div>
   <footer><span>WHO GHO · 2026.11.10 조회</span><span class="right"><button class="play" type="button" data-video="V2">V2 시연 · 35초</button><span class="pg"></span></span></footer>
-  <aside class="notes">V2는 WHO 모성사망비 한 건을 조회하는 화면이다. 보고서의 2017년과 조회 결과의 2023년을 가리키고 판정을 보류한다. 다음 장에서 이 대화를 그대로 열어 2017년 당시판을 찾는다.</aside>
+  <aside class="notes">V2는 WHO 모성사망비 한 건을 조회하는 화면이다. 보고서의 2017년과 조회 결과의 2023년을 가리키고 판정을 보류한다. 다음 장에서 이 대화를 그대로 열어 2017년 당시판을 찾는다. 수강생 AI가 현행 GHO의 2017년 값 269(197~365)를 가져와 ‘같은 연도인데 불일치’라고 답할 수 있다. 그때는 연도가 같아도 추정 자료판이 다르다는 점을 짚고 16장에서 다시 본다.</aside>
 </section>
 
 <!-- 15 -->
 <section class="slide" data-layout="exercise" aria-labelledby="t15" hidden>
-  <h1 id="t15">실습 2 · WHO·World Bank로 표 8 대조</h1>
+  <h1 id="t15">선택 실습 2 · WHO·World Bank로 표 8 대조</h1>
   <div class="content ex-grid">
     <div class="prompt-guide"><p class="guide-location">딜리 PDF 29쪽 표 8 · WHO 한 행을 만든 대화창</p>
       <div class="student-prompt"><p id="ex15-quant" data-prompt-text="quant">표 8의 모성사망비는 실습 1 결과와 WHO 2000–2017판으로 확인해줘. 신생아·5세 미만 사망률은 World Bank API의 동티모르 2019년 값과 대조해줘. 세 행에 보고값·공식값·연도·단위·출처·판정을 적고, 조회 실패는 확인 불가로 남겨줘.</p><button type="button" data-copy-prompt="ex15-quant" aria-describedby="ex15-quant">문장 복사</button></div>
@@ -312,10 +312,10 @@
       <text x="855" y="200" text-anchor="middle" font-size="22" font-weight="700" fill="#101d14">192 (125~288)</text>
       </g>
     </svg>
-    <p class="bottom-note" data-build="2">142는 2017년 추정치와 일치 · 인용 간행물과 표 명시</p>
+    <p class="bottom-note" data-build="2">142는 2000–2017판의 2017년 추정치와 일치 · 현행 GHO의 2017년은 269 · 인용 간행물과 표 명시</p>
   </div>
-  <footer><span>WHO 모성사망 추정 2000–2017판 p.91 · 2000–2020판 p.86 · WHO GHO (ODA Intelligence 조회, 2026-11-07)</span><span class="right"><a class="case-back" data-case-slide href="#33">종합안 33장</a><span class="pg"></span></span></footer>
-  <aside class="notes">딜리 보고서 29쪽 표 8은 동티모르 모성사망비를 142, 출처를 ‘WHO, 2017’로 적었다. WHO의 2000–2017판(2019년 발간) 부록 5, 91쪽 동티모르 행에서 2017년 추정치 142를 확인할 수 있다. 204는 2020년, 192는 2023년 추정치다. 보고서 수치를 검증할 때에는 먼저 기준연도를 맞춘다. 판이 바뀌며 추정치가 얼마나 수정됐는지 보려면 두 판에서 같은 연도의 값을 찾아 대조한다.</aside>
+  <footer><span>WHO 모성사망 추정 2000–2017판 p.91 · 2000–2020판 p.86 · WHO GHO (2026-11-10 조회)</span><span class="right"><a class="case-back" data-case-slide href="#33">종합안 33장</a><span class="pg"></span></span></footer>
+  <aside class="notes">딜리 보고서 29쪽 표 8은 동티모르 모성사망비를 142, 출처를 ‘WHO, 2017’로 적었다. WHO의 2000–2017판(2019년 발간) 부록 5, 91쪽 동티모르 행에서 2017년 추정치 142를 확인할 수 있다. 204는 2020년, 192는 2023년 추정치다. 보고서 수치를 검증할 때에는 먼저 기준연도를 맞춘다. 연도만 맞추면 충분하지 않다. 현행 GHO에서 같은 2017년을 조회하면 269(197~365)로, 이후 판에서 시계열 전체가 다시 추정됐기 때문이다. 그래서 보고서가 인용한 2000–2017판까지 맞춰야 142가 확인된다. 판이 바뀌며 추정치가 얼마나 수정됐는지 보려면 두 판에서 같은 연도의 값을 찾아 대조한다.</aside>
 </section>
 
 <!-- 17 -->
@@ -327,11 +327,11 @@
       <rect class="box" x="0" y="20" width="320" height="92"/><text class="tb" x="20" y="50">KOICA 보건 중기전략</text><text class="ts" x="20" y="84">전략목표(SO1~3)와 맞나</text>
       <rect class="box" x="832" y="20" width="320" height="92"/><text class="tb" x="852" y="50">국가지원계획 2022</text><text class="ts" x="852" y="84">CP 프로그램·성과지표와 이어지나</text>
       <rect class="box" x="396" y="218" width="360" height="80"/><text class="tb" x="416" y="244">NHSSP 2011–2030</text><text class="ts" x="416" y="274">수원국 모성보건 전략과 맞나</text>
-      <rect class="focus" x="396" y="100" width="360" height="80"/><text class="tb" x="576" y="128" text-anchor="middle">보고서 정책 부합성 서술</text><text x="576" y="156" text-anchor="middle" font-size="19">"정책에 부합함" · p.18~25</text>
+      <rect class="focus" x="396" y="100" width="360" height="80"/><text class="tb" x="576" y="128" text-anchor="middle">보고서 정책 부합성 서술</text><text x="576" y="156" text-anchor="middle" font-size="19">"정책에 부합함" · p.18~26</text>
     </svg>
     <p class="bottom-note" data-build="1">딜리가 인용한 CP 도표에는 SO2·SO3가 표시됨<br>이 사업이 중기전략의 모자보건 목표(SO1)와 어떻게 연결되는지 설명 필요</p>
   </div>
-  <footer><span>딜리 예비조사 PDF 18~25쪽 · KOICA 보건 중기전략 p.23 · CP 2022 p.4 · NHSSP p.58~59</span><span class="right"><span>15:50~16:00 휴식</span><span class="pg"></span></span></footer>
+  <footer><span>딜리 예비조사 PDF 18~26쪽 · KOICA 보건 중기전략 p.23 · CP 2022 p.4 · NHSSP p.58~59</span><span class="right"><span>15:50~16:00 휴식</span><span class="pg"></span></span></footer>
   <aside class="notes">딜리 PDF 23쪽의 빨간 상자는 국가지원계획(CP) 도표의 보건 열이다. 여기에는 SO2(보건안보)·SO3(디지털 보건)가 실려 있다. 중기전략 PDF 23쪽은 모자보건을 SO1(생애주기 건강증진)에 둔다. 사업계획의 활동·지표가 SO1과 어떻게 이어지는지 추가 설명을 요청한다. 15:50에 이 장을 띄워 두고 쉰다. 16:00에 다음 장 V4로 재개한다.</aside>
 </section>
 
@@ -367,7 +367,7 @@
     </div>
     <figure class="demo" data-video="V9">
       <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V9">V9 크게</button><div class="demo-still"><p class="demo-head">완료 결과 예시</p><table class="demo-table"><thead><tr><th>보고서 서술</th><th>기준 문서</th><th>판정</th></tr></thead><tbody><tr><td>중기전략 연계 (p.23·26)</td><td>모자보건 = SO1</td><td>설명 필요</td></tr><tr><td>"CP에 부합" (p.24)</td><td>산전진찰·분만과 직접 대응하는 CP 지표 없음</td><td>설명 필요</td></tr><tr><td>신남방 추진 (p.24)</td><td>같은 보고서 p.9 "X"</td><td>불일치</td></tr></tbody></table></div></div>
-      <figcaption><span class="cap-still">강사 시험 실행 · Claude Code 92초</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
+      <figcaption><span class="cap-still">강사 시험 실행 · Claude Code 실행 92초</span><span class="cap-video">시연 영상 · 누르면 크게</span></figcaption>
     </figure>
   </div>
   <footer><span>V9 · CP 보건 지표와 딜리 산전진찰·분만 지표의 직접 연계는 설명 필요</span><span class="right"><a class="case-back" data-case-slide href="#33">종합안 33장</a><span class="pg"></span></span></footer>
@@ -410,7 +410,7 @@
     </div>
   </div>
   <footer><span>딜리 예비조사 PDF 10~11·57~58쪽 · 아이나로 종료평가 PDF 19·27쪽</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">아이나로와 딜리는 다른 사업이다. 딜리가 인용한 교훈을 선행사업 원문에서 확인하고, 수치의 시점별 비교는 같은 사업·같은 지표 안에서 한다. 서술 관계는 LLM 위키로(검증거리 #4 선행 성과 과대 서술, #11 기자재 교훈 출처), 수치 관계는 사업 데이터를 DB로 쌓아 두면 쿼리로 검토(#3 목표치 설계, 아이나로 기초선 불일치). 과거사업 교훈 검토가 이 장의 왼쪽 칸(v0.18까지의 실습 3). V4의 같은 주제 링크를 활용할 수 있다. 클릭: 수치 쪽. 다음 장부터 수치 쪽을 실제 데이터로.</aside>
+  <aside class="notes">아이나로와 딜리는 다른 사업이다. 딜리가 인용한 교훈을 선행사업 원문에서 확인하고, 수치의 시점별 비교는 같은 사업·같은 지표 안에서 한다. 서술 관계(선행 성과 과대 서술, 기자재 교훈의 출처)는 LLM 위키로, 수치 관계(목표치 설계, 아이나로 기초선 불일치)는 사업 데이터를 DB로 쌓아 쿼리로 검토한다. 왼쪽 칸의 과거사업 교훈은 V4의 같은 주제 링크를 활용할 수 있다. 클릭하면 오른쪽 수치 칸이 나타난다. 다음 장부터 수치 쪽을 실제 데이터로 본다.</aside>
 </section>
 
 <!-- 22 -->
@@ -475,7 +475,7 @@
     </figure>
   </div>
   <footer><span>실습자료/는 AI 앱에서 여는 폴더입니다.</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">직접 실행은 선택이다. 늦으면 화면에 적힌 대안으로 같은 근거를 확인하고 다음 장에 합류한다. 영상 V5: 실습 전에 한 번 크게(오른쪽 칸 누르기 또는 V 키), 실습 중에는 작은 칸에서 소리 없이 반복. 영상 파일이 없으면 칸에 강사 시험 실행의 결과 예시가 보임. 모두 실제 KOICA 보고서의 문제 — 딜리 2022 합계 행이 비율의 단순평균(ANC1 113.4% vs 재계산 108.9%), 철분제 열 = ANC4 열, 조력분만 = 가정+시설분만, 아이나로 조력분만율 기초선·종료선이 표마다 다름(48.10 vs 42.00, 75.90 vs 63.00), ANC1 111%. 판정은 "오류"보다 "설명 필요"부터. 가상 월별 실적(monthly_service_가상.csv)은 추가 과제에서만 사용하고, 가상임을 반드시 밝힐 것. 정답은 근거_DB_정답지.md.</aside>
+  <aside class="notes">직접 실행은 선택이다. 늦으면 화면에 적힌 대안으로 같은 근거를 확인하고 다음 장에 합류한다. 영상 V5: 실습 전에 한 번 크게(오른쪽 칸 누르기 또는 V 키), 실습 중에는 작은 칸에서 소리 없이 반복. 영상 파일이 없으면 칸에 강사 시험 실행의 결과 예시가 보임. 모두 실제 KOICA 보고서의 문제 — 딜리 2022 합계 행이 비율의 단순평균(ANC1 113.4% vs 재계산 108.9%), 철분제 열 = ANC4 열, 조력분만 = 가정+시설분만, 아이나로 조력분만율 기초선·종료선이 표마다 다름(48.10 vs 42.00, 75.90 vs 63.00), ANC1 111%. 판정은 "오류"보다 "설명 필요"부터. 가상 월별 실적(monthly_service_가상.csv)은 추가 과제에서만 사용하고, 가상임을 반드시 밝힐 것.</aside>
 </section>
 
 <!-- 25 -->
@@ -507,10 +507,10 @@
 <section class="slide" data-layout="data" aria-labelledby="t25" hidden>
   <h1 id="t25">검토 기준을 주면 AI가 무엇을 더 찾을까?</h1>
   <div class="content">
-    <svg class="dg" id="hits" viewBox="0 0 1152 290" role="img" aria-label="검증거리 10건 발견: '검증해줘'만 1회 5건, 2회 3건 / 스킬 + AGENTS.md 1회 7건, 2회 7건. 공식 데이터 조회 0회 대 매번, 점검 범위 표 수치만 대 7개 항목, 새 오류 없음 대 CRS 코드 라벨"><text class="ts" x="267" y="18" text-anchor="middle">#1</text><text class="ts" x="311" y="18" text-anchor="middle">#2</text><text class="ts" x="355" y="18" text-anchor="middle">#3</text><text class="ts" x="399" y="18" text-anchor="middle">#4</text><text class="ts" x="443" y="18" text-anchor="middle">#5</text><text class="ts" x="487" y="18" text-anchor="middle">#6</text><text class="ts" x="531" y="18" text-anchor="middle">#7</text><text class="ts" x="575" y="18" text-anchor="middle">A7</text><text class="ts" x="619" y="18" text-anchor="middle">A8</text><text class="ts" x="663" y="18" text-anchor="middle">A9</text><line class="grid" x1="0" y1="134" x2="1152" y2="134"/><text class="tb" x="0" y="79">‘검증해줘’만</text><text class="ts" x="214" y="57">1회</text><rect x="250" y="40" width="34" height="34" fill="#101d14"/><rect class="box-m" x="294" y="40" width="34" height="34"/><rect x="338" y="40" width="34" height="34" fill="#101d14"/><rect class="box-m" x="382" y="40" width="34" height="34"/><rect class="box-m" x="426" y="40" width="34" height="34"/><rect class="box-m" x="470" y="40" width="34" height="34"/><rect class="box-m" x="514" y="40" width="34" height="34"/><rect x="558" y="40" width="34" height="34" fill="#101d14"/><rect x="602" y="40" width="34" height="34" fill="#101d14"/><rect x="646" y="40" width="34" height="34" fill="#101d14"/><text class="tb" x="700" y="57">5건</text><text class="ts" x="214" y="101">2회</text><rect x="250" y="84" width="34" height="34" fill="#101d14"/><rect class="box-m" x="294" y="84" width="34" height="34"/><rect class="box-m" x="338" y="84" width="34" height="34"/><rect class="box-m" x="382" y="84" width="34" height="34"/><rect class="box-m" x="426" y="84" width="34" height="34"/><rect class="box-m" x="470" y="84" width="34" height="34"/><rect class="box-m" x="514" y="84" width="34" height="34"/><rect x="558" y="84" width="34" height="34" fill="#101d14"/><rect x="602" y="84" width="34" height="34" fill="#101d14"/><rect class="box-m" x="646" y="84" width="34" height="34"/><text class="tb" x="700" y="101">3건</text><g data-build="1"><text class="ts" x="214" y="167">1회</text><rect class="focus" x="250" y="150" width="34" height="34"/><rect class="focus" x="294" y="150" width="34" height="34"/><rect class="focus" x="338" y="150" width="34" height="34"/><rect class="box-m" x="382" y="150" width="34" height="34"/><rect class="box-m" x="426" y="150" width="34" height="34"/><rect class="box-m" x="470" y="150" width="34" height="34"/><rect class="focus" x="514" y="150" width="34" height="34"/><rect class="focus" x="558" y="150" width="34" height="34"/><rect class="focus" x="602" y="150" width="34" height="34"/><rect class="focus" x="646" y="150" width="34" height="34"/><text class="tb" x="700" y="167">7건</text></g><g data-build="1"><text class="ts" x="214" y="211">2회</text><rect class="focus" x="250" y="194" width="34" height="34"/><rect class="focus" x="294" y="194" width="34" height="34"/><rect class="focus" x="338" y="194" width="34" height="34"/><rect class="focus" x="382" y="194" width="34" height="34"/><rect class="box-m" x="426" y="194" width="34" height="34"/><rect class="box-m" x="470" y="194" width="34" height="34"/><rect class="focus" x="514" y="194" width="34" height="34"/><rect class="focus" x="558" y="194" width="34" height="34"/><rect class="focus" x="602" y="194" width="34" height="34"/><rect class="box-m" x="646" y="194" width="34" height="34"/><text class="tb" x="700" y="211">7건</text></g><text class="t" x="800" y="64">공식 데이터 조회 0회</text><text class="t" x="800" y="96">점검 범위: 표 수치만</text><g data-build="1"><text class="tb" x="0" y="189">스킬 + AGENTS.md</text><text class="t" x="800" y="160">공식 데이터 조회 매번</text><text class="t" x="800" y="190">점검 범위: 7개 항목</text><text class="t" x="800" y="220">새 오류: CRS 코드 라벨</text></g><rect x="0" y="262" width="16" height="16" fill="#101d14"/><text class="ts" x="24" y="271">발견</text><rect class="box-m" x="84" y="262" width="16" height="16"/><text class="ts" x="108" y="271">놓침</text><text class="ts" x="180" y="271">검증거리 10건: #1~#7 예비조사, A7~A9 사업 데이터</text></svg>
+    <svg class="dg" id="hits" viewBox="0 0 1152 290" role="img" aria-label="검증 대상 10건 중 발견: '검증해줘'만 1회 5건, 2회 3건 / 스킬 + AGENTS.md 1회 7건, 2회 7건. 공식 데이터 조회 0회 대 매번, 점검 범위 표 수치만 대 7개 항목, 새 오류 없음 대 CRS 코드 라벨"><text class="ts" x="267" y="18" text-anchor="middle">#1</text><text class="ts" x="311" y="18" text-anchor="middle">#2</text><text class="ts" x="355" y="18" text-anchor="middle">#3</text><text class="ts" x="399" y="18" text-anchor="middle">#4</text><text class="ts" x="443" y="18" text-anchor="middle">#5</text><text class="ts" x="487" y="18" text-anchor="middle">#6</text><text class="ts" x="531" y="18" text-anchor="middle">#7</text><text class="ts" x="575" y="18" text-anchor="middle">A7</text><text class="ts" x="619" y="18" text-anchor="middle">A8</text><text class="ts" x="663" y="18" text-anchor="middle">A9</text><line class="grid" x1="0" y1="134" x2="1152" y2="134"/><text class="tb" x="0" y="79">‘검증해줘’만</text><text class="ts" x="214" y="57">1회</text><rect x="250" y="40" width="34" height="34" fill="#101d14"/><rect class="box-m" x="294" y="40" width="34" height="34"/><rect x="338" y="40" width="34" height="34" fill="#101d14"/><rect class="box-m" x="382" y="40" width="34" height="34"/><rect class="box-m" x="426" y="40" width="34" height="34"/><rect class="box-m" x="470" y="40" width="34" height="34"/><rect class="box-m" x="514" y="40" width="34" height="34"/><rect x="558" y="40" width="34" height="34" fill="#101d14"/><rect x="602" y="40" width="34" height="34" fill="#101d14"/><rect x="646" y="40" width="34" height="34" fill="#101d14"/><text class="tb" x="700" y="57">5건</text><text class="ts" x="214" y="101">2회</text><rect x="250" y="84" width="34" height="34" fill="#101d14"/><rect class="box-m" x="294" y="84" width="34" height="34"/><rect class="box-m" x="338" y="84" width="34" height="34"/><rect class="box-m" x="382" y="84" width="34" height="34"/><rect class="box-m" x="426" y="84" width="34" height="34"/><rect class="box-m" x="470" y="84" width="34" height="34"/><rect class="box-m" x="514" y="84" width="34" height="34"/><rect x="558" y="84" width="34" height="34" fill="#101d14"/><rect x="602" y="84" width="34" height="34" fill="#101d14"/><rect class="box-m" x="646" y="84" width="34" height="34"/><text class="tb" x="700" y="101">3건</text><g data-build="1"><text class="ts" x="214" y="167">1회</text><rect class="focus" x="250" y="150" width="34" height="34"/><rect class="focus" x="294" y="150" width="34" height="34"/><rect class="focus" x="338" y="150" width="34" height="34"/><rect class="box-m" x="382" y="150" width="34" height="34"/><rect class="box-m" x="426" y="150" width="34" height="34"/><rect class="box-m" x="470" y="150" width="34" height="34"/><rect class="focus" x="514" y="150" width="34" height="34"/><rect class="focus" x="558" y="150" width="34" height="34"/><rect class="focus" x="602" y="150" width="34" height="34"/><rect class="focus" x="646" y="150" width="34" height="34"/><text class="tb" x="700" y="167">7건</text></g><g data-build="1"><text class="ts" x="214" y="211">2회</text><rect class="focus" x="250" y="194" width="34" height="34"/><rect class="focus" x="294" y="194" width="34" height="34"/><rect class="focus" x="338" y="194" width="34" height="34"/><rect class="focus" x="382" y="194" width="34" height="34"/><rect class="box-m" x="426" y="194" width="34" height="34"/><rect class="box-m" x="470" y="194" width="34" height="34"/><rect class="focus" x="514" y="194" width="34" height="34"/><rect class="focus" x="558" y="194" width="34" height="34"/><rect class="focus" x="602" y="194" width="34" height="34"/><rect class="box-m" x="646" y="194" width="34" height="34"/><text class="tb" x="700" y="211">7건</text></g><text class="t" x="800" y="64">공식 데이터 조회 0회</text><text class="t" x="800" y="96">점검 범위: 표 수치만</text><g data-build="1"><text class="tb" x="0" y="189">스킬 + AGENTS.md</text><text class="t" x="800" y="160">공식 데이터 조회 매번</text><text class="t" x="800" y="190">점검 범위: 7개 항목</text><text class="t" x="800" y="220">새 오류: CRS 코드 라벨</text></g><rect x="0" y="262" width="16" height="16" fill="#101d14"/><text class="ts" x="24" y="271">발견</text><rect class="box-m" x="84" y="262" width="16" height="16"/><text class="ts" x="108" y="271">놓침</text><text class="ts" x="180" y="271">검증 대상 10건: 예비조사 #1~#7 · 사업 데이터 A7~A9</text></svg>
     <p class="bottom-note" data-build="1">조회 도구로 근거를 찾고, 스킬에 적어 둔 기준으로 점검 범위를 정함</p>
   </div>
-  <footer><span>Claude Code 실험, 2026-11-08, 조건별 2회 · 근거_스킬유무_실험.md</span><span class="right"><span class="pg"></span></span></footer>
+  <footer><span>Claude Code 실험, 2026-11-08, 조건별 2회</span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">이제 수강생은 표의 열과 WHO 추정판을 직접 대조해 보았다. 이 시점에 도구(근거 조회)와 스킬(검토 기준)의 차이를 이름 붙인다. Claude Code 조건별 두 번의 실험에서 스킬·폴더 안내가 있을 때에는 10건 중 각 7건, 없을 때에는 5건·3건을 찾았다. 실험에서는 스킬과 AGENTS.md를 함께 제공했다. 여러 에이전트의 역할을 나누는 방식과 단일 에이전트에 도구와 기준을 제공하는 방식의 비교는 강사용 심화 읽기다. Anthropic, When to fold subagents into your main agent loop (2026-10-22).</aside>
 </section>
 
@@ -525,11 +525,11 @@
     </div>
     <figure class="demo" data-video="V7">
       <div class="demo-box"><video muted loop playsinline preload="none"></video><button class="play demo-play" type="button" data-video="V7">V7 크게</button><div class="demo-still"><p class="demo-head">AI의 1차 지적 예시</p><table class="demo-table"><thead><tr><th>지적 (쪽)</th><th>판정</th><th>심각도</th></tr></thead><tbody><tr><td>원화 환산 1,448백만원 (p.6)</td><td>불일치</td><td>높음</td></tr><tr><td>철분 = ANC4 (p.49)</td><td>설명 필요</td><td>중간</td></tr><tr><td>신남방·CPS 서술 충돌 (p.9·22·24)</td><td>불일치</td><td>중간</td></tr></tbody></table></div></div>
-      <figcaption><span class="cap-still">강사 예시 · Claude Code B1의 1차 지적</span><span class="cap-video">V7 · AI의 1차 지적</span></figcaption>
+      <figcaption><span class="cap-still">강사 예시 · Claude Code 별도 실행의 1차 지적</span><span class="cap-video">V7 · AI의 1차 지적</span></figcaption>
     </figure>
   </div>
   <footer><span>강사 대조 · 신남방정책은 9·24쪽 표기 충돌 / CPS는 9·22쪽 적용 시점 차이</span><span class="right"><a class="case-back" data-case-slide href="#33">종합안 33장</a><span class="pg"></span></span></footer>
-  <aside class="notes">시작할 때 개인 실습자료 사본을 AI 앱으로 연다. 같은 사본으로 28~29장을 진행한다. 1차 결과는 대화에 남기고 AI가 검증한 결과와 검증 방법의 문제를 구분한다. V7은 스킬을 적용한 Codex 전체 검증이다. 신남방·CPS를 ‘충돌’로 묶은 행은 별도 B1 실행에서 나온 강사 예시다. 강사가 PDF 9·22·24쪽을 대조해 신남방은 관련 여부 X와 추진 서술이 충돌하고, CPS는 수립 대상 여부와 과거 전략 부합성이 다른 주장임을 보여준다. 33장에는 이 강사 판정이 실려 있다. 29장의 스킬 경로는 V8에서 재현된 기자재 권고 사례로 일반화한다.</aside>
+  <aside class="notes">시작할 때 개인 실습자료 사본을 AI 앱으로 연다. 같은 사본으로 28~29장을 진행한다. 1차 결과는 대화에 남기고 AI가 검증한 결과와 검증 방법의 문제를 구분한다. V7은 스킬을 적용한 Codex 전체 검증이다. 신남방·CPS를 ‘충돌’로 묶은 행은 별도 Claude Code 실행에서 나온 강사 예시다. 강사가 PDF 9·22·24쪽을 대조해 신남방은 관련 여부 X와 추진 서술이 충돌하고, CPS는 수립 대상 여부와 과거 전략 부합성이 다른 주장임을 보여준다. 33장에는 이 강사 판정이 실려 있다. 29장의 스킬 경로는 V8에서 재현된 기자재 권고 사례로 일반화한다.</aside>
 </section>
 
 <!-- 29 -->
@@ -560,7 +560,7 @@
     <p class="practice-outcome"><b>내 실습</b> 선택한 경로에서 내가 바꾼 파일과 재실행 결과 확인</p>
   </div>
   <footer><span>강사 리허설 · 2026.11.10 · Codex GPT-6 Astra medium · 경로별 1회</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">먼저 두 경로의 실측 전후를 읽는다. 스킬은 11월 10일 새 대화 재검증에서 기자재 권고별 근거를 분리했다(딜리 58쪽, 아이나로 35·38쪽). 이는 31장 V8과 별도 실행이다. 도구는 원자료의 보고율 113.4%, 합산율 108.87%를 수정 전부터 올바르게 계산했다. 달라진 점은 한 기관 분모가 공란 또는 0일 때의 처리와 회귀검산이다. 가상 두 기관 1/2와 9/10에서 10/12는 83.33%, 단순평균은 70%다. 실제 테스트는 단순평균 또는 합계 행 중복 집계 결함을 넣으면 실패했다. 비교 뒤 화면 위에서 경로와 단계를 선택해 해당 요청문을 복사한다. 실습자료 사본을 개인 폴더에 두고 진행한다. 선택 기준은 1차 검증이 놓친 이유다. A는 기자재 교훈을 한 판정에 묶었던 실제 사례다. AI에게 개별 사업의 답 대신 반복 적용할 검증 규칙을 스킬 파일에 추가시키고 변경 전후 차이를 확인한다. 새 대화에서 28장의 동일 요청을 보내 현지업체 선정과 상주 교육의 출처를 각각 판정하는지 대조한다. B는 24장 코드를 개선하는 경로다. 파일이 없으면 수강생 ZIP의 실습_시작코드/consistency.py를 개인 사본의 checks/에 넣어 먼저 실행한다. 분모가 다른 두 기관의 반례를 AI에게 주고 점검 도구를 개선시킨다. 같은 관측자료로 다시 실행해 보고율 113.4%, 합산율 108.9% 및 반례의 합산율 83.3%를 확인한다. 누락 원인에 따라 한 경로를 선택하면 된다. 11월 10일 스킬 경로 리허설에서 1차 검증 4분 49초, 규칙 편집 44초, 재검증 6분 3초였다. 5분은 개선 요청과 변경 확인을 위한 시간이다. 전체 보고서 재실행이 오래 걸리면 30~31장 시연 중 계속한다. 파일 수정이 어려우면 강사 V8에서 실제 스킬 변경과 동일 입력 재검증 결과를 비교한다. V8에서 바뀐 추적 파일은 SKILL.md 한 개다. B의 코드 수정은 별도의 실습으로 시연 영상의 실측 결과에 포함하지 않는다.</aside>
+  <aside class="notes">먼저 두 경로의 실측 전후를 읽는다. 스킬은 11월 10일 새 대화 재검증에서 기자재 권고별 근거를 분리했다(딜리 58쪽, 아이나로 35·38쪽). 이는 31장 V8과 별도 실행이다. 도구는 원자료의 보고율 113.4%, 합산율 108.87%를 수정 전부터 올바르게 계산했다. 달라진 점은 한 기관 분모가 공란 또는 0일 때의 처리와 회귀검산이다. 가상 두 기관 1/2와 9/10에서 10/12는 83.33%, 단순평균은 70%다. 실제 테스트는 단순평균 또는 합계 행 중복 집계 결함을 넣으면 실패했다. 비교 뒤 화면 위에서 경로와 단계를 선택해 해당 요청문을 복사한다. 실습자료 사본을 개인 폴더에 두고 진행한다. 선택 기준은 1차 검증이 놓친 이유다. 스킬 경로는 기자재 교훈을 한 판정에 묶었던 실제 사례다. AI에게 개별 사업의 답 대신 반복 적용할 검증 규칙을 스킬 파일에 추가시키고 변경 전후 차이를 확인한다. 새 대화에서 28장의 동일 요청을 보내 현지업체 선정과 상주 교육의 출처를 각각 판정하는지 대조한다. 도구 경로는 24장 코드를 개선한다. 파일이 없으면 수강생 ZIP의 실습_시작코드/consistency.py를 개인 사본의 checks/에 넣어 먼저 실행한다. 분모가 다른 두 기관의 반례를 AI에게 주고 점검 도구를 개선시킨다. 같은 관측자료로 다시 실행해 보고율 113.4%, 합산율 108.9% 및 반례의 합산율 83.3%를 확인한다. 누락 원인에 따라 한 경로를 선택하면 된다. 11월 10일 스킬 경로 리허설에서 1차 검증 4분 49초, 규칙 편집 44초, 재검증 6분 3초였다. 5분은 개선 요청과 변경 확인을 위한 시간이다. 전체 보고서 재실행이 오래 걸리면 30~31장 시연 중 계속한다. 파일 수정이 어려우면 강사 V8에서 실제 스킬 변경과 동일 입력 재검증 결과를 비교한다. V8에서 바뀐 추적 파일은 SKILL.md 한 개다. 도구 경로의 코드 수정은 별도의 실습으로 시연 영상의 실측 결과에 포함하지 않는다.</aside>
 </section>
 
 <!-- 30 -->
@@ -666,8 +666,8 @@
     </div>
     <p class="bottom-note">PDF에서 글자색과 쪽수 추출 → 원본 화면 대조 → 표지 날짜와 본문 글자색을 검정으로 통일</p>
   </div>
-  <footer><span>딜리 예비조사 원문 발췌 · 빨간 본문 인쇄 26·28·30·31쪽 (PDF 24·26·28·29쪽)</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">종합 감수 결과를 정리한 뒤 시간이 있을 때만 보여주고 질의응답으로 넘어간다. 같은 문구를 텍스트로 복사하면 어떤 단어가 빨간색이었는지 알기 어렵다. PDF 텍스트층에서 색상값·문구·페이지를 추출하면 표지 날짜는 #0000FF, 본문의 ‘파트너십’은 #FF0000으로 확인된다. 88쪽에서 순수 빨강은 23개 면, 파랑은 3개 면이며 PDF 48쪽에 두 색이 함께 있다. 이 수는 검출 면수다. 사용자가 지정한 검정 통일 기준은 표지 날짜와 본문에 적용한다. 그래프 범례·공개용 삭제 표식 등은 용도를 확인한다. 이미지로 삽입한 글자는 텍스트층 검출에서 빠지므로 해당 쪽을 렌더링해 본다. 편집본에서 수정한 뒤 재출력 PDF로 확인한다.</aside>
+  <footer><span>딜리 예비조사 원문 발췌 · 빨간 본문 예: 인쇄 26·28·30·31쪽 (PDF 24·26·28·29쪽)</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">종합 감수 결과를 정리한 뒤 시간이 있을 때만 보여주고 질의응답으로 넘어간다. 같은 문구를 텍스트로 복사하면 어떤 단어가 빨간색이었는지 알기 어렵다. PDF 텍스트층에서 색상값·문구·페이지를 추출하면 표지 날짜는 #0000FF, 본문의 ‘파트너십’은 #FF0000으로 확인된다. 88쪽에서 순수 빨강은 23개 면, 파랑은 3개 면이며 PDF 48쪽에 두 색이 함께 있다. 이 수는 검출 면수다. 검정 통일이라는 편집 기준은 표지 날짜와 본문에 적용한다. 그래프 범례·공개용 삭제 표식 등은 용도를 확인한다. 이미지로 삽입한 글자는 텍스트층 검출에서 빠지므로 해당 쪽을 렌더링해 본다. 편집본에서 수정한 뒤 재출력 PDF로 확인한다.</aside>
 </section>
 
 <!-- 35 -->
