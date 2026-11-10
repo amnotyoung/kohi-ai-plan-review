@@ -30,8 +30,8 @@
   <h1 id="t2">사업계획서 검증 흐름</h1>
   <div class="content">
     <ol class="process">
-      <li><h2>원문 전처리</h2><p>15:11<br>문서·표 구조 확인</p></li>
-      <li><h2>검증 근거 선택</h2><p>15:17<br>정량 자료·정성 근거</p></li>
+      <li><h2>원문 전처리</h2><p>15:05<br>문서·표 구조 확인</p></li>
+      <li><h2>검증 근거 선택</h2><p>15:11<br>정량 자료·정성 근거</p></li>
       <li><h2>비교 대상 선택</h2><p>16:10<br>종적·횡적 대조</p></li>
       <li><h2>종합 감수</h2><p>16:26<br>AI 지적 재검토·조치 결정</p></li>
     </ol>
@@ -54,64 +54,17 @@
     </div>
   </div>
   <footer><span>KOICA 딜리 예비조사 PDF 6~7쪽 · 2023.1 현지조사 · 2023.2 보고서 작성 · 2024 발간 · <a href="https://lib.koica.go.kr/search/detail/CATTOT000000045598">보고서 원문</a></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">수강생에게 이 사업계획의 감수를 맡았다고 가정해 달라고 한다. 딜리의 여성과 아동에게 제공할 서비스의 접근성과 질을 높이기 위해 시설 건립과 장비, 인력 교육을 한 사업에 묶었다. 예산과 성과지표에 근거가 있는지, 국가 전략과 선행·유사사업에 비추어 계획을 보완할 곳은 어디인지가 검토 의뢰의 범위다. 먼저 실습 환경을 연결하고 문서 전처리를 확인한다. 10장에서 두 기준을 배운 뒤 11장에서 이 사업의 검토 질문과 대조 근거를 정한다.</aside>
+  <aside class="notes">수강생에게 이 사업계획의 감수를 맡았다고 가정해 달라고 한다. 딜리의 여성과 아동에게 제공할 서비스의 접근성과 질을 높이기 위해 시설 건립과 장비, 인력 교육을 한 사업에 묶었다. 예산과 성과지표에 근거가 있는지, 국가 전략과 선행·유사사업에 비추어 계획을 보완할 곳은 어디인지가 검토 의뢰의 범위다. 먼저 문서 전처리를 확인한다. 8장에서 두 기준을 배운 뒤 9장에서 이 사업의 검토 질문과 대조 근거를 정한다.</aside>
 </section>
 
-<!-- 4 -->
-<section class="slide" data-layout="exercise" aria-labelledby="t5" hidden>
-  <h1 id="t5">실습 0 · ODA Intelligence 플러그인 설치</h1>
-  <div class="content">
-    <ol class="steps install-steps">
-      <li>평소 쓰는 AI 앱에서 새 대화 열기</li>
-      <li>설치 요청문 복사 후 대화창에 전송
-        <div class="install-prompt"><p id="install-text" data-prompt-text="install">https://github.com/amnotyoung/oda-intelligence-plugin 이거 쓸래</p><button type="button" id="copy-install" data-copy-prompt="install-text" aria-describedby="install-text">문장 복사</button></div>
-      </li>
-      <li>AI 앱의 안내에 따라 설치</li>
-    </ol>
-    <p class="completion"><span>완료 결과</span>AI 앱에서 ODA Intelligence 설치 확인</p>
-    <span id="copy-status" class="prompt-status" role="status"></span>
-  </div>
-  <footer><span>설치 지연 시 5장 강사 화면으로 합류</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">새 대화창에서 설치 요청을 보내고 플러그인 목록에서 ODA Intelligence의 설치 상태를 확인한다. 이어지는 5장에서는 강사가 게이트웨이와 자료원의 관계를 짚는다. 실제 통계 조회는 14장에서 시작한다.</aside>
-</section>
-
-<!-- 5 -->
-<section class="slide" data-layout="concept" aria-labelledby="plugin-architecture" hidden>
-  <h1 id="plugin-architecture">ODA Intelligence로 연결하는 공식 자료원</h1>
-  <div class="content">
-    <p class="lookup-question">지표에 맞는 공식 API 선택과 조회</p>
-    <figure class="lookup-diagram" aria-label="AI 앱이 MCP를 통해 게이트웨이에 국가 코드 TL을 보낸다. 게이트웨이는 질문에 맞는 공식 자료원을 조회하고 결과와 출처를 앱에 반환한다.">
-      <div class="lookup-node"><svg viewBox="0 0 150 90" aria-hidden="true">
-  <rect class="device-surface" x="17" y="8" width="113" height="68" rx="6"/><rect x="25" y="16" width="97" height="52" rx="2"/>
-  <path class="device-highlight" d="M39 29h52v20H58l-9 8v-8H39z"/><path d="M49 38h30"/>
-  <path class="device-surface" d="M17 76h113l12 7H6z"/></svg><div><h2>내 AI 앱과 플러그인</h2><p>조회 도구 선택<br>국가·지표 전달</p></div></div>
-      <div class="lookup-link"><span>MCP 호출</span><svg viewBox="0 0 110 36" aria-hidden="true"><path d="M3 10h102m-8-7 9 7-9 7"/><path class="answer-arrow" d="M107 26H5m8-7-9 7 9 7"/></svg></div>
-      <div class="lookup-node"><svg viewBox="0 0 150 90" aria-hidden="true">
-  <rect class="device-surface" x="28" y="7" width="94" height="74" rx="6"/>
-  <rect class="device-highlight" x="36" y="16" width="78" height="21" rx="3"/><path d="M46 26h29"/>
-  <rect x="36" y="43" width="78" height="21" rx="3"/><path d="M46 53h29"/>
-  <circle class="device-dot" cx="104" cy="26" r="2.5"/><circle class="device-dot" cx="104" cy="53" r="2.5"/>
-  <path d="M38 72h74"/></svg><div><h2>ODA Intelligence 서버</h2><p>공식 자료 또는 저장된 값 조회<br>값·연도·출처 반환</p></div></div>
-      <div class="lookup-link"><span>공식 API</span><svg viewBox="0 0 110 36" aria-hidden="true"><path d="M3 10h102m-8-7 9 7-9 7"/><path class="answer-arrow" d="M107 26H5m8-7-9 7 9 7"/></svg></div>
-      <div class="lookup-node"><svg viewBox="0 0 150 90" aria-hidden="true">
-  <path class="device-surface" d="M32 21c0-8 19-13 43-13s43 5 43 13v47c0 8-19 14-43 14s-43-6-43-14z"/>
-  <ellipse class="device-highlight" cx="75" cy="21" rx="43" ry="13"/>
-  <path d="M32 39c0 8 19 14 43 14s43-6 43-14M32 57c0 8 19 14 43 14s43-6 43-14"/></svg><div><h2>공식 자료원</h2><p>WHO GHO · 보건 통계<br>World Bank · 개발 지표<br>OECD · 원조 통계</p></div></div>
-    </figure>
-    <div class="lookup-result"><p><b>조회 결과</b> 값과 함께 자료원·단위·기준연도 확인</p></div>
-  </div>
-  <footer><span>MCP는 AI의 외부 도구 호출 규약</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">강사가 구조를 보여준다. 이 강의에서 플러그인은 여러 공식 API의 정량 자료를 AI에서 이용하는 통로다. WHO GHO는 보건, World Bank는 개발 지표, OECD는 원조 통계를 제공한다. 조회 경로에 따라 제공되는 지표와 연도 범위가 다르고 캐시를 쓸 수 있다. 실습 1에서 WHO, 실습 2에서 World Bank의 사망률까지 연결한다.</aside>
-</section>
-
-<!-- 6 간지 1 -->
+<!-- 4 간지 1 -->
 <section class="slide" data-layout="section" aria-labelledby="s1" hidden>
   <div class="content"><h1 id="s1" class="section-title"><span class="section-no">1</span>전처리</h1><p class="section-sub">파싱 (kordoc)</p></div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes"></aside>
 </section>
 
-<!-- 7 -->
+<!-- 5 -->
 <section class="slide" data-layout="compare" aria-labelledby="t6" hidden>
   <h1 id="t6">표의 열 순서와 AI의 판정</h1>
   <div class="content">
@@ -133,7 +86,7 @@
   <aside class="notes">V1은 두 Codex 데스크톱 시연 대화에 같은 질문이 도착한 화면으로 시작한다. 검증 문장은 수강생에게 제시한 예문이며, 표 26이 직접 근거다. 동일한 PDF 49쪽 전체를 일반 pdftotext 기본 모드와 배포된 kordoc 파싱본에서 각각 가져왔다. 일반 추출에서는 머리글 PNC1, 철분강장제 처방산모수, PNC2 순서로 읽히지만 원문에서는 PNC1, PNC2, 철분강장제 처방산모수다. 합계 행의 숫자 순서는 유지됐다. 같은 질문, 같은 Terra 모델과 추론 강도 low로 독립 대화 3회씩 실행했고 모두 외부 도구 호출은 0회다. 영상은 같은 조건으로 한 차례씩 추가 시연한 실제 대화창 녹화다. 일반 텍스트 대화는 불일치로 판정하면서 열 배치가 흐트러졌을 가능성을 덧붙였고, kordoc 대화는 일치로 판정했다. 16초부터 두 대화가 받은 입력 파일을 나란히 본다. 일반 텍스트 181~184행에서는 철분 처방 다음에 PNC2가 나오고, kordoc HTML 머리글은 PNC2 다음에 철분 처방이 나온다. 24초부터 일반 텍스트 336~342행과 HTML 총합 셀을 비교하면 숫자의 순서는 같다. 32초부터 원문 표 26의 PNC2와 철분 처방 총합을 확인한다. 원문 표의 No. 칸을 직접 가리키고, 한 표에서 관찰한 결과임을 밝힌다.</aside>
 </section>
 
-<!-- 8 -->
+<!-- 6 -->
 <section class="slide" data-layout="concept" aria-labelledby="t7" hidden>
   <h1 id="t7">HWP도 AI가 직접 파싱</h1>
   <div class="content">
@@ -167,14 +120,14 @@
   <aside class="notes">사람이 파싱해서 결과를 넘기는 것이 아니라, AI가 쓸 수 있는 파싱 도구를 연결해 둠. 클릭 1: AI가 필요한 문서·쪽을 골라 kordoc에 요청하고, kordoc이 문서를 읽음. 클릭 2: 표 구조가 보존된 텍스트를 돌려받음. 작업 환경에 파일을 그대로 올리면 서비스별 내부 파서가 처리하고, 특히 HWP는 읽지 못하거나 표가 풀리는 경우가 많음(당일 전 실제 비교 필요). 실습 폴더에는 시간을 아끼려고 kordoc 파싱본을 함께 넣어 두었지만, 실무에서 새 문서는 AI가 kordoc으로 직접 파싱.</aside>
 </section>
 
-<!-- 9 간지 2 -->
+<!-- 7 간지 2 -->
 <section class="slide" data-layout="section" aria-labelledby="s2" hidden>
   <div class="content"><h1 id="s2" class="section-title"><span class="section-no">2</span>기준 ① 무엇으로 검증하나</h1><p class="section-sub">정량 — 공신력 데이터 API · 정성 — 가이드라인과 LLM 위키</p></div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes"></aside>
 </section>
 
-<!-- 10 -->
+<!-- 8 -->
 <section class="slide" data-layout="table" aria-labelledby="t10" hidden>
   <h1 id="t10">검증의 두 기준</h1>
   <div class="content">
@@ -196,7 +149,7 @@
   <aside class="notes">기준 ①은 근거의 종류, 기준 ②는 비교 대상. 같은 도구가 두 기준에 다 쓰일 수 있음(위키는 정성에도 종적에도). 기존 기준과의 대응: 정량(공신력 데이터 대조) ↔ WHO 데이터 품질 점검 차원 3 외부 비교. 정성(가이드라인 정합성) ↔ OECD DAC 적절성, 내부 정합성 중 '기관이 따르는 규범·기준'. 종적 ↔ DAC 내부 정합성(같은 기관의 다른 개입), WHO 차원 2 내적 일관성(시점 간·지표 간). 횡적 ↔ DAC 외부 정합성(같은 맥락 다른 행위자, 중복 회피). 다음 장에서 이 두 기준을 딜리 사업계획에 적용한다. 위키 실습을 마치면 기준 ②로 넘어간다. 강사가 실무용으로 묶은 틀이며 표준으로 확립된 분류는 아님.</aside>
 </section>
 
-<!-- 11 -->
+<!-- 9 -->
 <section class="slide" data-layout="table" aria-labelledby="t9" hidden>
   <h1 id="t9">딜리 사업계획의 검증 설계</h1>
   <div class="content review-design">
@@ -217,7 +170,7 @@
   <aside class="notes">정량·정성은 어떤 근거를 쓸지, 종적·횡적은 무엇과 비교할지를 묻는 서로 다른 기준이다. 예산과 성과, 정책, 다른 사업과의 관계에서 판단에 영향을 주는 주장을 먼저 고른다. 검토 질문에 맞춰 API, 위키, DB, 브라우저를 쓰고 원문에서 판단한다. 클릭하면 검산 근거와 수정 요청을 한 행에 기록한 예가 나타난다. 다른 항목도 같은 방식으로 기록해 33장에서 사업계획의 종합 감수표로 묶는다.</aside>
 </section>
 
-<!-- 12 -->
+<!-- 10 -->
 <section class="slide" data-layout="concept" aria-labelledby="t11" hidden>
   <h1 id="t11">공신력 데이터는 이미 API로 공개</h1>
   <div class="content">
@@ -240,7 +193,7 @@
   <aside class="notes">국제개발협력 분야는 World Bank·OECD·WHO 등이 이미 다양한 API를 공개하고 있음. LLM에 이 API를 도구로 연결하면 보고서의 수치를 공신력 있는 데이터와 바로 대조할 수 있어 정량 검증이 강력해짐. 강의 때는 시간 절약을 위해 여러 API를 하나로 묶은 ODA Intelligence를 쓰지만 장기 제공 서비스가 아님. 바람직한 것은 수강생 각자가 원 API를 이용해 자기 도구를 개발하는 것(실습 요청문의 심화 참고). 플러그인 저장소는 만드는 방법의 예시. 플러그인의 연결 설정이 원격 MCP 서버를 가리킨다. 다음 실습에서는 WHO와 World Bank의 공식 지표를 차례로 사용한다. 여기서는 자료원마다 어떤 통계와 사업기록을 제공하는지 비교한다.</aside>
 </section>
 
-<!-- 13 -->
+<!-- 11 -->
 <section class="slide" data-layout="compare" aria-labelledby="lookup-replay" hidden>
   <h1 id="lookup-replay">같은 통계를 다시 조회하는 조건</h1>
   <div class="content">
@@ -274,6 +227,53 @@
   <aside class="notes">모의 실행을 누르면 왼쪽에서 선택된 자료가 바뀐다. 오른쪽은 2026년 11월 7일 조회한 WHO GHO의 2023년 값을 예시로 고정했다. 실제 조회에서 통계가 개정되면 같은 연도의 값도 바뀔 수 있다. 16장의 WHO 사례에서 기준연도와 추정판을 확인한다.</aside>
 </section>
 
+<!-- 12 -->
+<section class="slide" data-layout="exercise" aria-labelledby="t5" hidden>
+  <h1 id="t5">실습 0 · ODA Intelligence 플러그인 설치</h1>
+  <div class="content">
+    <ol class="steps install-steps">
+      <li>평소 쓰는 AI 앱에서 새 대화 열기</li>
+      <li>설치 요청문 복사 후 대화창에 전송
+        <div class="install-prompt"><p id="install-text" data-prompt-text="install">https://github.com/amnotyoung/oda-intelligence-plugin 이거 쓸래</p><button type="button" id="copy-install" data-copy-prompt="install-text" aria-describedby="install-text">문장 복사</button></div>
+      </li>
+      <li>AI 앱의 안내에 따라 설치</li>
+    </ol>
+    <p class="completion"><span>완료 결과</span>AI 앱에서 ODA Intelligence 설치 확인</p>
+    <span id="copy-status" class="prompt-status" role="status"></span>
+  </div>
+  <footer><span>설치 지연 시 13장 강사 화면으로 합류</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">새 대화창에서 설치 요청을 보내고 플러그인 목록에서 ODA Intelligence의 설치 상태를 확인한다. 이어지는 13장에서는 강사가 게이트웨이와 자료원의 관계를 짚는다. 실제 통계 조회는 14장에서 시작한다.</aside>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-layout="concept" aria-labelledby="plugin-architecture" hidden>
+  <h1 id="plugin-architecture">ODA Intelligence로 연결하는 공식 자료원</h1>
+  <div class="content">
+    <p class="lookup-question">지표에 맞는 공식 API 선택과 조회</p>
+    <figure class="lookup-diagram" aria-label="AI 앱이 MCP를 통해 게이트웨이에 국가 코드 TL을 보낸다. 게이트웨이는 질문에 맞는 공식 자료원을 조회하고 결과와 출처를 앱에 반환한다.">
+      <div class="lookup-node"><svg viewBox="0 0 150 90" aria-hidden="true">
+  <rect class="device-surface" x="17" y="8" width="113" height="68" rx="6"/><rect x="25" y="16" width="97" height="52" rx="2"/>
+  <path class="device-highlight" d="M39 29h52v20H58l-9 8v-8H39z"/><path d="M49 38h30"/>
+  <path class="device-surface" d="M17 76h113l12 7H6z"/></svg><div><h2>내 AI 앱과 플러그인</h2><p>조회 도구 선택<br>국가·지표 전달</p></div></div>
+      <div class="lookup-link"><span>MCP 호출</span><svg viewBox="0 0 110 36" aria-hidden="true"><path d="M3 10h102m-8-7 9 7-9 7"/><path class="answer-arrow" d="M107 26H5m8-7-9 7 9 7"/></svg></div>
+      <div class="lookup-node"><svg viewBox="0 0 150 90" aria-hidden="true">
+  <rect class="device-surface" x="28" y="7" width="94" height="74" rx="6"/>
+  <rect class="device-highlight" x="36" y="16" width="78" height="21" rx="3"/><path d="M46 26h29"/>
+  <rect x="36" y="43" width="78" height="21" rx="3"/><path d="M46 53h29"/>
+  <circle class="device-dot" cx="104" cy="26" r="2.5"/><circle class="device-dot" cx="104" cy="53" r="2.5"/>
+  <path d="M38 72h74"/></svg><div><h2>ODA Intelligence 서버</h2><p>공식 자료 또는 저장된 값 조회<br>값·연도·출처 반환</p></div></div>
+      <div class="lookup-link"><span>공식 API</span><svg viewBox="0 0 110 36" aria-hidden="true"><path d="M3 10h102m-8-7 9 7-9 7"/><path class="answer-arrow" d="M107 26H5m8-7-9 7 9 7"/></svg></div>
+      <div class="lookup-node"><svg viewBox="0 0 150 90" aria-hidden="true">
+  <path class="device-surface" d="M32 21c0-8 19-13 43-13s43 5 43 13v47c0 8-19 14-43 14s-43-6-43-14z"/>
+  <ellipse class="device-highlight" cx="75" cy="21" rx="43" ry="13"/>
+  <path d="M32 39c0 8 19 14 43 14s43-6 43-14M32 57c0 8 19 14 43 14s43-6 43-14"/></svg><div><h2>공식 자료원</h2><p>WHO GHO · 보건 통계<br>World Bank · 개발 지표<br>OECD · 원조 통계</p></div></div>
+    </figure>
+    <div class="lookup-result"><p><b>조회 결과</b> 값과 함께 자료원·단위·기준연도 확인</p></div>
+  </div>
+  <footer><span>MCP는 AI의 외부 도구 호출 규약</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">강사가 구조를 보여준다. 이 강의에서 플러그인은 여러 공식 API의 정량 자료를 AI에서 이용하는 통로다. WHO GHO는 보건, World Bank는 개발 지표, OECD는 원조 통계를 제공한다. 조회 경로에 따라 제공되는 지표와 연도 범위가 다르고 캐시를 쓸 수 있다. 실습 1에서 WHO, 실습 2에서 World Bank의 사망률까지 연결한다.</aside>
+</section>
+
 <!-- 14 -->
 <section class="slide" data-layout="exercise" aria-labelledby="lookup-exercise" hidden>
   <h1 id="lookup-exercise">실습 1 · WHO 공식값 한 행 읽기</h1>
@@ -285,8 +285,8 @@
     </div>
     <div class="api-example"><h2>강사 조회 예시</h2><p>보고서　2017년 <b>142</b><br>WHO GHO　2023년 <b>192</b> (125~288)</p><p>출생아 10만 명당 모성사망<br>기준연도가 달라 직접 판정 보류</p></div>
   </div>
-  <footer><span>WHO GHO · 2026.11.10 조회 · V2는 기존 도구 유무 비교 녹화</span><span class="right"><button class="play" type="button" data-video="V2">V2 참고 영상</button><span class="pg"></span></span></footer>
-  <aside class="notes">웹검색·도구 전환 반복은 V2 참고 영상에 둔다. 수강생은 공식 API를 한 번 호출하고 도구명과 자료원, 단위, 연도를 읽는다. WHO 값 192가 과거 보고서의 142를 반박하는지 질문하고 15~16장의 당시판 대조로 연결한다.</aside>
+  <footer><span>WHO GHO · 2026.11.10 조회 · V2 · WHO GHO 실제 조회 · 35초</span><span class="right"><button class="play" type="button" data-video="V2">V2 시연</button><span class="pg"></span></span></footer>
+  <aside class="notes">웹검색·도구 전환 반복은 V2 시연에 둔다. 수강생은 공식 API를 한 번 호출하고 도구명과 자료원, 단위, 연도를 읽는다. WHO 값 192가 과거 보고서의 142를 반박하는지 질문하고 15~16장의 당시판 대조로 연결한다.</aside>
 </section>
 
 <!-- 15 -->
@@ -300,8 +300,8 @@
     </div>
     <div class="api-example"><h2>강사 조회 예시</h2><table><thead><tr><th>지표·연도</th><th>보고값</th><th>공식값</th></tr></thead><tbody><tr><td>모성사망비 · 2017</td><td>142</td><td>142</td></tr><tr><td>신생아 사망률 · 2019</td><td>20</td><td>23.5</td></tr><tr><td>5세 미만 사망률 · 2019</td><td>44</td><td>54.8</td></tr></tbody></table><p>모성사망비(출생아 10만 명당)는 당시판과 일치<br>두 사망률(출생아 1,000명당)은 차이 발생 · 당시판 확인</p></div>
   </div>
-  <footer><span>WHO 2000–2017판 PDF 91쪽 · World Bank API <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.NMRT?date=2019&amp;format=json">신생아</a> / <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.MORT?date=2019&amp;format=json">5세 미만</a> · 2026.11.10 조회</span><span class="right"><button class="play" type="button" data-video="V3">V3 참고 영상</button><span class="pg"></span></span></footer>
-  <aside class="notes">모성사망비는 출생아 10만 명당, 두 아동 사망률은 출생아 1,000명당이다. World Bank API의 TLS, 2019, SH.DYN.NMRT와 SH.DYN.MORT를 확인한다. 플러그인에 해당 과거 관측치가 없으면 하단 공식 API 링크를 직접 열어 value를 본다. 같은 기준연도라도 자료판 차이가 남는다. 보고서 작성 당시의 World Bank 자료판을 확인하기 전에는 오기로 단정하지 않는다. V3는 이전 전수 대조 녹화다.</aside>
+  <footer><span>WHO 2000–2017판 PDF 91쪽 · World Bank API <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.NMRT?date=2019&amp;format=json">신생아</a> / <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.MORT?date=2019&amp;format=json">5세 미만</a> · 2026.11.10 조회</span><span class="right"><button class="play" type="button" data-video="V3">V3 시연 · 49초</button><span class="pg"></span></span></footer>
+  <aside class="notes">모성사망비는 출생아 10만 명당, 두 아동 사망률은 출생아 1,000명당이다. World Bank API의 TLS, 2019, SH.DYN.NMRT와 SH.DYN.MORT를 확인한다. 플러그인에 해당 과거 관측치가 없으면 하단 공식 API 링크를 직접 열어 value를 본다. 같은 기준연도라도 자료판 차이가 남는다. 보고서 작성 당시의 World Bank 자료판을 확인하기 전에는 오기로 단정하지 않는다. V3은 같은 시연 대화에서 실습 1의 응답을 이어받아 WHO 당시판과 World Bank API 두 지표를 대조한 녹화다.</aside>
 </section>
 
 <!-- 16 -->
@@ -669,8 +669,8 @@
       <colgroup><col style="width:17%"><col style="width:22%"><col style="width:31%"><col style="width:30%"></colgroup>
       <thead><tr><th scope="col">감수 항목</th><th scope="col">검증 유형 · 기법</th><th scope="col">대조 결과</th><th scope="col">실무 조치</th></tr></thead>
       <tbody>
-<tr><th scope="row">예산 환산<small>6쪽</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정량</b> <a class="lesson-origin" data-case-slide href="#11" aria-label="예산 환산 근거, 11장 강사 예시">11장 강사 예시</a></span>환율 재계산</td><td data-label="대조 결과">1,120만 달러 × 1,290원 = 14,448백만원</td><td data-label="실무 조치">원화 환산액 1,448 → 14,448백만원</td></tr>
-<tr><th scope="row">철분 처방 산모<small>49쪽 표 26</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정량</b> <a class="lesson-origin" data-case-slide href="#7" aria-label="철분 처방 산모 근거, 7장 파싱 시연">7장 파싱 시연</a></span>표 파싱 · 원표 확인</td><td data-label="대조 결과">철분 6,174명 · PNC2 5,139명</td><td data-label="실무 조치">원표 유지, AI 답의 열 오독 수정</td></tr>
+<tr><th scope="row">예산 환산<small>6쪽</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정량</b> <a class="lesson-origin" data-case-slide href="#9" aria-label="예산 환산 근거, 9장 강사 예시">9장 강사 예시</a></span>환율 재계산</td><td data-label="대조 결과">1,120만 달러 × 1,290원 = 14,448백만원</td><td data-label="실무 조치">원화 환산액 1,448 → 14,448백만원</td></tr>
+<tr><th scope="row">철분 처방 산모<small>49쪽 표 26</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정량</b> <a class="lesson-origin" data-case-slide href="#5" aria-label="철분 처방 산모 근거, 5장 파싱 시연">5장 파싱 시연</a></span>표 파싱 · 원표 확인</td><td data-label="대조 결과">철분 6,174명 · PNC2 5,139명</td><td data-label="실무 조치">원표 유지, AI 답의 열 오독 수정</td></tr>
 <tr><th scope="row">모성사망비<small>29쪽 표 8</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정량</b> <a class="lesson-origin" data-case-slide href="#16" aria-label="모성사망비 근거, 16장 통계 대조">16장 통계 대조</a></span>WHO API · 당시 간행물</td><td data-label="대조 결과">2017년 142와 당시판 일치. 2023년 192</td><td data-label="실무 조치">142 유지. 기준연도·추정판 병기</td></tr>
 <tr><th scope="row">모자보건 목표<small>23·26쪽 · CP 4쪽</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정성</b> <a class="lesson-origin" data-case-slide href="#19" aria-label="모자보건 목표 근거, 19장 선택 실습">19장 선택 실습</a></span>LLM 위키 · 전략 지표 대조</td><td data-label="대조 결과">CP와 산전진찰·분만 지표 간 연결 불명확</td><td data-label="실무 조치">중기전략 SO1과 사업 지표의 연계 설명</td></tr>
 <tr><th scope="row">산전진찰 합계율<small>49쪽 표 26</small></th><td data-label="유형 · 기법"><span class="row-method"><b class="review-type">정량</b> <a class="lesson-origin" data-case-slide data-evidence-query="total" href="#23" aria-label="산전진찰 합계율 근거, 23장 DB 시연">23장 DB 시연</a></span>DB 조회 · 건수 합산</td><td data-label="대조 결과">단순평균 113.4%, 건수 합산 108.9%</td><td data-label="실무 조치">전체율 108.9%로 표시, 분모 확인</td></tr>
@@ -681,7 +681,7 @@
     </table>
   </div>
   <footer><span>강사가 원문으로 대조한 8개 항목 · 장 번호 선택 시 해당 근거 화면으로 이동 · 쪽수는 PDF 기준</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">이 표는 강사가 수업 중 공개한 여덟 사례를 장 순서로 묶은 종합안이다. 수강생이 여덟 건을 직접 처리했다고 소개하지 않는다. 각 장 링크를 눌러 그때의 원표, 시연, 선택 실습이나 강사 대조로 돌아갈 수 있다. 29장에서 각자 스킬·도구를 고친 결과와 31장 영상의 사전 실측 결과도 구분한다. 유형 표시는 10장의 두 기준을 따른다. 원화·처방 수·합계율·모성사망비는 수치 검증, 목표와 정책 표기는 서술 검증이다. 모성사망비의 다른 연도 국가 추정치는 시대를 구분하기 위한 참고값이다. 기자재는 선행사업 평가에 귀속한 권고를 추적하므로 정성·종적, 유사사업은 타 기관 개입과 비교하므로 정성·횡적이다. 먼저 원화 환산과 합계율처럼 계산으로 수정할 수 있는 항목을 짚는다. 예산은 11,200,000 × 1,290원이다. ANC1 전체율은 11,949 ÷ 10,975 × 100이다. 철분 처방에서는 보고서의 값이 맞고 AI가 옆 열을 읽었다. WHO GHO API의 192는 2023년 값이며, 보고서의 142는 WHO 2000–2017판 PDF 91쪽의 2017년 값과 일치한다. 위키는 근거 위치를 찾는 데 썼고 정책·권고의 최종 판정은 PDF에서 했다. CP 2022의 보건 지표와 딜리의 산전진찰·분만 지표가 어떻게 이어지는지도 추가 설명이 필요하다. V6은 기관자료를 찾은 경로다. 2024년 발표를 근거로 2023년 작성자의 누락이나 사업 중복을 확정하지 않는다. 이 표는 수업에서 실제 대조한 항목의 감수 결과다. 여유가 있으면 34장 글자색 여담을 거쳐 35장 질의응답으로 넘어간다. 시간이 부족하면 End 키로 바로 질의응답을 연다.</aside>
+  <aside class="notes">이 표는 강사가 수업 중 공개한 여덟 사례를 장 순서로 묶은 종합안이다. 수강생이 여덟 건을 직접 처리했다고 소개하지 않는다. 각 장 링크를 눌러 그때의 원표, 시연, 선택 실습이나 강사 대조로 돌아갈 수 있다. 29장에서 각자 스킬·도구를 고친 결과와 31장 영상의 사전 실측 결과도 구분한다. 유형 표시는 8장의 두 기준을 따른다. 원화·처방 수·합계율·모성사망비는 수치 검증, 목표와 정책 표기는 서술 검증이다. 모성사망비의 다른 연도 국가 추정치는 시대를 구분하기 위한 참고값이다. 기자재는 선행사업 평가에 귀속한 권고를 추적하므로 정성·종적, 유사사업은 타 기관 개입과 비교하므로 정성·횡적이다. 먼저 원화 환산과 합계율처럼 계산으로 수정할 수 있는 항목을 짚는다. 예산은 11,200,000 × 1,290원이다. ANC1 전체율은 11,949 ÷ 10,975 × 100이다. 철분 처방에서는 보고서의 값이 맞고 AI가 옆 열을 읽었다. WHO GHO API의 192는 2023년 값이며, 보고서의 142는 WHO 2000–2017판 PDF 91쪽의 2017년 값과 일치한다. 위키는 근거 위치를 찾는 데 썼고 정책·권고의 최종 판정은 PDF에서 했다. CP 2022의 보건 지표와 딜리의 산전진찰·분만 지표가 어떻게 이어지는지도 추가 설명이 필요하다. V6은 기관자료를 찾은 경로다. 2024년 발표를 근거로 2023년 작성자의 누락이나 사업 중복을 확정하지 않는다. 이 표는 수업에서 실제 대조한 항목의 감수 결과다. 여유가 있으면 34장 글자색 여담을 거쳐 35장 질의응답으로 넘어간다. 시간이 부족하면 End 키로 바로 질의응답을 연다.</aside>
 </section>
 
 <!-- 34 선택 여담 -->
