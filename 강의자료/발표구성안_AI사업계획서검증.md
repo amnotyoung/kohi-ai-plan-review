@@ -264,7 +264,8 @@ https://github.com/amnotyoung/oda-intelligence-plugin 이거 쓸래
 
 ### 12. 실습 0 · ODA Intelligence 플러그인 설치
 - 평소 쓰는 AI 앱의 새 대화창에 `https://github.com/amnotyoung/oda-intelligence-plugin 이거 쓸래`를 그대로 보내도록 안내한다. 슬라이드의 ‘문장 복사’ 버튼이나 수강생용 요청문을 사용한다.
-- 설치 목록에서 ODA Intelligence가 보이면 완료다.
+- git(명령어 라인 도구) 설치 창이 뜨면 ‘설치’를 누르고 AI에게 계속하라고 하도록 안내한다.
+- 설치가 끝나면 새 대화를 연다. 설치 목록에서 ODA Intelligence가 보이면 완료다.
 - 설치가 지연되면 강사 화면으로 13장 자료원 구조를 확인한다.
 
 ### 13. ODA Intelligence 플러그인의 조회 경로
