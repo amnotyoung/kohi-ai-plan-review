@@ -80,14 +80,16 @@ body { font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; word-break:
 .arrow::after { content: ""; position: absolute; right: 0; top: -7px; border: 8px solid transparent; border-left: 12px solid var(--forest); border-right: 0; }
 
 /* 5 */
-#s5-kicker { left: 160px; top: 170px; font-size: 34px; font-weight: 600; color: var(--lime); }
-#s5-title { left: 160px; top: 230px; font-size: 104px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
-#s5-sub { left: 160px; top: 375px; font-size: 44px; color: var(--muted-dark); font-weight: 500; }
+#s5-kicker { left: 160px; top: 140px; font-size: 34px; font-weight: 600; color: var(--lime); }
+#s5-title { left: 160px; top: 195px; font-size: 104px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; white-space: nowrap; }
+#s5-sub { left: 160px; top: 340px; font-size: 44px; color: var(--muted-dark); font-weight: 500; }
 .info { left: 160px; font-size: 44px; font-weight: 500; display: flex; align-items: center; gap: 28px; }
 .info::before { content: ""; width: 14px; height: 14px; background: var(--lime); flex: none; }
 .info b { font-weight: 700; }
-#i1 { top: 530px; } #i2 { top: 610px; } #i3 { top: 690px; } #i4 { top: 770px; }
-#s5-line { left: 160px; top: 900px; height: 6px; background: var(--lime); }
+#i1 { top: 470px; } #i2 { top: 550px; } #i3 { top: 630px; } #i4 { top: 710px; }
+#s5-line { left: 160px; top: 812px; height: 6px; background: var(--lime); }
+#s5-apply { left: 160px; top: 860px; font-size: 52px; font-weight: 600; letter-spacing: -.01em; }
+#s5-apply b { color: var(--lime); font-weight: 800; margin-right: 20px; }
 
 /* 조작 안내 (캡처 때는 숨김) */
 #hint { position: fixed; right: 16px; bottom: 12px; font: 13px/1.4 -apple-system, sans-serif; color: #888; }
@@ -163,6 +165,7 @@ body { font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; word-break:
     <div class="a info" id="i3"><span>강사 <b>김우영</b> · KOICA 인공지능전환·정보화팀</span></div>
     <div class="a info" id="i4"><span>PC 실습 · Claude, Codex로 직접 검증</span></div>
     <div class="a" id="s5-line"></div>
+    <div class="a" id="s5-apply"><b>신청</b> edu.kohi.or.kr</div>
   </section>
 
 </div>
@@ -274,8 +277,9 @@ function render(t) {
   rise($("s5-kicker"), t, 24.2, 99, 30);
   rise($("s5-title"), t, 24.45, 99, 50);
   rise($("s5-sub"), t, 24.8, 99, 30);
-  ["i1", "i2", "i3", "i4"].forEach((id, k) => rise($(id), t, 25.4 + k * .22, 99, 30));
-  $("s5-line").style.width = (eInOut(prog(t, 26.4, 1.4)) * 1600) + "px";
+  ["i1", "i2", "i3", "i4"].forEach((id, k) => rise($(id), t, 25.3 + k * .22, 99, 30));
+  $("s5-line").style.width = (eInOut(prog(t, 26.6, 1.2)) * 1600) + "px";
+  rise($("s5-apply"), t, 27.0, 99, 30);
 }
 
 // 화면 맞춤
