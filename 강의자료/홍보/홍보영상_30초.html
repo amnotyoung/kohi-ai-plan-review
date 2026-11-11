@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOHI 강의 홍보 30초</title>
+<style>
+@font-face {
+  font-family: "Pretendard";
+  src: url("../슬라이드/assets/fonts/PretendardVariable.woff2") format("woff2-variations");
+  font-weight: 45 920;
+  font-display: block;
+}
+:root {
+  --forest: #101d14;
+  --white: #ffffff;
+  --lime: #a1b61c;
+  --muted: #566151;
+  --muted-dark: #9aa79c;
+  --line: #d9dfda;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+body { font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; color: var(--forest); }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--forest); }
+.scene { position: absolute; inset: 0; display: none; }
+.scene.dark { background: var(--forest); color: var(--white); }
+.scene.light { background: var(--white); color: var(--forest); }
+.a { position: absolute; will-change: transform, opacity; }
+
+/* 1 */
+#s1 .q { left: 160px; font-size: 112px; font-weight: 700; letter-spacing: -.03em; line-height: 1.15; white-space: nowrap; }
+#q1 { top: 380px; }
+#q2 { top: 530px; color: var(--lime); }
+#cursor { width: 8px; height: 112px; background: var(--lime); top: 395px; }
+
+/* 2 */
+#s2-kicker { left: 160px; top: 140px; font-size: 32px; font-weight: 600; color: var(--muted); }
+#doc { left: 160px; top: 220px; width: 1000px; height: 620px; border: 2px solid var(--forest); background: var(--white); padding: 48px 56px; }
+.bar { height: 16px; background: var(--line); margin-bottom: 22px; }
+.row { position: relative; display: grid; grid-template-columns: 1fr 230px 110px; align-items: center; height: 104px; border-top: 1px solid var(--line); font-size: 34px; }
+.row:last-of-type { border-bottom: 1px solid var(--line); }
+.row .k small { display: block; font-size: 22px; color: var(--muted); margin-top: 4px; }
+.row .v { position: relative; font-size: 52px; font-weight: 700; text-align: right; padding-right: 20px; font-variant-numeric: tabular-nums; }
+.row .v span { position: relative; z-index: 1; }
+.row .v i { position: absolute; right: 8px; top: 50%; height: 60px; transform: translateY(-50%); background: var(--lime); z-index: 0; }
+.row .p { font-size: 26px; color: var(--muted); text-align: right; }
+#flag { left: 1200px; top: 470px; padding: 22px 30px; background: var(--forest); color: var(--white); font-size: 40px; font-weight: 700; white-space: nowrap; transform-origin: 0 50%; }
+#flag::before { content: ""; position: absolute; left: -18px; top: 50%; margin-top: -18px; border: 18px solid transparent; border-right-color: var(--forest); border-left: 0; }
+#s2-msg { left: 1200px; top: 640px; font-size: 56px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+#s2-src { left: 160px; top: 890px; font-size: 22px; color: var(--muted); }
+
+/* 3 */
+#s3-title { left: 160px; top: 92px; font-size: 64px; font-weight: 700; letter-spacing: -.02em; }
+#wires { position: absolute; inset: 0; }
+#wires line { stroke: var(--muted-dark); stroke-width: 2; }
+.dot { width: 18px; height: 18px; margin: -9px 0 0 -9px; background: var(--lime); }
+#agent { left: 780px; top: 490px; width: 360px; height: 170px; background: var(--white); color: var(--forest); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+#agent b { font-size: 46px; font-weight: 800; }
+#agent span { font-size: 26px; color: var(--muted); margin-top: 6px; }
+.tool { width: 520px; height: 150px; border: 2px solid var(--white); background: var(--forest); padding: 26px 32px; }
+.tool b { display: block; font-size: 40px; font-weight: 700; }
+.tool span { display: block; font-size: 26px; color: var(--muted-dark); margin-top: 8px; }
+.tool em { position: absolute; right: -2px; top: -2px; font-style: normal; font-size: 26px; font-weight: 700; background: var(--lime); color: var(--forest); padding: 8px 18px; }
+#t1 { left: 160px; top: 270px; } #t2 { left: 1240px; top: 270px; }
+#t3 { left: 160px; top: 740px; } #t4 { left: 1240px; top: 740px; }
+#s3-foot { left: 0; width: 1920px; top: 950px; text-align: center; font-size: 36px; color: var(--muted-dark); }
+#s3-foot b { color: var(--white); font-weight: 700; }
+
+/* 4 */
+#s4-kicker { left: 0; width: 1920px; top: 250px; text-align: center; font-size: 64px; font-weight: 600; letter-spacing: -.02em; }
+#s4-big { left: 0; width: 1920px; top: 350px; text-align: center; font-size: 220px; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+#s4-big span { position: relative; display: inline-block; }
+#s4-big span i { position: absolute; left: -12px; bottom: 34px; height: 70px; background: var(--lime); z-index: -1; }
+#s4-big span b { font-weight: 800; }
+#s4-sub { left: 0; width: 1920px; top: 650px; text-align: center; font-size: 42px; color: var(--muted); }
+#flow { left: 0; width: 1920px; top: 790px; display: flex; justify-content: center; align-items: center; gap: 0; }
+.chip { position: relative; font-size: 34px; font-weight: 700; padding: 18px 30px; border: 2px solid var(--forest); }
+.arrow { position: relative; width: 70px; height: 2px; background: var(--forest); }
+.arrow::after { content: ""; position: absolute; right: 0; top: -7px; border: 8px solid transparent; border-left: 12px solid var(--forest); border-right: 0; }
+
+/* 5 */
+#s5-kicker { left: 160px; top: 170px; font-size: 34px; font-weight: 600; color: var(--lime); }
+#s5-title { left: 160px; top: 230px; font-size: 104px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+#s5-sub { left: 160px; top: 375px; font-size: 44px; color: var(--muted-dark); font-weight: 500; }
+.info { left: 160px; font-size: 44px; font-weight: 500; display: flex; align-items: center; gap: 28px; }
+.info::before { content: ""; width: 14px; height: 14px; background: var(--lime); flex: none; }
+.info b { font-weight: 700; }
+#i1 { top: 530px; } #i2 { top: 610px; } #i3 { top: 690px; } #i4 { top: 770px; }
+#s5-line { left: 160px; top: 900px; height: 6px; background: var(--lime); }
+
+/* 조작 안내 (캡처 때는 숨김) */
+#hint { position: fixed; right: 16px; bottom: 12px; font: 13px/1.4 -apple-system, sans-serif; color: #888; }
+.capture #hint { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene dark" id="s1">
+    <div class="a q" id="q1"></div>
+    <div class="a" id="cursor"></div>
+    <div class="a q" id="q2">근거까지 맞을까요?</div>
+  </section>
+
+  <section class="scene light" id="s2">
+    <div class="a" id="s2-kicker">실제 종료평가 보고서 한 권 안에서</div>
+    <div class="a" id="doc">
+      <div class="bar" style="width:46%"></div>
+      <div class="bar" style="width:88%"></div>
+      <div class="bar" style="width:72%; margin-bottom:44px"></div>
+      <div class="row" id="r1">
+        <div class="k">숙련인력 조력분만율 기초선<small>2016 기초선 표</small></div>
+        <div class="v"><i></i><span>48.10</span></div>
+        <div class="p">p.19</div>
+      </div>
+      <div class="row" id="r2">
+        <div class="k">숙련인력 조력분만율 기초선<small>성과 요약표</small></div>
+        <div class="v"><i></i><span>42.00%</span></div>
+        <div class="p">p.27</div>
+      </div>
+      <div class="bar" style="width:80%; margin-top:44px"></div>
+      <div class="bar" style="width:58%"></div>
+    </div>
+    <div class="a" id="flag">같은 지표, 다른 값</div>
+    <div class="a" id="s2-msg">눈으로 읽기만 해서는<br>놓치기 쉬운 불일치</div>
+    <div class="a" id="s2-src">동티모르 아이나로주 모성보건서비스 개선사업(2015–2020) 종료평가 결과보고서</div>
+  </section>
+
+  <section class="scene dark" id="s3">
+    <div class="a" id="s3-title">AI에게 검증 도구를 연결하면</div>
+    <svg id="wires" viewBox="0 0 1920 1080">
+      <line id="w1"/><line id="w2"/><line id="w3"/><line id="w4"/>
+    </svg>
+    <div class="a dot" id="d1"></div><div class="a dot" id="d2"></div>
+    <div class="a dot" id="d3"></div><div class="a dot" id="d4"></div>
+    <div class="a tool" id="t1"><b>공식 통계 API</b><span>WHO · World Bank · OECD</span><em>정량</em></div>
+    <div class="a tool" id="t2"><b>LLM 위키</b><span>전략 · 가이드라인 문서</span><em>정성</em></div>
+    <div class="a tool" id="t3"><b>사업 데이터</b><span>같은 사업의 시점별 지표</span><em>종적</em></div>
+    <div class="a tool" id="t4"><b>에이전틱 브라우저</b><span>타 기관 유사사업</span><em>횡적</em></div>
+    <div class="a" id="agent"><b>AI 에이전트</b><span>Claude · Codex</span></div>
+    <div class="a" id="s3-foot"><b>무엇으로</b> 검증하고, <b>무엇과</b> 비교할지 정하면 AI가 도구를 골라 씁니다</div>
+  </section>
+
+  <section class="scene light" id="s4">
+    <div class="a" id="s4-kicker">국제개발협력 실무자를 위한</div>
+    <div class="a" id="s4-big"><span><i></i><b>AI 활용법</b></span></div>
+    <div class="a" id="s4-sub">챗봇과의 대화를 넘어, 도구를 쓰는 AI로 사업계획서를 검증합니다</div>
+    <div class="a" id="flow">
+      <div class="chip" id="c1">문서 파싱</div><div class="arrow" id="a1"></div>
+      <div class="chip" id="c2">근거 대조</div><div class="arrow" id="a2"></div>
+      <div class="chip" id="c3">역검증</div><div class="arrow" id="a3"></div>
+      <div class="chip" id="c4">스킬로 개선</div>
+    </div>
+  </section>
+
+  <section class="scene dark" id="s5">
+    <div class="a" id="s5-kicker">KOHI 제2기 국제보건복지분야 AI활용실무교육</div>
+    <div class="a" id="s5-title">AI 사업계획서 검증 및 실무 감수</div>
+    <div class="a" id="s5-sub">국제개발협력 실무자를 위한 AI 활용법</div>
+    <div class="a info" id="i1"><span><b>2026. 12. 2.</b> 15:00–16:50</span></div>
+    <div class="a info" id="i2"><span>KOHI 강남교육관 9층 강의실1</span></div>
+    <div class="a info" id="i3"><span>강사 <b>김우영</b> · KOICA 인공지능전환·정보화팀</span></div>
+    <div class="a info" id="i4"><span>PC 실습 · Claude, Codex로 직접 검증</span></div>
+    <div class="a" id="s5-line"></div>
+  </section>
+
+</div>
+<div id="hint">클릭: 처음부터 · 스페이스: 일시정지</div>
+
+<script>
+const DURATION = 30;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, d) => clamp((t - a) / d);
+const eOut = x => 1 - Math.pow(1 - x, 3);
+const eInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eBack = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+
+function css(el, o, x = 0, y = 0, s = 1) {
+  el.style.opacity = o;
+  el.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+}
+// 들어올 때 아래에서 올라오고, 나갈 때 위로 사라짐
+function rise(el, t, tin, tout, dist = 50) {
+  const i = eOut(prog(t, tin, .7)), o = eInOut(prog(t, tout, .5));
+  css(el, i * (1 - o), 0, (1 - i) * dist - o * dist * .6);
+}
+function scene(el, t, start, end, wipe = true) {
+  if (t < start || t > end) { el.style.display = "none"; return; }
+  el.style.display = "block";
+  const w = wipe ? eInOut(prog(t, start, .6)) : 1;
+  el.style.clipPath = `inset(${(1 - w) * 100}% 0 0 0)`;
+}
+
+const Q1 = "AI로 쓴 사업계획서,";
+const TOOLS = ["t1", "t2", "t3", "t4"].map($);
+const AGENT = { x: 960, y: 575 };
+const ENDS = [[420, 345], [1500, 345], [420, 815], [1500, 815]];
+ENDS.forEach(([x, y], k) => { const l = $("w" + (k + 1)); l.setAttribute("x1", x); l.setAttribute("y1", y); });
+
+function render(t) {
+  // 1. 질문 (0~5초)
+  scene($("s1"), t, 0, 5.3, false);
+  const n = Math.round(Q1.length * prog(t, .3, 1.2));
+  $("q1").textContent = Q1.slice(0, n);
+  const out1 = eInOut(prog(t, 4.2, .5));
+  css($("q1"), 1 - out1, 0, -out1 * 30);
+  $("cursor").style.left = (160 + $("q1").getBoundingClientRect().width / scale + 14) + "px";
+  const blink = t < 1.6 ? 1 : (Math.floor(t * 2.2) % 2 ? 0 : 1);
+  css($("cursor"), t < 1.8 ? blink : 0);
+  rise($("q2"), t, 1.8, 4.2, 40);
+
+  // 2. 같은 지표, 다른 값 (4.8~10.6초)
+  scene($("s2"), t, 4.8, 10.6);
+  rise($("s2-kicker"), t, 5.3, 9.8, 30);
+  rise($("doc"), t, 5.4, 9.8, 60);
+  rise($("r1"), t, 5.9, 99, 20);
+  rise($("r2"), t, 6.15, 99, 20);
+  [["r1", 6.8], ["r2", 7.05]].forEach(([id, a]) => {
+    $(id).querySelector(".v i").style.width = (eOut(prog(t, a, .45)) * 210) + "px";
+  });
+  const f = prog(t, 7.5, .5), fo = eInOut(prog(t, 9.8, .5));
+  css($("flag"), clamp(f * 3) * (1 - fo), 0, -fo * 30, f ? eBack(f) : .6);
+  rise($("s2-msg"), t, 8.1, 9.8, 40);
+  rise($("s2-src"), t, 6.0, 9.8, 0);
+
+  // 3. 도구 연결 (10.2~18초)
+  scene($("s3"), t, 10.2, 18.0);
+  const o3 = eInOut(prog(t, 17.2, .5));
+  rise($("s3-title"), t, 10.7, 17.2, 30);
+  const ag = eOut(prog(t, 11.0, .6));
+  css($("agent"), ag * (1 - o3), 0, -o3 * 20, .85 + .15 * ag);
+  TOOLS.forEach((el, k) => {
+    const a = 11.5 + k * .35;
+    const e = eOut(prog(t, a, .6));
+    const [x, y] = ENDS[k];
+    const dx = (x < 960 ? -1 : 1) * 40 * (1 - e);
+    css(el, e * (1 - o3), dx, -o3 * 20);
+    const l = $("w" + (k + 1)), lp = eInOut(prog(t, a + .2, .6));
+    l.setAttribute("x2", x + (AGENT.x - x) * lp);
+    l.setAttribute("y2", y + (AGENT.y - y) * lp);
+    l.style.opacity = 1 - o3;
+    // 꼬리표(정량·정성·종적·횡적)
+    const tag = el.querySelector("em"), tg = prog(t, 14.0 + k * .2, .4);
+    tag.style.opacity = clamp(tg * 2);
+    tag.style.transform = `scale(${tg ? eBack(tg) : .5})`;
+    // 도구 → 에이전트로 흐르는 점
+    const d = $("d" + (k + 1)), cyc = (t - 13.0 - k * .18) / 1.1;
+    if (t > 13.0 + k * .18 && t < 16.9) {
+      const u = cyc - Math.floor(cyc);
+      d.style.left = (x + (AGENT.x - x) * u) + "px";
+      d.style.top = (y + (AGENT.y - y) * u) + "px";
+      d.style.opacity = Math.sin(Math.PI * u) * (1 - o3);
+    } else d.style.opacity = 0;
+  });
+  rise($("s3-foot"), t, 15.0, 17.2, 30);
+
+  // 4. 핵심 메시지 (17.8~24초)
+  scene($("s4"), t, 17.8, 24.0);
+  rise($("s4-kicker"), t, 18.4, 23.2, 40);
+  const b = prog(t, 18.75, .7), o4 = eInOut(prog(t, 23.2, .5));
+  css($("s4-big"), clamp(b * 2) * (1 - o4), 0, -o4 * 30, b ? .8 + .2 * eBack(b) : .8);
+  const big = $("s4-big").querySelector("b");
+  $("s4-big").querySelector("i").style.width = (eOut(prog(t, 19.5, .6)) * (big.offsetWidth + 24)) + "px";
+  rise($("s4-sub"), t, 20.1, 23.2, 30);
+  ["c1", "a1", "c2", "a2", "c3", "a3", "c4"].forEach((id, k) => {
+    const s = 20.8 + k * .17, e = eOut(prog(t, s, .5));
+    css($(id), e * (1 - o4), 0, (1 - e) * 24 - o4 * 20);
+  });
+
+  // 5. 안내 (23.6~30초)
+  scene($("s5"), t, 23.6, 30.1);
+  rise($("s5-kicker"), t, 24.2, 99, 30);
+  rise($("s5-title"), t, 24.45, 99, 50);
+  rise($("s5-sub"), t, 24.8, 99, 30);
+  ["i1", "i2", "i3", "i4"].forEach((id, k) => rise($(id), t, 25.4 + k * .22, 99, 30));
+  $("s5-line").style.width = (eInOut(prog(t, 26.4, 1.4)) * 1600) + "px";
+}
+
+// 화면 맞춤
+let scale = 1;
+function fit() {
+  const st = $("stage");
+  if (document.body.classList.contains("capture")) { scale = 1; st.style.transform = ""; st.style.left = st.style.top = "0px"; return; }
+  scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+  st.style.transform = `scale(${scale})`;
+  st.style.left = (innerWidth - 1920 * scale) / 2 + "px";
+  st.style.top = (innerHeight - 1080 * scale) / 2 + "px";
+}
+addEventListener("resize", fit);
+
+// 캡처 모드: ?capture → window.render(t)를 외부에서 호출
+const capture = new URLSearchParams(location.search).has("capture");
+window.render = render;
+window.ready = document.fonts.ready.then(() => { if (capture) document.body.classList.add("capture"); fit(); render(0); });
+
+if (!capture) {
+  let t0 = null, paused = false, pt = 0;
+  const loop = now => {
+    if (!paused) {
+      if (t0 === null) t0 = now;
+      pt = clamp((now - t0) / 1000, 0, DURATION);
+      render(pt);
+      if (pt >= DURATION) t0 = now + 1500; // 끝에서 1.5초 멈췄다가 다시
+    }
+    requestAnimationFrame(loop);
+  };
+  window.ready.then(() => requestAnimationFrame(loop));
+  addEventListener("click", () => { t0 = null; paused = false; });
+  addEventListener("keydown", e => {
+    if (e.code === "Space") { paused = !paused; if (!paused) t0 = performance.now() - pt * 1000; e.preventDefault(); }
+  });
+}
+</script>
+</body>
+</html>
