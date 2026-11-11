@@ -51,6 +51,10 @@ a:focus-visible { outline: 2px solid var(--any-forest); outline-offset: 2px; }
 .section-title { margin: 0; font-size: 56px; line-height: 1.2; }
 .section-no { display: inline-block; min-width: 72px; color: var(--text-muted); font-weight: 600; }
 
+.verification-context { margin-bottom: 24px; font-size: var(--text-label); color: var(--text-muted); }
+.verification-title { margin-left: 72px; font-size: var(--text-cover); line-height: 1.35; }
+.verification-title strong { font-weight: 850; text-decoration: underline; text-decoration-color: var(--any-lime); text-underline-offset: .13em; }
+
 /* 개념 */
 .key-message { font-size: 64px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 40px; }
 .key-message.long { font-size: 48px; }

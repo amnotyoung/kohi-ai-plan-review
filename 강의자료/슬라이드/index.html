@@ -31,13 +31,12 @@
   <div class="content">
     <ol class="toc">
       <li><span class="toc-no">1</span><div><h2>전처리</h2><p>파싱 (kordoc)</p></div><span class="toc-when">4~6장 · 15:05</span></li>
-      <li><span class="toc-no">2</span><div><h2>기준 ① 무엇으로 검증하나</h2><p>정량 — 공신력 데이터 API · 정성 — 가이드라인과 LLM 위키</p></div><span class="toc-when">7~19장 · 15:11</span></li>
-      <li><span class="toc-no">3</span><div><h2>기준 ② 무엇과 비교하나</h2><p>종적 — LLM 위키 · 사업 데이터 DB · 횡적 — 에이전틱 브라우저</p></div><span class="toc-when">20~25장 · 16:10</span></li>
-      <li><span class="toc-no">4</span><div><h2>AI의 지적을 사람이 감수하기</h2><p>근거 확인 · 스킬 개선 · 재검증</p></div><span class="toc-when">26~33장 · 16:26</span></li>
+      <li><span class="toc-no">2</span><div><h2>사업계획 검증</h2><p>① 무슨 기준으로 검증하나 · 정량과 정성</p><p>② 무엇과 비교하나 · 종적 비교와 횡적 비교</p></div><span class="toc-when">7~25장 · 15:11</span></li>
+      <li><span class="toc-no">3</span><div><h2>AI의 지적을 사람이 감수하기</h2><p>근거 확인 · 스킬 개선 · 재검증</p></div><span class="toc-when">26~33장 · 16:26</span></li>
     </ol>
   </div>
   <footer><span>감수 사례 · 동티모르 딜리 모자보건 사업계획 · 휴식 15:50~16:00 · 질의응답 16:47</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">강의는 네 부분이다. 각 부분이 시작될 때 같은 제목의 간지가 나온다. 1에서는 AI가 보고서의 표를 제대로 읽게 하는 전처리를 본다. 2와 3은 검증의 두 기준이다. 무엇을 근거로 검증할지(정량·정성), 무엇과 비교할지(종적·횡적)를 딜리 사업계획에 차례로 적용한다. 4에서는 AI가 낸 지적을 사람이 원문으로 확인하고, 반복되는 실수는 스킬을 고쳐 다시 검증한다. 33장에서 강의 중 확인한 항목을 감수표로 묶는다.</aside>
+  <aside class="notes">1부에서는 보고서의 표를 정확히 읽을 수 있게 준비한다. 2부에서는 두 기준을 소개하고 딜리 사업계획에 적용한다. 3부에서는 AI가 낸 지적을 사람이 원문으로 확인하고, 반복되는 실수는 스킬을 고쳐 다시 검증한다. 33장에서 확인한 항목을 감수표로 묶는다.</aside>
 </section>
 
 <!-- 3 -->
@@ -53,7 +52,7 @@
     </div>
   </div>
   <footer><span>KOICA 딜리 예비조사 PDF 6~7쪽 · 2023.1 현지조사 · 2023.2 보고서 작성 · 2024 발간 · <a href="https://lib.koica.go.kr/search/detail/CATTOT000000045598">보고서 원문</a></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">수강생에게 이 사업계획의 감수를 맡았다고 가정해 달라고 한다. 딜리의 여성과 아동에게 제공할 서비스의 접근성과 질을 높이기 위해 시설 건립과 장비, 인력 교육을 한 사업에 묶었다. 예산과 성과지표에 근거가 있는지, 국가 전략과 선행·유사사업에 비추어 계획을 보완할 곳은 어디인지가 검토 의뢰의 범위다. 먼저 문서 전처리를 확인한다. 8장에서 두 기준을 배운 뒤 9장에서 이 사업의 검토 질문과 대조 근거를 정한다.</aside>
+  <aside class="notes">수강생에게 이 사업계획의 감수를 맡았다고 가정해 달라고 한다. 딜리의 여성과 아동에게 제공할 서비스의 접근성과 질을 높이기 위해 시설 건립과 장비, 인력 교육을 한 사업에 묶었다. 예산과 성과지표에 근거가 있는지, 국가 전략과 선행·유사사업에 비추어 계획을 보완할 곳은 어디인지가 검토 의뢰의 범위다. 먼저 문서 전처리를 확인한다. 7장에서 두 기준을 배운 뒤 8장에서 이 사업의 검토 질문과 대조 근거를 정한다.</aside>
 </section>
 
 <!-- 4 간지 1 -->
@@ -119,36 +118,28 @@
   <aside class="notes">사람이 파싱해서 결과를 넘기는 것이 아니라, AI가 쓸 수 있는 파싱 도구를 연결해 둠. 클릭 1: AI가 필요한 문서·쪽을 골라 kordoc에 요청하고, kordoc이 문서를 읽음. 클릭 2: 표 구조가 보존된 텍스트를 돌려받음. 작업 환경에 파일을 그대로 올리면 서비스별 내부 파서가 처리하고, 특히 HWP는 읽지 못하거나 표가 풀리는 경우가 많음. 실습 폴더에는 시간을 아끼려고 kordoc 파싱본을 함께 넣어 두었지만, 실무에서 새 문서는 AI가 kordoc으로 직접 파싱.</aside>
 </section>
 
-<!-- 7 간지 2 -->
-<section class="slide" data-layout="section" aria-labelledby="s2" hidden>
-  <div class="content"><h1 id="s2" class="section-title"><span class="section-no">2</span>기준 ① 무엇으로 검증하나</h1><p class="section-sub">정량 — 공신력 데이터 API · 정성 — 가이드라인과 LLM 위키</p></div>
-  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes"></aside>
-</section>
-
-<!-- 8 -->
+<!-- 7 · 2부 사업계획 검증 -->
 <section class="slide" data-layout="table" aria-labelledby="t10" hidden>
-  <h1 id="t10">검증의 두 기준</h1>
+  <h1 id="t10"><span class="section-no">2</span>사업계획 검증</h1>
   <div class="content">
     <div class="lenses">
-      <div class="lens now">
-        <h2>① 무엇으로 검증하나</h2>
+      <div class="lens">
+        <h2>① 무슨 기준으로 검증하나</h2>
         <div class="lrow"><b>정량</b><div><p class="what">공신력 데이터와 수치 대조</p><p class="tool">공식 데이터 API · WHO·World Bank·OECD</p></div></div>
         <div class="lrow"><b>정성</b><div><p class="what">참고문서·업무 가이드라인과 정합성</p><p class="tool">LLM 위키 · KOICA 중기전략·CP·NHSSP</p></div></div>
       </div>
-      <div class="lens" data-build="1">
+      <div class="lens">
         <h2>② 무엇과 비교하나</h2>
         <div class="lrow"><b>종적</b><div><p class="what">같은 사업의 시점별 지표 대조<br>선행사업 교훈의 원출처 확인</p><p class="tool">LLM 위키(서술) · 사업 데이터 DB(수치)</p></div></div>
         <div class="lrow"><b>횡적</b><div><p class="what">당대 타 기관 유사사업</p><p class="tool">에이전틱 브라우저</p></div></div>
       </div>
     </div>
-    <p class="lens-base">전제: 표 구조를 보존한 파싱 (kordoc)</p>
   </div>
   <footer><span>OECD DAC, <a href="https://www.oecd.org/en/publications/better-criteria-for-better-evaluation_15a9c26b-en.html">Better Criteria for Better Evaluation</a> (2019) 7~8쪽 · WHO, <a href="https://cdn.who.int/media/docs/default-source/data-quality-pages/2021_dqa_module-1-framework-and-metrics-19-04-21.pdf">Data Quality Review Module 1</a> (2017, 2020 개정) 18~19쪽</span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">기준 ①은 근거의 종류, 기준 ②는 비교 대상. 같은 도구가 두 기준에 다 쓰일 수 있음(위키는 정성에도 종적에도). 기존 기준과의 대응: 정량(공신력 데이터 대조) ↔ WHO 데이터 품질 점검 차원 3 외부 비교. 정성(가이드라인 정합성) ↔ OECD DAC 적절성, 내부 정합성 중 '기관이 따르는 규범·기준'. 종적 ↔ DAC 내부 정합성(같은 기관의 다른 개입), WHO 차원 2 내적 일관성(시점 간·지표 간). 횡적 ↔ DAC 외부 정합성(같은 맥락 다른 행위자, 중복 회피). 다음 장에서 이 두 기준을 딜리 사업계획에 적용한다. 위키 실습을 마치면 기준 ②로 넘어간다. 강사가 실무용으로 묶은 틀이며 표준으로 확립된 분류는 아님.</aside>
 </section>
 
-<!-- 9 -->
+<!-- 8 -->
 <section class="slide" data-layout="table" aria-labelledby="t9" hidden>
   <h1 id="t9">딜리 사업계획의 검증 설계</h1>
   <div class="content review-design">
@@ -167,6 +158,16 @@
   </div>
   <footer><span>딜리 예비조사 PDF 6·10~11·23·29·56~58쪽</span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">정량·정성은 어떤 근거를 쓸지, 종적·횡적은 무엇과 비교할지를 묻는 서로 다른 기준이다. 예산과 성과, 정책, 다른 사업과의 관계에서 판단에 영향을 주는 주장을 먼저 고른다. 검토 질문에 맞춰 API, 위키, DB, 브라우저를 쓰고 원문에서 판단한다. 아래 줄의 순서대로 네 칸을 하나씩 실제로 해 본다. 각 칸에서 확인한 항목은 33장 감수표로 모인다.</aside>
+</section>
+
+<!-- 9 · 2부 기준 ① -->
+<section class="slide" data-layout="section" aria-labelledby="s2" hidden>
+  <div class="content">
+    <p class="verification-context">2부 · 사업계획 검증　/　① 무슨 기준으로 검증하나</p>
+    <h1 id="s2" class="section-title verification-title"><strong>정량</strong>으로 검증하고,<br><strong>정성</strong>으로 검증한다.</h1>
+  </div>
+  <footer><span></span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">“정량으로 검증하고, 정성으로 검증한다.” 두 문장을 한 박자 띄워 읽는다. 계획서에 적힌 모성사망비는 공식 통계와 대조하고, 모자보건 목표는 보건전략 원문과 대조한다.</aside>
 </section>
 
 <!-- 10 -->
@@ -374,9 +375,10 @@
   <aside class="notes">직접 실행은 선택이다. 문서 이름이나 위키 위치를 알려주지 않아도, 폴더 안내(AGENTS.md)에 따라 AI가 위키에서 전략 문서를 찾고 원문 쪽으로 대조한다. 강사 실행(ChatGPT 데스크톱 Codex)에서는 국가개발계획, NHSSP, 중기전략 SO1 모자보건과는 일치, CP 성과지표와의 연결은 설명 필요, CPS 적용과 신남방정책 서술은 보고서 안에서 서로 다르다고 했다. 새로 찾은 지적도 있다. 딜리 PDF 19쪽은 SDG 3.2의 신생아·5세 미만 사망률 목표를 ‘100,000명당 12명·25명’으로 적었는데, SDG 원문은 출생아 1,000명당이다. 강사가 19쪽 원문으로 확인했다. V9는 이 실행의 녹화다. CP 2022 PDF 4쪽의 성생식모자청소년보건 지표는 학령기 아동 중심이라 딜리의 산전진찰·분만과 직접 대응하지 않는다. 한 행을 골라 원문을 연다. 예를 들어 딜리 PDF 23·26쪽과 보건 중기전략 PDF 23쪽에서 SO1을 확인한다. CPS 행은 AI가 불일치라고 했지만 28장에서 사람이 다시 나눠 판정한다.</aside>
 </section>
 
-<!-- 20 간지 3 -->
+<!-- 20 · 2부 기준 ② -->
 <section class="slide" data-layout="section" aria-labelledby="s3" hidden>
-  <div class="content"><h1 id="s3" class="section-title"><span class="section-no">3</span>기준 ② 무엇과 비교하나</h1><p class="section-sub">종적 — LLM 위키 · 사업 데이터 DB · 횡적 — 에이전틱 브라우저</p></div>
+  <div class="content"><p class="verification-context">2부 · 사업계획 검증　/　② 무엇과 비교하나</p>
+    <h1 id="s3" class="section-title verification-title"><strong>종적</strong>으로 비교하고,<br><strong>횡적</strong>으로 비교한다.</h1></div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes">16:10부터 비교 대상에 따라 검증 방법을 선택한다.</aside>
 </section>
@@ -505,9 +507,9 @@
   <aside class="notes">V6을 틀기 전에 수강생에게 개인 실습자료 사본을 AI 앱의 새 대화로 열고 화면의 문장을 보내게 한다. 1차 검증은 강사 실행에서 4분 49초가 걸렸으므로 여기서 보내 두어야 28장에서 답을 읽을 수 있다. 직접 실행은 선택이다. 횡적 검증은 같은 시기, 같은 지역에서 다른 기관이 하는 사업과 겹치는지 보는 것이다. 공개 자료는 IATI 사업기록, OECD 원조 통계, 각 기관 누리집의 발표문·보고서에 흩어져 있고 사이트마다 검색어와 필터가 다르다. 왼쪽처럼 이 탐색을 에이전틱 브라우저에 맡기면 기간·지역·활동을 원문 링크와 함께 한 표로 모을 수 있다. 오른쪽은 V6에서 찾고 강사가 원문으로 확인한 사업을 연도 축에 놓은 것이다. 호주·World Vision 영양·모자보건(2017.11~2021.6), 호주·UNFPA 응급산과·신생아 훈련(2018년 시작), 일본·UNFPA 보건센터 20곳 지원(2024년 3월 착수), EU·유엔 영양 통합사업(2025~2029)이다. 세로 점선이 딜리 예비조사 작성 시점(2023년 2월)이다. 딜리 보고서 6쪽은 중복 검토를 ‘해당없음’으로 적었지만 56쪽에는 JICA의 병원 건립 검토와 조율 필요가 적혀 있다. 점선 왼쪽의 사업은 작성 당시에도 확인할 수 있었으므로 당시 검토 기록을 묻는다. 점선 오른쪽의 2024년 이후 발표는 작성자가 알 수 없었으므로 누락으로 소급해 판단하지 않고, 사업 착수 전 조율 대상으로 넘긴다.</aside>
 </section>
 
-<!-- 26 간지 4 -->
+<!-- 26 간지 3 -->
 <section class="slide" data-layout="section" aria-labelledby="s4" hidden>
-  <div class="content"><h1 id="s4" class="section-title"><span class="section-no">4</span>AI의 지적을 사람이 감수하기</h1><p class="section-sub">근거 확인 · 스킬 개선 · 재검증</p></div>
+  <div class="content"><h1 id="s4" class="section-title"><span class="section-no">3</span>AI의 지적을 사람이 감수하기</h1><p class="section-sub">근거 확인 · 스킬 개선 · 재검증</p></div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
   <aside class="notes"></aside>
 </section>
@@ -656,7 +658,7 @@
     </table>
   </div>
   <footer><span>강사가 원문으로 대조한 8개 항목 · 장 번호 선택 시 해당 근거 화면으로 이동 · 쪽수는 PDF 기준</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">이 표는 강사가 수업 중 공개한 여덟 사례를 장 순서로 묶은 종합안이다. 수강생이 여덟 건을 직접 처리했다고 소개하지 않는다. 각 장 링크를 눌러 그때의 원표, 시연, 선택 실습이나 강사 대조로 돌아갈 수 있다. 29장에서 각자 스킬을 고친 결과와 31장 영상의 사전 실측 결과도 구분한다. 유형 표시는 8장의 두 기준을 따른다. 원화·처방 수·합계율·모성사망비는 수치 검증, 목표와 정책 표기는 서술 검증이다. 모성사망비의 다른 연도 국가 추정치는 시대를 구분하기 위한 참고값이다. 기자재는 선행사업 평가에 귀속한 권고를 추적하므로 정성·종적, 유사사업은 타 기관 개입과 비교하므로 정성·횡적이다. 먼저 원화 환산과 합계율처럼 계산으로 수정할 수 있는 항목을 짚는다. 예산 환산은 28장에서 AI가 1차 검증으로 지적한 항목이다. 강사가 6쪽의 환율로 다시 계산해 11,200,000 × 1,290원 = 14,448백만원임을 확인했다. ANC1 전체율은 11,949 ÷ 10,975 × 100이다. 철분 처방에서는 보고서의 값이 맞고 AI가 옆 열을 읽었다. WHO GHO API의 192는 2023년 값이며, 보고서의 142는 WHO 2000–2017판 PDF 91쪽의 2017년 값과 일치한다. 위키는 근거 위치를 찾는 데 썼고 정책·권고의 최종 판정은 PDF에서 했다. CP 2022의 보건 지표와 딜리의 산전진찰·분만 지표가 어떻게 이어지는지도 추가 설명이 필요하다. V6은 기관자료를 찾은 경로다. 2024년 발표를 근거로 2023년 작성자의 누락이나 사업 중복을 확정하지 않는다. 이 표는 수업에서 실제 대조한 항목의 감수 결과다. 여유가 있으면 34장 글자색 여담을 거쳐 35장 질의응답으로 넘어간다. 시간이 부족하면 End 키로 바로 질의응답을 연다.</aside>
+  <aside class="notes">이 표는 강사가 수업 중 공개한 여덟 사례를 장 순서로 묶은 종합안이다. 수강생이 여덟 건을 직접 처리했다고 소개하지 않는다. 각 장 링크를 눌러 그때의 원표, 시연, 선택 실습이나 강사 대조로 돌아갈 수 있다. 29장에서 각자 스킬을 고친 결과와 31장 영상의 사전 실측 결과도 구분한다. 유형 표시는 7장의 두 기준을 따른다. 원화·처방 수·합계율·모성사망비는 수치 검증, 목표와 정책 표기는 서술 검증이다. 모성사망비의 다른 연도 국가 추정치는 시대를 구분하기 위한 참고값이다. 기자재는 선행사업 평가에 귀속한 권고를 추적하므로 정성·종적, 유사사업은 타 기관 개입과 비교하므로 정성·횡적이다. 먼저 원화 환산과 합계율처럼 계산으로 수정할 수 있는 항목을 짚는다. 예산 환산은 28장에서 AI가 1차 검증으로 지적한 항목이다. 강사가 6쪽의 환율로 다시 계산해 11,200,000 × 1,290원 = 14,448백만원임을 확인했다. ANC1 전체율은 11,949 ÷ 10,975 × 100이다. 철분 처방에서는 보고서의 값이 맞고 AI가 옆 열을 읽었다. WHO GHO API의 192는 2023년 값이며, 보고서의 142는 WHO 2000–2017판 PDF 91쪽의 2017년 값과 일치한다. 위키는 근거 위치를 찾는 데 썼고 정책·권고의 최종 판정은 PDF에서 했다. CP 2022의 보건 지표와 딜리의 산전진찰·분만 지표가 어떻게 이어지는지도 추가 설명이 필요하다. V6은 기관자료를 찾은 경로다. 2024년 발표를 근거로 2023년 작성자의 누락이나 사업 중복을 확정하지 않는다. 이 표는 수업에서 실제 대조한 항목의 감수 결과다. 여유가 있으면 34장 글자색 여담을 거쳐 35장 질의응답으로 넘어간다. 시간이 부족하면 End 키로 바로 질의응답을 연다.</aside>
 </section>
 
 <!-- 34 선택 여담 -->
