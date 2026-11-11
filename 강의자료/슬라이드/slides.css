@@ -51,9 +51,6 @@ a:focus-visible { outline: 2px solid var(--any-forest); outline-offset: 2px; }
 .section-title { margin: 0; font-size: 56px; line-height: 1.2; }
 .section-no { display: inline-block; min-width: 72px; color: var(--text-muted); font-weight: 600; }
 
-.verification-context { margin-bottom: 24px; font-size: var(--text-label); color: var(--text-muted); }
-.verification-title { margin-left: 72px; font-size: var(--text-cover); line-height: 1.35; }
-.verification-title strong { font-weight: 850; text-decoration: underline; text-decoration-color: var(--any-lime); text-underline-offset: .13em; }
 
 /* 개념 */
 .key-message { font-size: 64px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 40px; }
@@ -521,7 +518,7 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 
 /* 2장: 강의 목차. 간지와 같은 번호·제목을 쓴다. */
 .toc { list-style: none; padding: 0; margin: 0; }
-.toc li { display: grid; grid-template-columns: 64px minmax(0, 1fr) 220px; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.toc li { display: grid; grid-template-columns: 64px minmax(0, 1fr) 220px; gap: 24px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line); }
 .toc li:first-child { border-top: 1px solid var(--line); }
 .toc-no { font-size: 44px; font-weight: 700; line-height: 1; color: var(--any-forest); }
 .toc h2 { margin: 0 0 8px; }
@@ -554,3 +551,22 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 .rerun-guide + .rerun-prompts { margin-top: 8px; }
 /* 21장: 주장과 원문 대조 결과를 한 항목에 */
 .claim-check .points li small { display: block; margin-top: 4px; font-size: var(--text-caption); color: var(--text-muted); line-height: 1.35; }
+/* 36장: 나열식 검증과 영역을 나눈 검증 체계 */
+.wrap-cols { gap: 56px; }
+.check-pile { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 10px; }
+.check-pile li { padding: 6px 12px; border: 1px solid var(--line); color: var(--text-muted); font-size: 20px; line-height: 1.3; }
+.check-pile li:nth-child(3n) { transform: rotate(-2deg); }
+.check-pile li:nth-child(4n+1) { transform: rotate(1.5deg); }
+.mece-q { font-size: var(--text-caption); color: var(--text-muted); margin: 0 0 8px; }
+.mece-q ~ .mece-q { margin-top: 18px; }
+.mece-split { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--any-forest); }
+.mece-split > div { padding: 12px 16px; }
+.mece-split > div + div { border-left: 1.5px solid var(--any-forest); }
+.mece-split b { display: block; font-size: var(--text-body); line-height: 1.25; }
+.mece-split span { display: block; margin-top: 4px; font-size: var(--text-caption); color: var(--text-muted); line-height: 1.35; }
+.wrap-cols .fig-cap { margin-top: 16px; }
+.wrap-cols + .bottom-note { margin-top: 32px; }
+@media screen and (max-width: 760px), screen and (orientation: portrait) {
+  .check-pile li { font-size: 17px; }
+  .mece-split b { font-size: 22px; }
+}
