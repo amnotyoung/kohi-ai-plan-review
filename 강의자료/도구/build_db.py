@@ -315,7 +315,7 @@ for prev, cur_ in zip(monthly, monthly[1:]):
             cur_["pnc1"] += 1
 
 
-# ---- 심은 이상값 (정답지: 강의자료/근거_DB_정답지.md)
+# ---- 심은 이상값 (정답지: 강의자료/근거/DB_정답지.md)
 row("BECORA", "2019-08")["anc1"] *= 10                                   # P1 자릿수 오입력
 for ym in ["2020-02", "2020-03", "2020-04"]:                               # P2 ANC4 > ANC1
     r = row("VERACRUZ", ym)
