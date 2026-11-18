@@ -12,7 +12,7 @@
 | `skills/plan-review/` | 사업계획서 검증 기준 | 평가·검증 요청 |
 
 연결된 도구
-- 데이터 조회 도구(ODA Intelligence): WHO·World Bank·OECD·IATI 공식 데이터, 한국 ODA 사업
+- ODA Intelligence 플러그인: WHO·World Bank 지표, OECD 개발재원, 한국 ODA 사업 지도, 재난·인도지원, KOICA 규정 검색·인용
 - 파서(kordoc): 새로 받은 HWP·HWPX·PDF·DOCX를 읽을 때
 
 ## 작업 규칙
@@ -21,7 +21,7 @@
 - `자료/`의 파일은 고치지 않는다
 - `데이터/`의 가상 데이터(`is_synthetic = 1`)를 쓰면 결과에 가상이라고 밝힌다
 - 분석에 쓴 코드는 `checks/`에 저장한다
-- 공식 통계의 현재 값은 데이터 조회 도구로 조회한다. `데이터/external_ref.csv`는 2026-11-07에 조회해 둔 기록이다
+- 공식 통계의 현재 값은 데이터 조회 도구로 조회한다. 모성사망비·신생아·5세 미만 사망률의 지정 연도는 get_health_observation_by_year로 확인하고 요청 주소와 조회 시각을 남긴다. `데이터/external_ref.csv`는 2026-11-07에 조회해 둔 기록이다
 
 ## 위키 갱신
 

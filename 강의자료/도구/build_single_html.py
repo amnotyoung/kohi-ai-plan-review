@@ -51,6 +51,13 @@ css = css.replace(
     f'url("{data_uri(SRC / "assets/fonts/PretendardVariable.woff2", "font/woff2")}")',
 )
 html = sync_student_prompts()
+html, note_count = re.subn(r'\s*<aside class="notes">.*?</aside>', "", html, flags=re.S)
+if not note_count or note_count != len(re.findall(r'<section class="slide(?:\s|")', html)):
+    raise ValueError("제출용 HTML을 만들 때 장별 노트를 모두 제거했는지 확인하세요.")
+html = re.sub(r'\s*<aside id="notes-panel"[^>]*></aside>', "", html)
+html = re.sub(r'\s*<button id="notes-toggle"[^>]*>.*?</button>', "", html)
+if 'id="notes-panel"' in html or 'id="notes-toggle"' in html:
+    raise ValueError("제출용 HTML에 발표자 노트 조작 요소가 남았습니다.")
 link = '<link rel="stylesheet" href="slides.css">'
 assert link in html
 html = html.replace(link, f"<style>\n{css}</style>")
@@ -66,7 +73,7 @@ db64 = base64.b64encode(db.read_bytes()).decode("ascii")
 for name in sorted(set(re.findall(r'<script src="assets/([^"]+\.js)"></script>', html))):
     code = (SRC / "assets" / name).read_text(encoding="utf-8")
     html = html.replace(f'<script src="assets/{name}"></script>', f"<script>\n{code}</script>")
-assert "assets/" not in re.sub(r"<aside class=\"notes\">.*?</aside>", "", html, flags=re.S), "인라인되지 않은 assets 참조가 남음"
+assert "assets/" not in html, "인라인되지 않은 assets 참조가 남음"
 
 # 작은 시연 칸과 큰 재생창이 같은 내장 영상을 사용한다.
 video_ids = sorted(set(re.findall(r'data-video="(V[0-9]+)"', html)))

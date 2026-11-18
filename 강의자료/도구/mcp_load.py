@@ -13,11 +13,11 @@ URL = "https://oda-mcp.fly.dev/oda-intelligence/v2/mcp"
 N = int(sys.argv[1])
 GAP = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0
 CALLS = int(sys.argv[3]) if len(sys.argv) > 3 else 1
-TOOLS = [("country_report_context", {"countryCode": "TL"}),
+TOOLS = [("get_health_observation_by_year", {"country": "TLS", "indicator": "WB:SH.DYN.NMRT", "year": 2019}),
          ("country_data_status", {"countryCode": "TL"}),
          ("oda_map_projects", {"country": "동티모르", "sector": "보건", "limit": 20}),
          ("dac_purpose_code_lookup", {"code": "122"}),
-         ("iati_query_country", {"countryCode": "TL", "limit": 20})]
+         ("country_list", {})]
 results = []
 lock = threading.Lock()
 
@@ -32,7 +32,15 @@ def post(body, session=None):
     t = time.time()
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
-            r.read()
+            raw = r.read().decode()
+            if "id" in body:
+                if "text/event-stream" in r.headers.get("Content-Type", ""):
+                    records = [json.loads(line[5:]) for line in raw.splitlines() if line.startswith("data:")]
+                else:
+                    records = [json.loads(raw)]
+                reply = next((m for m in records if m.get("id") == body["id"]), {})
+                if "result" not in reply or reply["result"].get("isError"):
+                    return "MCP error", None, time.time() - t
             return r.status, r.headers.get("Mcp-Session-Id"), time.time() - t
     except urllib.error.HTTPError as e:
         return e.code, None, time.time() - t
@@ -87,3 +95,5 @@ for name in ["initialize", "initialized", "tools/list", "tools/call"]:
     print(f"  {name:12s} 응답 {dict(c)}  성공 중앙값 {med:.1f}s  최대 {max(ok) if ok else 0:.1f}s")
 full = sum(1 for _, s in results if len(s) == 3 + CALLS and all(x[1] in (200, 202) for x in s))
 print(f"  끝까지 성공한 수강생: {full}/{N}")
+
+sys.exit(0 if full == N else 1)

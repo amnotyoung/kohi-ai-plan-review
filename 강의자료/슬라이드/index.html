@@ -223,10 +223,10 @@
   <h1 id="t11">보고서의 보건지표, 공식 통계와 맞을까?</h1>
   <div class="content">
     <figure class="table-shot"><img src="assets/dili-table8.png" alt="딜리 예비조사 PDF 29쪽 표 8 동티모르 모자보건 현황. 지표 10개의 값과 연도 및 출처. 모성사망비 142는 WHO, 2017, 신생아 사망률 20명과 5세 미만 사망률 44명은 World Bank, 2019"></figure>
-    <p class="bottom-note">WHO·World Bank는 통계를 API로 공개 · 오늘은 이 API들을 묶은 플러그인으로 조회</p>
+    <p class="bottom-note">WHO·World Bank는 통계를 API로 공개 · 오늘은 ODA Intelligence 플러그인으로 공식 통계 조회</p>
   </div>
   <footer><span>딜리 예비조사 PDF 29쪽(인쇄 31쪽) 표 8 · 동티모르 전국 지표</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">정량 검증의 첫 사례다. 딜리 보고서는 29쪽 표 8에 동티모르 전국의 모자보건 지표 10개를 출처와 함께 실었다. 사업의 필요성을 설명하는 숫자이므로 인용이 맞는지 먼저 확인한다. 출처 칸의 WHO와 World Bank는 공개 통계를 API로 제공하므로 같은 지표를 직접 조회할 수 있다. API는 15장에서 설명하고, 오늘은 시간을 아끼려고 여러 기관의 API를 묶은 ODA Intelligence 플러그인으로 조회한다고 예고한다. 조회하기 전에 다음 장에서 두 수치를 비교할 때 확인할 조건을 본다.</aside>
+  <aside class="notes">정량 검증의 첫 사례다. 딜리 보고서는 29쪽 표 8에 동티모르 전국의 모자보건 지표 10개를 출처와 함께 실었다. 사업의 필요성을 설명하는 숫자이므로 인용이 맞는지 먼저 확인한다. 출처 칸의 WHO와 World Bank는 공개 통계를 API로 제공하므로 같은 지표를 직접 조회할 수 있다. API는 15장에서 설명하고, 오늘은 시간을 아끼려고 여러 기관의 공개 자료를 연결한 ODA Intelligence 플러그인으로 조회한다고 예고한다. 조회하기 전에 다음 장에서 두 수치를 비교할 때 확인할 조건을 본다.</aside>
 </section>
 
 <!-- 13 -->
@@ -241,7 +241,7 @@
     <p class="bottom-note">같은 해의 값이 다르면 인용 당시 자료판 확인 · 재조회를 위해 출처와 조회일 기록</p>
   </div>
   <footer><span>딜리 예비조사 PDF 29쪽 표 8</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">표 8의 ‘WHO, 2017’만 보고 2017년이 통계의 기준연도인지 간행물의 발행연도인지 구별할 수 있는지 묻는다. 원문에서 확인할 항목을 짚은 뒤, 이 조건을 가지고 공식 통계를 조회할 도구를 설치한다.</aside>
+  <aside class="notes">표 8의 ‘WHO, 2017’만 보고 2017년이 통계의 기준연도인지 간행물의 발행연도인지 구별할 수 있는지 묻는다. 원문에서 확인할 항목을 짚은 뒤, 이 조건을 가지고 공식 통계를 조회할 도구를 연결한다.</aside>
 </section>
 
 <!-- 14 -->
@@ -253,26 +253,26 @@
       <li>설치 요청문 복사 후 대화창에 전송
         <div class="install-prompt"><p id="install-text" data-prompt-text="install">https://github.com/amnotyoung/oda-intelligence-plugin 이거 쓸래</p><button type="button" id="copy-install" data-copy-prompt="install-text" aria-describedby="install-text">문장 복사</button></div>
       </li>
-      <li>AI 앱의 안내에 따라 설치<small class="step-note">git 설치 창이 뜨면 ‘설치’를 누르고 AI에게 계속하라고 요청</small></li>
-      <li>설치가 끝나면 새 대화 열기</li>
+      <li>ODA Intelligence 설치 후 새 대화 열기</li>
+      <li>“ODA Intelligence로 동티모르의 2019년 신생아 사망률을 조회해줘.”</li>
     </ol>
-    <p class="completion"><span>완료 결과</span>AI 앱에서 ODA Intelligence 설치 확인</p>
+    <p class="completion"><span>완료 결과</span>호출 내역의 국가·연도와 공식 응답의 값 확인</p>
     <span id="copy-status" class="prompt-status" role="status"></span>
   </div>
-  <footer><span>설치 지연 시 15장 강사 화면으로 합류</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">새 대화창에서 설치 요청을 보낸다. ‘문장 복사’를 누른 뒤 ‘복사 완료’ 표시를 보고 붙여넣게 한다. git(명령어 라인 도구) 설치 창이 뜨면 ‘설치’를 누르고 AI에게 계속하라고 한다. 설치가 끝나면 새 대화를 열어 플러그인 목록에서 ODA Intelligence의 설치 상태를 확인한다. 이어지는 15장에서는 강사가 게이트웨이와 자료원의 관계를 짚는다. 실제 통계 조회는 16장에서 시작한다.</aside>
+  <footer><span>연결 지연 시 15장 강사 화면으로 합류</span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">ODA Intelligence 플러그인을 설치하고 새 대화를 연다. 강사 화면에서 호출 내역의 국가·지표·연도를 보여주고 공식 응답의 값과 대조한다. 이어 15장에서 두 기관의 API 요청 규격과 응답 예시를 연다.</aside>
 </section>
 
 <!-- 15 -->
 <section class="slide" data-layout="concept" aria-labelledby="plugin-architecture" hidden>
-  <h1 id="plugin-architecture">API를 품은 ODA Intelligence 플러그인</h1>
+  <h1 id="plugin-architecture">ODA Intelligence로 공식 API 조회하기</h1>
   <div class="content">
     <p class="lookup-question">API · 프로그램이 기관 서버에 데이터를 요청하고 받는 창구</p>
-    <figure class="lookup-diagram" aria-label="AI 앱이 플러그인의 조회 도구로 동티모르 모성사망비를 요청한다. ODA Intelligence 서버가 WHO 공식 통계 또는 저장된 관측값을 찾아 값·기준연도·출처를 앱에 돌려준다.">
+    <figure class="lookup-diagram" aria-label="AI 앱이 수강생용 조회 도구로 동티모르 모성사망비를 요청한다. ODA Intelligence 서버가 WHO 공식 통계 또는 저장된 관측값을 찾아 값·기준연도·출처를 앱에 돌려준다.">
       <div class="lookup-node"><svg viewBox="0 0 150 90" aria-hidden="true">
   <rect class="device-surface" x="17" y="8" width="113" height="68" rx="6"/><rect x="25" y="16" width="97" height="52" rx="2"/>
   <path class="device-highlight" d="M39 29h52v20H58l-9 8v-8H39z"/><path d="M49 38h30"/>
-  <path class="device-surface" d="M17 76h113l12 7H6z"/></svg><div><h2>내 AI 앱과 플러그인</h2><p>조회 도구 선택<br>국가·지표 전달</p></div></div>
+  <path class="device-surface" d="M17 76h113l12 7H6z"/></svg><div><h2>내 AI 앱</h2><p>조회 도구 선택<br>국가·지표 전달</p></div></div>
       <div class="lookup-link"><span>MCP 호출</span><svg viewBox="0 0 110 36" aria-hidden="true"><path d="M3 10h102m-8-7 9 7-9 7"/><path class="answer-arrow" d="M107 26H5m8-7-9 7 9 7"/></svg></div>
       <div class="lookup-node"><svg viewBox="0 0 150 90" aria-hidden="true">
   <rect class="device-surface" x="28" y="7" width="94" height="74" rx="6"/>
@@ -286,17 +286,17 @@
   <ellipse class="device-highlight" cx="75" cy="21" rx="43" ry="13"/>
   <path d="M32 39c0 8 19 14 43 14s43-6 43-14M32 57c0 8 19 14 43 14s43-6 43-14"/></svg><div><h2>공식 자료원</h2><p>이 질문의 출처<br>WHO GHO 모성사망비</p></div></div>
     </figure>
-    <div class="lookup-result"><p><b>실무</b> 필요한 기관의 API를 직접 연결해 내 도구로</p><p><b>오늘</b> 여러 API를 묶은 플러그인으로 설치 한 번 · 강의 시간 절약용</p></div>
+    <div class="lookup-result"><p><b>실무</b> 필요한 기관의 API를 직접 연결해 내 도구로</p><p><b>오늘</b> 공개 자료 조회 도구 22개 · 보건통계, ODA 사업, KOICA 규정 등</p></div>
   </div>
-  <footer><span>MCP는 AI의 외부 도구 호출 규약 · 기관별 API 이용 경로: 실습_요청문.md ‘심화 참고’</span><span class="right"><span class="pg"></span></span></footer>
-  <aside class="notes">이 장은 강사가 설명한다. 정량 검증은 결국 API로 한다. API는 사람이 누리집에서 표를 찾아 내려받는 대신, 프로그램이 기관 서버에 ‘이 나라, 이 지표, 이 연도’를 요청하고 값을 받아 오는 창구다. WHO·World Bank·OECD는 통계를 API로 공개한다. 실무에서는 필요한 기관의 API를 직접 연결해 자기 도구를 만드는 것이 바람직하다. 오늘은 기관마다 신청하고 연결할 시간이 없으므로, 여러 API를 하나로 묶은 ODA Intelligence 플러그인을 쓴다. 이 플러그인은 강의용이며 장기 제공 서비스가 아니다. 동티모르 모성사망비 질문 하나로 그림을 따라간다. 위 화살표를 따라 국가와 지표가 전달되는 경로를, 아래 화살표를 따라 값과 출처가 돌아오는 경로를 짚는다. 맨 오른쪽 구간이 공식 API다. 서버가 보관한 값도 있으므로 응답의 기준연도를 확인한다. 기관별 API 신청 경로는 실습_요청문.md의 ‘심화 참고’에 있다. 다음 장에서 수강생이 직접 첫 조회를 한다.</aside>
+  <footer><span>공식 API 열어보기　<a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures" target="_blank" rel="noopener noreferrer">World Bank 요청 예시</a> · <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.DYN.NMRT?date=2019&amp;format=json" target="_blank" rel="noopener noreferrer">동티모르 신생아 사망률 응답</a> · <a href="https://www.who.int/data/gho/info/gho-odata-api" target="_blank" rel="noopener noreferrer">WHO GHO 조회 예시</a></span><span class="right"><span class="pg"></span></span></footer>
+  <aside class="notes">이 장은 강사가 설명한다. 정량 검증은 결국 API로 한다. API는 사람이 누리집에서 표를 찾아 내려받는 대신, 프로그램이 기관 서버에 ‘이 나라, 이 지표, 이 연도’를 요청하고 값을 받아 오는 창구다. WHO·World Bank·OECD는 통계를 API로 공개한다. 실무에서는 필요한 기관의 API를 직접 연결해 자기 도구를 만드는 것이 바람직하다. 플러그인에는 보건·개발지표, OECD, 한국 ODA 지도, 재난·인도지원, KOICA 규정 조회가 함께 있다. 동티모르 모성사망비 질문 하나로 그림을 따라간다. 위 화살표를 따라 국가와 지표가 전달되는 경로를, 아래 화살표를 따라 값과 출처가 돌아오는 경로를 짚는다. 맨 오른쪽 구간이 공식 API다. 하단의 ‘World Bank 요청 예시’를 새 탭으로 열고 Date and Date-Range에서 주소에 국가·지표·연도를 넣는 부분을 짚는다. 이어 ‘동티모르 신생아 사망률 응답’을 열어 주소의 TLS·SH.DYN.NMRT·2019와 응답의 countryiso3code·indicator.id·date를 대조하고 value를 읽는다. ‘WHO GHO 조회 예시’의 Example 4와 5에서는 지표 코드로 자료를 고르고 필터로 범위를 좁히는 부분을 보여준다. 슬라이드 탭으로 돌아와 이 요청을 AI의 조회 도구가 대신 수행한다고 연결한다. 서버가 보관한 값도 있으므로 응답의 기준연도를 확인한다. 기관별 API 신청 경로는 실습_요청문.md의 ‘심화 참고’에 있다. 다음 장에서 표 8 전체로 대조 범위를 넓힌다.</aside>
 </section>
 
 <!-- 16 -->
 <section class="slide" data-layout="exercise" aria-labelledby="lookup-exercise" hidden>
   <h1 id="lookup-exercise">선택 실습 1 · 표 8을 공식 통계와 대조</h1>
   <div class="content ex-grid">
-    <div class="prompt-guide"><p class="guide-location">플러그인을 설치한 AI 앱 · 새 대화</p>
+    <div class="prompt-guide"><p class="guide-location">ODA Intelligence를 설치한 AI 앱 · 새 대화</p>
       <div class="student-prompt"><p id="ex14-compare" data-prompt-text="compare">딜리 보고서 29쪽 표 8의 보건지표가 공식 통계와 맞는지 확인해줘.</p><button type="button" data-copy-prompt="ex14-compare" aria-describedby="ex14-compare">문장 복사</button></div>
       <p class="prompt-status" role="status"></p>
       <p class="practice-outcome"><b>완료</b> 지표마다 판정과 출처·연도 읽기</p><p class="practice-outcome"><b>막히면</b> 오른쪽 강사 실행 결과로 합류</p>
@@ -821,8 +821,10 @@
     counter.textContent = `${index + 1} / ${slides.length}`;
     document.querySelector('#prev').disabled = index === 0 && build === 0;
     document.querySelector('#next').disabled = index === slides.length - 1 && build >= maxBuild(slides[index]);
-    const note = slides[index].querySelector('.notes');
-    notesPanel.textContent = note && note.textContent.trim() ? note.textContent.trim() : '노트 없음';
+    if (notesPanel) {
+      const note = slides[index].querySelector('.notes');
+      notesPanel.textContent = note?.textContent.trim() || '노트 없음';
+    }
     if (!allVisible) {
       const scale = Math.min(viewport.clientWidth / 1280, viewport.clientHeight / 720);
       deck.style.transform = `translate(-50%, -50%) scale(${scale})`;
@@ -885,12 +887,13 @@
     else if (index > 0) move(index - 1, true);
   }
   function toggleNotes() {
+    if (!notesPanel) return;
     notesPanel.hidden = !notesPanel.hidden;
     notesToggle.setAttribute('aria-pressed', String(!notesPanel.hidden));
   }
   document.querySelector('#prev').addEventListener('click', backward);
   document.querySelector('#next').addEventListener('click', forward);
-  notesToggle.addEventListener('click', toggleNotes);
+  notesToggle?.addEventListener('click', toggleNotes);
   player.querySelector('.close').addEventListener('click', closeVideo);
   document.querySelectorAll('.play').forEach(b => b.addEventListener('click', () => openVideo(b.dataset.video)));
   document.querySelector('#fullscreen').addEventListener('click', async () => {

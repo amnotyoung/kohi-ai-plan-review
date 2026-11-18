@@ -1,12 +1,11 @@
 """수강생 요청문, 슬라이드(노트 제외), Git에 등록된 실습 파일을 한 ZIP으로 배포한다. (29장 도구 경로를 빼면서 실습_시작코드는 배포하지 않는다.)
 
-슬라이드는 제출용 HTML에서 강사 노트를 지워 만든다. 슬라이드를 고쳤으면 build_single_html.py를 먼저 실행한다.
+슬라이드는 강사 노트를 제외한 제출용 HTML을 그대로 사용한다. 슬라이드를 고쳤으면 build_single_html.py를 먼저 실행한다.
 """
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import os
-import re
 import subprocess
 import time
 
@@ -19,19 +18,15 @@ STUDENT_SLIDES = "AI사업계획서검증_슬라이드.html"
 
 
 def student_slides():
-    """제출용 HTML에서 장별 노트를 지우고 노트 버튼·패널을 숨긴다."""
+    """제출용 HTML의 최신 여부와 발표 노트 제외 여부를 확인한다."""
     newer = [p.name for p in (SLIDES / "index.html", SLIDES / "slides.css")
              if p.stat().st_mtime > SUBMITTED.stat().st_mtime]
     if newer:
         raise ValueError(f"{', '.join(newer)}가 제출용 HTML보다 새것입니다. build_single_html.py를 먼저 실행하세요.")
     html = SUBMITTED.read_text(encoding="utf-8")
-    html, count = re.subn(r'\s*<aside class="notes">.*?</aside>', "", html, flags=re.S)
-    if count == 0 or 'class="notes"' in html:
-        raise ValueError("슬라이드 노트를 지우지 못했습니다.")
-    hide = "<style>#notes-toggle, #notes-panel { display: none !important; }</style>\n</head>"
-    if html.count("</head>") != 1:
-        raise ValueError("슬라이드 HTML의 </head>를 확인하세요.")
-    return html.replace("</head>", hide)
+    if any(marker in html for marker in ('class="notes"', 'id="notes-panel"', 'id="notes-toggle"')):
+        raise ValueError("제출용 HTML에 발표자 노트가 있습니다. build_single_html.py를 먼저 실행하세요.")
+    return html
 
 
 def main():
