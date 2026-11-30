@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LLM Wiki 지식그래프 · 동티모르 모자보건</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <!-- 상단 헤더 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">LLM Wiki 지식그래프</h1>
+          <span id="source-badge" class="source-badge">GitHub Pages 기본 위키</span>
+        </div>
+      </div>
+      <div class="stats-bar" id="stats-bar" aria-label="위키 통계">
+        <span class="stat-pill"><strong id="stat-cards">0</strong> 문서카드</span>
+        <span class="stat-pill"><strong id="stat-nodes">0</strong> 노드</span>
+        <span class="stat-pill"><strong id="stat-edges">0</strong> 연결</span>
+        <span class="stat-pill stat-warn" id="stat-broken-wrap" hidden><strong id="stat-broken">0</strong> 깨진 링크</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-open-local" class="btn btn-primary" type="button" title="내 PC의 실습자료/wiki 폴더를 열어 AI가 갱신한 위키를 바로 확인합니다">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M2.5 5.5A1.5 1.5 0 0 1 4 4h3.4l1.6 1.8H16A1.5 1.5 0 0 1 17.5 7.3v7.2A1.5 1.5 0 0 1 16 16H4a1.5 1.5 0 0 1-1.5-1.5v-9Z"/>
+        </svg>
+        내 wiki 폴더 열기
+      </button>
+      <button id="btn-reload-local" class="btn btn-accent" type="button" hidden title="AI로 위키를 수정한 뒤 클릭하면 즉시 다시 읽어 변경 노드를 표시합니다">
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M16.5 10a6.5 6.5 0 1 1-1.6-4.3M16.5 4v3.2h-3.2"/>
+        </svg>
+        다시 불러오기
+      </button>
+      <button id="btn-reset-base" class="btn btn-ghost" type="button" hidden title="GitHub Pages 기본 위키로 돌아갑니다">
+        기본 위키로
+      </button>
+      <button id="btn-help" class="btn btn-ghost" type="button">사용 안내</button>
+      <input id="fallback-dir-input" type="file" webkitdirectory multiple hidden />
+    </div>
+  </header>
+
+  <!-- 로컬 폴더 갱신 비교 배너 -->
+  <div id="diff-banner" class="diff-banner" hidden>
+    <div class="diff-banner-info">
+      <span class="diff-dot"></span>
+      <span id="diff-summary">로컬 wiki/ 폴더를 불러왔습니다.</span>
+      <span class="diff-privacy">브라우저 안에서만 읽으며 외부로 전송하지 않습니다.</span>
+    </div>
+    <div class="diff-banner-actions">
+      <button id="btn-filter-changed" class="btn-mini" type="button">변경 노드만 강조</button>
+      <button id="btn-open-log" class="btn-mini" type="button">갱신 기록(log) 보기</button>
+    </div>
+  </div>
+
+  <!-- 메인 3단 워크스페이스 -->
+  <main class="workspace" id="workspace">
+    <!-- 좌측 탐색 패널 -->
+    <aside class="sidebar" id="sidebar" aria-label="위키 탐색">
+      <div class="sidebar-top">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.2 3.2"/>
+          </svg>
+          <input id="search-input" type="search" placeholder="페이지 제목·본문 검색 ( / )" autocomplete="off" />
+        </div>
+
+        <div class="quick-links">
+          <div class="section-label">바로 보기</div>
+          <div class="quick-grid">
+            <button class="quick-chip" data-open="딜리_우리정부_KOICA전략" data-mode="local1" type="button">딜리 정책 부합성</button>
+            <button class="quick-chip" data-open="딜리_과거사업_교훈" data-mode="local1" type="button">아이나로 교훈 연결</button>
+            <button class="quick-chip" data-open="README" data-mode="keep" type="button">위키 목차 (README)</button>
+            <button class="quick-chip" data-open="log" data-mode="keep" type="button">갱신 기록 (log)</button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="section-label">문서 그룹</div>
+          <div class="filter-chips" id="filter-chips"></div>
+        </div>
+      </div>
+
+      <div class="list-header">
+        <span id="list-count">페이지 0개</span>
+        <button id="btn-clear-filter" class="text-link" type="button" hidden>필터 초기화</button>
+      </div>
+      <ul class="page-list" id="page-list"></ul>
+    </aside>
+
+    <!-- 중앙 지식그래프 캔버스 -->
+    <section class="graph-stage" aria-label="지식그래프">
+      <div class="graph-toolbar">
+        <div class="segmented" role="tablist" aria-label="그래프 보기 모드">
+          <button class="seg-btn active" data-graph-mode="global" role="tab" aria-selected="true" type="button">전체 그래프</button>
+          <button class="seg-btn" data-graph-mode="local1" role="tab" aria-selected="false" type="button">로컬 1단계</button>
+          <button class="seg-btn" data-graph-mode="local2" role="tab" aria-selected="false" type="button">로컬 2단계</button>
+        </div>
+        <div class="graph-context" id="graph-context">노드를 클릭하면 오른쪽에 문서가 열립니다 · 더블클릭하면 로컬 그래프</div>
+      </div>
+
+      <canvas id="graph-canvas"></canvas>
+
+      <!-- 호버 툴팁 -->
+      <div id="graph-tooltip" class="graph-tooltip" hidden></div>
+
+      <!-- 좌하단 범례 -->
+      <div class="graph-legend" id="graph-legend">
+        <div class="legend-title">범례</div>
+        <div class="legend-items" id="legend-items"></div>
+      </div>
+
+      <!-- 우하단 캔버스 컨트롤 -->
+      <div class="graph-controls" aria-label="그래프 조작">
+        <button id="btn-toggle-sidebar" class="ctrl-btn" type="button" title="목록 패널 접기/펼치기">목록</button>
+        <button id="btn-label-mode" class="ctrl-btn" type="button" title="라벨 표시 방식 전환">라벨: 자동</button>
+        <button id="btn-relayout" class="ctrl-btn" type="button" title="그래프 배치 재정돈">정돈</button>
+        <button id="btn-zoom-in" class="ctrl-btn" type="button" title="확대">+</button>
+        <button id="btn-zoom-out" class="ctrl-btn" type="button" title="축소">−</button>
+        <button id="btn-zoom-fit" class="ctrl-btn" type="button" title="화면에 맞추기">맞춤</button>
+      </div>
+    </section>
+
+    <!-- 우측 문서 뷰어 -->
+    <aside class="reader" id="reader" aria-label="문서 본문">
+      <div class="reader-empty" id="reader-empty">
+        <div class="empty-badge">LLM Wiki</div>
+        <h2>문서를 선택해 탐색하세요</h2>
+        <p>왼쪽 목록이나 가운데 지식그래프에서 노드를 클릭하면 원문 요약과 출처 쪽수, 앞뒤로 연결된 페이지(백링크)가 표시됩니다.</p>
+        <div class="empty-tips">
+          <div class="tip-card">
+            <strong>1. 탐색하기</strong>
+            <span>노드를 클릭해 문서를 읽고, 본문 안의 <code>[[링크]]</code>나 <b>로컬 1단계</b> 버튼으로 연결된 근거 문서를 따라가세요.</span>
+          </div>
+          <div class="tip-card">
+            <strong>2. 갱신 확인하기</strong>
+            <span>AI 앱에서 <code>실습자료/wiki/</code>를 갱신한 뒤 상단의 <b>내 wiki 폴더 열기</b>를 누르면 새로 추가·수정된 노드가 즉시 강조됩니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reader-content" id="reader-content" hidden>
+        <div class="reader-header">
+          <div class="reader-header-top">
+            <div class="reader-nav">
+              <button id="btn-history-back" class="icon-btn" type="button" disabled title="이전 문서로">←</button>
+              <span id="reader-group-badge" class="group-badge"></span>
+              <span id="reader-diff-badge" class="diff-badge" hidden></span>
+            </div>
+            <div class="reader-header-actions">
+              <button id="btn-focus-local" class="btn-mini" type="button" title="이 문서와 연결된 노드만 그래프로 보기">로컬 그래프</button>
+              <button id="btn-close-reader" class="icon-btn" type="button" title="문서 패널 닫기">×</button>
+            </div>
+          </div>
+          <h2 id="reader-title" class="reader-title"></h2>
+          <div id="reader-filename" class="reader-filename"></div>
+        </div>
+
+        <div class="reader-scroll" id="reader-scroll">
+          <div id="reader-meta" class="meta-card" hidden></div>
+          <div id="reader-broken" class="broken-alert" hidden></div>
+          <article id="reader-body" class="markdown-body"></article>
+
+          <section class="connections-section" id="reader-connections">
+            <div class="conn-group">
+              <h3>이 문서가 연결한 페이지 <span id="out-count" class="count-tag">0</span></h3>
+              <div id="out-links" class="conn-chips"></div>
+            </div>
+            <div class="conn-group">
+              <h3>이 문서를 참조하는 페이지 (백링크) <span id="in-count" class="count-tag">0</span></h3>
+              <div id="in-links" class="conn-chips"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 사용 안내 모달 -->
+  <div id="help-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+      <div class="modal-head">
+        <h2 id="help-modal-title">Obsidian 없이 LLM Wiki 탐색 및 갱신하기</h2>
+        <button id="btn-close-help" class="icon-btn" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-step">
+          <div class="help-num">1</div>
+          <div>
+            <h3>지식그래프 바로 탐색 (설치 없음)</h3>
+            <p>이 페이지에는 <code>실습자료/wiki/</code>의 모든 문서와 <code>[[위키링크]]</code>가 미리 담겨 있습니다. 노드를 클릭해 문서를 읽고, <b>더블클릭</b>하거나 상단의 <b>로컬 1단계</b>를 눌러 특정 문서가 어떤 기준·선행사업과 연결되는지 확인하세요.</p>
+          </div>
+        </div>
+        <div class="help-step">
+          <div class="help-num">2</div>
+          <div>
+            <h3>AI로 위키 갱신 후 즉시 확인 (GitHub 로그인 없음)</h3>
+            <p>AI 앱(Claude·Codex 등)에서 <code>실습자료/</code> 폴더를 열고 <b>“새 문서를 위키에 갱신해줘”</b>라고 요청하세요. 작업이 끝나면 이 페이지 상단의 <b>내 wiki 폴더 열기</b> 버튼으로 내 PC의 <code>실습자료/wiki/</code> 폴더를 선택합니다.</p>
+            <ul>
+              <li>새로 생성된 노드는 <span class="badge-inline added">NEW</span>, 수정된 노드는 <span class="badge-inline modified">MOD</span>로 즉시 강조됩니다.</li>
+              <li>이후 위키를 한 번 더 수정하면 <b>다시 불러오기</b> 버튼 한 번으로 최신 상태를 반영합니다.</li>
+              <li>모든 파일은 내 브라우저 안에서만 읽히며 외부 서버로 전송되지 않습니다.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-step">
+          <div class="help-num">3</div>
+          <div>
+            <h3>실무 팀용: 내 GitHub Pages로 자동 배포</h3>
+            <p>이 저장소를 GitHub에서 <b>Fork</b>한 뒤 <code>Settings → Pages → Source: GitHub Actions</code>를 켜 두면, <code>실습자료/wiki/</code>를 수정해 Push할 때마다 그래프와 웹 페이지가 자동으로 다시 빌드·배포됩니다.</p>
+          </div>
+        </div>
+        <div class="help-shortcuts">
+          <span><kbd>/</kbd> 검색</span>
+          <span><kbd>Esc</kbd> 창 닫기</span>
+          <span><kbd>드래그</kbd> 이동</span>
+          <span><kbd>휠</kbd> 확대/축소</span>
+          <span><kbd>더블클릭</kbd> 로컬 그래프</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="wiki-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
