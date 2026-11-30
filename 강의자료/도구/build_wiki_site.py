@@ -11,13 +11,16 @@ import json
 import math
 import random
 import re
+import shutil
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WIKI_DIR = ROOT / "실습자료" / "wiki"
+SLIDES_SRC = ROOT / "강의자료" / "슬라이드"
 OUT_DIR = ROOT / "docs"
 OUT_FILE = OUT_DIR / "wiki-data.js"
+SLIDES_OUT = OUT_DIR / "slides"
 META_PAGES = {"README", "log"}
 
 WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]")
@@ -221,6 +224,35 @@ def build() -> dict:
     }
 
 
+def build_slides() -> None:
+    """강사 발표자 노트를 제외한 웹용 강의 슬라이드를 docs/slides/에 생성한다."""
+    src_html = SLIDES_SRC / "index.html"
+    if not src_html.exists():
+        print("슬라이드 원본이 없어 건너뜁니다:", src_html)
+        return
+
+    html = src_html.read_text(encoding="utf-8")
+    html, note_count = re.subn(r'\s*<aside class="notes">.*?</aside>', "", html, flags=re.S)
+    slide_count = len(re.findall(r'<section class="slide(?:\s|")', html))
+    if not note_count or note_count != slide_count:
+        raise ValueError(f"슬라이드 노트 제거 불일치: 노트 {note_count}개 / 슬라이드 {slide_count}장")
+    html = re.sub(r'\s*<aside id="notes-panel"[^>]*></aside>', "", html)
+    html = re.sub(r'\s*<button id="notes-toggle"[^>]*>.*?</button>', "", html)
+    if any(m in html for m in ('class="notes"', 'id="notes-panel"', 'id="notes-toggle"')):
+        raise ValueError("발표자 노트 요소가 남아 있습니다.")
+
+    if SLIDES_OUT.exists():
+        shutil.rmtree(SLIDES_OUT)
+    SLIDES_OUT.mkdir(parents=True, exist_ok=True)
+    (SLIDES_OUT / "index.html").write_text(html, encoding="utf-8")
+    shutil.copy2(SLIDES_SRC / "slides.css", SLIDES_OUT / "slides.css")
+
+    ignore = shutil.ignore_patterns(".DS_Store")
+    shutil.copytree(SLIDES_SRC / "assets", SLIDES_OUT / "assets", ignore=ignore)
+    shutil.copytree(SLIDES_SRC / "media", SLIDES_OUT / "media", ignore=ignore)
+    print(f"생성 완료: {SLIDES_OUT.relative_to(ROOT)}/ ({slide_count}장, 발표자 노트 제외, 영상 스트리밍)")
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / ".nojekyll").touch()
@@ -234,6 +266,7 @@ def main() -> None:
         f"({st['totalFiles']}개 파일, 그래프 {st['graphNodes']}노드 / {st['edges']}연결, "
         f"문서카드 {st['cards']}개, {size_kb:.1f} KB)"
     )
+    build_slides()
 
 
 if __name__ == "__main__":

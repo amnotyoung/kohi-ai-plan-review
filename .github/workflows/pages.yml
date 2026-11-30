@@ -5,6 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "실습자료/wiki/**"
+      - "강의자료/슬라이드/**"
       - "docs/**"
       - "강의자료/도구/build_wiki_site.py"
       - ".github/workflows/pages.yml"
