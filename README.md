@@ -59,3 +59,15 @@ zsh 강의자료/도구/gateway_class_mode.sh on   # off | status
 
 - **ODA Intelligence 플러그인**: https://github.com/amnotyoung/oda-intelligence-plugin (WHO GHO · World Bank · OECD DAC/CRS · 한국 ODA 사업 지도 · KOICA 규정 조회)
 - **kordoc 파서**: https://github.com/chrisryugj/kordoc (HWP · HWPX · PDF · DOCX 표 구조 보존 Markdown 변환)
+
+---
+
+## 라이선스
+
+| 구분 | 적용 범위 | 라이선스 |
+|---|---|---|
+| **코드·도구·웹 뷰어** | `docs/`, `강의자료/도구/`, `실습자료/checks/`, `.github/workflows/` | [MIT License](LICENSE) |
+| **강의자료·문서·스킬** | 강의 슬라이드, 발표구성안, `실습_요청문.md`, `실습자료/skills/`, `실습자료/wiki/` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko) |
+| **제3자 원문 및 서드파티** | `실습자료/자료/`(KOICA 공공누리 제4유형, WHO CC BY-NC-SA 3.0 IGO 등), `Pretendard`(OFL), `sql.js`(MIT) | 각 원출처 이용 조건 ([출처.md](실습자료/자료/출처.md)) |
+
+자세한 범위와 예외 사항은 [LICENSE-CONTENT.md](LICENSE-CONTENT.md)를 참조하세요.
