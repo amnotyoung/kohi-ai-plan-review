@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const GROUPS = {
+  const KOHI_GROUPS = {
     card:   { label: "문서 카드",     color: "#101d14", stroke: "#101d14", isCard: true },
     dili:   { label: "딜리 예비조사", color: "#a1b61c", stroke: "#101d14" },
     ainaro: { label: "아이나로 평가", color: "#2b7a78", stroke: "#1c5452" },
@@ -11,9 +11,24 @@
     dac:    { label: "OECD DAC 기준", color: "#7a5299", stroke: "#54366b" },
     other:  { label: "기타·새 문서",  color: "#d9534f", stroke: "#9e3330" },
   };
-  const GROUP_ORDER = ["card", "dili", "ainaro", "koica", "nhssp", "stats", "dac", "other"];
-  const META_PAGES = new Set(["README", "log"]);
+  const KOHI_GROUP_ORDER = ["card", "dili", "ainaro", "koica", "nhssp", "stats", "dac", "other"];
+
+  const DYNAMIC_PALETTE = [
+    { color: "#a1b61c", stroke: "#101d14" },
+    { color: "#2b7a78", stroke: "#1c5452" },
+    { color: "#3563a8", stroke: "#224273" },
+    { color: "#c87d28", stroke: "#8f5616" },
+    { color: "#7a5299", stroke: "#54366b" },
+    { color: "#688270", stroke: "#45594b" },
+    { color: "#c44d56", stroke: "#872f36" },
+    { color: "#1d8a99", stroke: "#115b66" },
+    { color: "#7c6a46", stroke: "#52452b" },
+    { color: "#4f6d9a", stroke: "#314666" },
+  ];
+
+  const META_NAMES = new Set(["readme", "index", "log"]);
   const WIKILINK_RE = /\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/g;
+  const MDLINK_RE = /(?<!!)\[[^\]]+\]\(([^)#\s]+\.md)(?:#[^)]+)?\)/g;
   const H1_RE = /^#\s+(.+)$/m;
 
   const BASE_DATA = window.WIKI_DATA;
@@ -25,11 +40,16 @@
   // 상태
   const state = {
     isLocal: false,
+    isExternalWiki: false, // 기본(동티모르) 위키와 다른 별도 LLM Wiki 프로젝트 여부
     localDirName: "",
     localDirHandle: null,
+    localBaseline: null,   // 외부 위키를 처음 열었을 때의 스냅샷 (다시 불러오기 Diff용)
+    groups: { ...KOHI_GROUPS },
+    groupOrder: [...KOHI_GROUP_ORDER],
     pages: {},
+    targetResolver: new Map(), // 소문자/상대경로/파일명 -> page.id
     backlinks: {},
-    graphNodes: [],        // [{ id, x, y, vx, vy, r, degree, group, isCard, diffStatus }]
+    graphNodes: [],        // [{ id, x, y, r, degree, group, isCard, diffStatus }]
     nodeMap: new Map(),    // id -> node
     edges: [],             // [{ a, b, isNew }]
     removedIds: [],
@@ -37,17 +57,13 @@
     hoveredId: null,
     history: [],
     graphMode: "global",   // 'global' | 'local1' | 'local2'
-    groupFilter: "all",    // 'all' | groupKey
+    groupFilter: "all",
     changedOnly: false,
     searchQuery: "",
     labelMode: "auto",     // 'auto' | 'all' | 'cards'
-    // 카메라 (월드 좌표 -> 화면 좌표)
     cam: { x: 0, y: 0, scale: 1 },
-    // 드래그 상태
     drag: { active: false, type: null, node: null, startX: 0, startY: 0, camX: 0, camY: 0, moved: false },
-    // 로컬 서브그래프 좌표 오버라이드 (로컬 모드에서 보기 좋게 펼침)
     localPos: new Map(),
-    animating: false,
   };
 
   // DOM 참조
@@ -69,6 +85,7 @@
     btnFilterChanged: document.getElementById("btn-filter-changed"),
     btnOpenLog: document.getElementById("btn-open-log"),
     searchInput: document.getElementById("search-input"),
+    quickGrid: document.getElementById("quick-grid"),
     filterChips: document.getElementById("filter-chips"),
     listCount: document.getElementById("list-count"),
     btnClearFilter: document.getElementById("btn-clear-filter"),
@@ -109,8 +126,13 @@
   const ctx = el.canvas.getContext("2d");
 
   // ---------- 유틸리티 ----------
-  function classifyGroup(pageId) {
-    if (META_PAGES.has(pageId)) return "meta";
+  function isMetaName(pageId) {
+    const base = pageId.split("/").pop().toLowerCase();
+    return META_NAMES.has(base);
+  }
+
+  function classifyKohiGroup(pageId) {
+    if (isMetaName(pageId)) return "meta";
     if (pageId.startsWith("문서_")) return "card";
     if (pageId.startsWith("딜리_")) return "dili";
     if (pageId.startsWith("아이나로_")) return "ainaro";
@@ -129,21 +151,37 @@
     const raw = normalized.slice(4, end);
     const body = normalized.slice(end + 4).replace(/^\n+/, "");
     const meta = {};
+    let currentKey = null;
+
     for (const line of raw.split("\n")) {
+      const listMatch = /^\s*-\s+(.+)$/.exec(line);
+      if (listMatch && currentKey) {
+        const val = listMatch[1].trim().replace(/^["']|["']$/g, "");
+        meta[currentKey] = meta[currentKey] ? `${meta[currentKey]}, ${val}` : val;
+        continue;
+      }
       const idx = line.indexOf(":");
-      if (idx > 0) {
-        meta[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+      if (idx > 0 && !line.startsWith(" ")) {
+        const k = line.slice(0, idx).trim();
+        let v = line.slice(idx + 1).trim();
+        v = v.replace(/^["']|["']$/g, "");
+        meta[k] = v;
+        currentKey = k;
       }
     }
     return { meta, body };
   }
 
   function escapeHtml(str) {
-    return str
+    return String(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function stripQuotes(s) {
+    return s.replace(/^["']|["']$/g, "").trim();
   }
 
   let toastTimer = null;
@@ -154,89 +192,365 @@
     toastTimer = setTimeout(() => { el.toast.hidden = true; }, 3200);
   }
 
-  // ---------- 위키 데이터 로드 & Diff ----------
+  // 상대 마크다운 경로 해석 (예: ../concepts/foo.md -> concepts/foo)
+  function resolveRelativeMdPath(fromRelPath, href) {
+    if (/^(https?:|mailto:|#)/i.test(href)) return null;
+    const clean = href.split("#")[0].split("?")[0];
+    if (!clean.toLowerCase().endsWith(".md")) return null;
+    const baseParts = (fromRelPath || "").split("/").slice(0, -1);
+    const relParts = clean.split("/");
+    const stack = [...baseParts];
+    for (const seg of relParts) {
+      if (!seg || seg === ".") continue;
+      if (seg === "..") stack.pop();
+      else stack.push(seg);
+    }
+    return stack.join("/").replace(/\.md$/i, "");
+  }
+
+  // ---------- 동적 그룹 & 전체 레이아웃 ----------
+  function buildDynamicGroups(entries) {
+    const folderCounts = new Map();
+    for (const e of entries) {
+      if (e.isMeta) continue;
+      const gKey = e.dynamicGroup;
+      folderCounts.set(gKey, (folderCounts.get(gKey) || 0) + 1);
+    }
+
+    const groups = {};
+    const order = [];
+    const sortedKeys = Array.from(folderCounts.keys()).sort((a, b) => {
+      if (a === "hub") return -1;
+      if (b === "hub") return 1;
+      if (a === "root") return -1;
+      if (b === "root") return 1;
+      return (folderCounts.get(b) || 0) - (folderCounts.get(a) || 0) || a.localeCompare(b, "ko");
+    });
+
+    let palIdx = 0;
+    for (const k of sortedKeys) {
+      if (k === "hub") {
+        groups[k] = { label: "허브·개요", color: "#101d14", stroke: "#101d14", isCard: true };
+      } else {
+        const pal = DYNAMIC_PALETTE[palIdx % DYNAMIC_PALETTE.length];
+        palIdx++;
+        const label = k === "root" ? "루트 페이지" : k;
+        groups[k] = { label, color: pal.color, stroke: pal.stroke, isCard: false };
+      }
+      order.push(k);
+    }
+    return { groups, order };
+  }
+
+  function computeFullLayout(nodes, edges, groupOrder) {
+    const n = nodes.length;
+    if (n === 0) return;
+    if (n === 1) {
+      nodes[0].x = 0;
+      nodes[0].y = 0;
+      return;
+    }
+
+    // 그룹별 원형 앵커에 초기 배치 (결정적 시드)
+    const anchors = new Map();
+    const nonHub = groupOrder.filter((g) => g !== "card" && g !== "hub");
+    nonHub.forEach((g, idx) => {
+      const angle = (idx / Math.max(nonHub.length, 1)) * Math.PI * 2 - Math.PI / 2;
+      anchors.set(g, { x: Math.cos(angle) * 0.55, y: Math.sin(angle) * 0.55 });
+    });
+    anchors.set("card", { x: 0, y: 0 });
+    anchors.set("hub", { x: 0, y: 0 });
+
+    let seed = 42;
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+
+    const idxMap = new Map();
+    nodes.forEach((node, i) => {
+      idxMap.set(node, i);
+      const a = anchors.get(node.group) || { x: 0, y: 0 };
+      node.x = a.x + (rand() - 0.5) * 0.5;
+      node.y = a.y + (rand() - 0.5) * 0.5;
+    });
+
+    const area = 4.0;
+    const k = Math.sqrt(area / n) * 1.18;
+    let temp = 0.28;
+    const iters = n > 200 ? 110 : n > 100 ? 160 : 210;
+
+    for (let it = 0; it < iters; it++) {
+      const dxArr = new Float64Array(n);
+      const dyArr = new Float64Array(n);
+
+      for (let i = 0; i < n; i++) {
+        const xi = nodes[i].x;
+        const yi = nodes[i].y;
+        for (let j = i + 1; j < n; j++) {
+          let dx = xi - nodes[j].x;
+          let dy = yi - nodes[j].y;
+          let dist2 = dx * dx + dy * dy;
+          if (dist2 < 1e-6) {
+            dx = (rand() - 0.5) * 1e-2;
+            dy = (rand() - 0.5) * 1e-2;
+            dist2 = dx * dx + dy * dy;
+          }
+          const dist = Math.sqrt(dist2);
+          const f = (k * k) / dist;
+          const fx = (dx / dist) * f;
+          const fy = (dy / dist) * f;
+          dxArr[i] += fx;
+          dyArr[i] += fy;
+          dxArr[j] -= fx;
+          dyArr[j] -= fy;
+        }
+      }
+
+      for (const e of edges) {
+        const ia = idxMap.get(e.a);
+        const ib = idxMap.get(e.b);
+        if (ia === undefined || ib === undefined) continue;
+        const dx = e.a.x - e.b.x;
+        const dy = e.a.y - e.b.y;
+        const dist = Math.hypot(dx, dy) || 1e-4;
+        const f = (dist * dist) / (k * 1.15);
+        const fx = (dx / dist) * f;
+        const fy = (dy / dist) * f;
+        dxArr[ia] -= fx;
+        dyArr[ia] -= fy;
+        dxArr[ib] += fx;
+        dyArr[ib] += fy;
+      }
+
+      for (let i = 0; i < n; i++) {
+        dxArr[i] -= nodes[i].x * 0.08;
+        dyArr[i] -= nodes[i].y * 0.08;
+        const dl = Math.hypot(dxArr[i], dyArr[i]) || 1e-4;
+        const step = Math.min(dl, temp);
+        nodes[i].x += (dxArr[i] / dl) * step;
+        nodes[i].y += (dyArr[i] / dl) * step;
+      }
+      temp *= 0.985;
+    }
+
+    // 중심 정렬 & 정규화
+    let cx = 0, cy = 0;
+    for (const node of nodes) { cx += node.x; cy += node.y; }
+    cx /= n; cy /= n;
+    let maxR = 1e-4;
+    for (const node of nodes) {
+      node.x -= cx;
+      node.y -= cy;
+      maxR = Math.max(maxR, Math.hypot(node.x, node.y));
+    }
+    for (const node of nodes) {
+      node.x /= maxR;
+      node.y /= maxR;
+    }
+  }
+
+  // ---------- 위키 데이터 로드 & 스마트 Diff ----------
   function loadWikiData(rawPages, options = {}) {
-    const { isLocal = false, dirName = "", compareWithBase = false } = options;
+    const { isLocal = false, dirName = "", isReload = false } = options;
     state.isLocal = isLocal;
     state.localDirName = dirName;
 
-    const pages = {};
-    const allIds = new Set(Object.keys(rawPages));
-    const basePages = BASE_DATA.pages;
+    const rawIds = Object.keys(rawPages);
+    const baseIds = new Set(Object.keys(BASE_DATA.pages));
 
-    let addedCount = 0;
-    let modifiedCount = 0;
-    let totalBroken = 0;
+    // 현재 연 로컬 위키가 KOHI 기본 위키의 사본인지, 별도 프로젝트의 위키인지 자동 판별
+    let overlap = 0;
+    for (const id of rawIds) {
+      if (baseIds.has(id) && !isMetaName(id)) overlap++;
+    }
+    const nonMetaRawCount = rawIds.filter((id) => !isMetaName(id)).length || 1;
+    const isKohiWiki = !isLocal || (overlap / nonMetaRawCount >= 0.2);
+    state.isExternalWiki = isLocal && !isKohiWiki;
 
-    for (const id of Array.from(allIds).sort()) {
+    // Diff 기준선 결정:
+    // - KOHI 기본 위키 사본: BASE_DATA.pages와 비교
+    // - 별도 외부 위키: 처음 열 때는 기준선 스냅샷 저장(Diff 없음), '다시 불러오기' 시 기준선 대비 Diff 표시!
+    let baselinePages = null;
+    if (isLocal) {
+      if (isKohiWiki) {
+        baselinePages = BASE_DATA.pages;
+        state.localBaseline = null;
+      } else if (isReload && state.localBaseline) {
+        baselinePages = state.localBaseline;
+      } else {
+        // 외부 위키 첫 로드 → 스냅샷 저장
+        const snap = {};
+        for (const [id, p] of Object.entries(rawPages)) {
+          snap[id] = { id, content: p.content };
+        }
+        state.localBaseline = snap;
+        baselinePages = null;
+      }
+    } else {
+      state.localBaseline = null;
+    }
+
+    // 1단계: 메타데이터 및 타깃 리졸버 구축
+    const prePages = {};
+    const targetResolver = new Map();
+    const stemCounts = new Map();
+    for (const [id, src] of Object.entries(rawPages)) {
+      const stem = id.split("/").pop().toLowerCase();
+      stemCounts.set(stem, (stemCounts.get(stem) || 0) + 1);
+    }
+
+    for (const id of rawIds.sort()) {
       const src = rawPages[id];
       const content = src.content.replace(/\r\n/g, "\n");
       const { meta, body } = parseFrontmatter(content);
       const h1 = H1_RE.exec(body);
-      const title = src.title || (h1 ? h1[1].trim() : (meta["인용 표기"] || id.replace(/_/g, " ")));
-      const group = src.group || classifyGroup(id);
-      const isCard = id.startsWith("문서_");
-      const isMeta = META_PAGES.has(id);
+      const title = stripQuotes(src.title || meta.title || (h1 ? h1[1].trim() : (meta["인용 표기"] || id.split("/").pop().replace(/[_-]/g, " "))));
+      const relPath = src.relPath || `${id}.md`;
+      const folder = src.folder || (relPath.includes("/") ? relPath.split("/")[0] : "");
+      const isMeta = isMetaName(id);
+      const typeLower = (meta.type || "").toLowerCase();
+      const isCard = isKohiWiki
+        ? id.startsWith("문서_")
+        : (id.startsWith("문서_") || typeLower === "overview" || typeLower === "moc" || typeLower === "hub" || id.toLowerCase() === "overview");
 
-      // 링크 재파싱 (로컬 파일 편집을 반영하기 위해 항상 파싱)
+      const dynamicGroup = isMeta
+        ? "meta"
+        : isCard
+          ? "hub"
+          : (folder || typeLower || "root");
+
+      prePages[id] = {
+        id,
+        relPath,
+        folder,
+        title,
+        shortLabel: meta["인용 표기"] || (id.startsWith("문서_") ? id.slice(3) : id.split("/").pop()),
+        isCard,
+        isMeta,
+        dynamicGroup,
+        group: isKohiWiki ? (src.group || classifyKohiGroup(id)) : dynamicGroup,
+        meta,
+        content,
+        body,
+        x: typeof src.x === "number" ? src.x : (isKohiWiki && BASE_DATA.pages[id] && typeof BASE_DATA.pages[id].x === "number" ? BASE_DATA.pages[id].x : null),
+        y: typeof src.y === "number" ? src.y : (isKohiWiki && BASE_DATA.pages[id] && typeof BASE_DATA.pages[id].y === "number" ? BASE_DATA.pages[id].y : null),
+      };
+
+      // 다양한 링크 표기법 매핑 (정확 ID, 소문자 ID, 상대경로(확장자 제외), 단일 파일명)
+      targetResolver.set(id, id);
+      targetResolver.set(id.toLowerCase(), id);
+      const relNoExt = relPath.replace(/\.md$/i, "");
+      targetResolver.set(relNoExt, id);
+      targetResolver.set(relNoExt.toLowerCase(), id);
+      const stem = id.split("/").pop();
+      if (stemCounts.get(stem.toLowerCase()) === 1) {
+        targetResolver.set(stem, id);
+        targetResolver.set(stem.toLowerCase(), id);
+      }
+    }
+
+    // 동적/고정 그룹 팔레트 설정
+    if (isKohiWiki) {
+      state.groups = { ...KOHI_GROUPS };
+      state.groupOrder = [...KOHI_GROUP_ORDER];
+    } else {
+      const dyn = buildDynamicGroups(Object.values(prePages));
+      state.groups = dyn.groups;
+      state.groupOrder = dyn.order;
+    }
+
+    const resolveTarget = (raw, fromRelPath) => {
+      const cleaned = raw.trim().replace(/\.md$/i, "");
+      if (targetResolver.has(cleaned)) return targetResolver.get(cleaned);
+      if (targetResolver.has(cleaned.toLowerCase())) return targetResolver.get(cleaned.toLowerCase());
+      const stem = cleaned.split("/").pop();
+      if (targetResolver.has(stem)) return targetResolver.get(stem);
+      if (targetResolver.has(stem.toLowerCase())) return targetResolver.get(stem.toLowerCase());
+      if (fromRelPath) {
+        const rel = resolveRelativeMdPath(fromRelPath, raw);
+        if (rel && targetResolver.has(rel.toLowerCase())) return targetResolver.get(rel.toLowerCase());
+      }
+      return null;
+    };
+
+    // 2단계: 링크 파싱 & Diff 계산
+    const pages = {};
+    let addedCount = 0;
+    let modifiedCount = 0;
+    let totalBroken = 0;
+
+    for (const p of Object.values(prePages)) {
       const seen = new Set();
       const links = [];
       const brokenLinks = [];
+
+      // [[위키링크]] 파싱
       WIKILINK_RE.lastIndex = 0;
       let m;
-      while ((m = WIKILINK_RE.exec(content)) !== null) {
-        const target = m[1].trim();
-        if (!target || target === id || seen.has(target)) continue;
-        seen.add(target);
-        if (allIds.has(target)) links.push(target);
-        else brokenLinks.push(target);
+      while ((m = WIKILINK_RE.exec(p.content)) !== null) {
+        const rawTarget = m[1].trim();
+        if (!rawTarget) continue;
+        const resolved = resolveTarget(rawTarget, p.relPath);
+        if (resolved) {
+          if (resolved !== p.id && !seen.has(resolved)) {
+            seen.add(resolved);
+            links.push(resolved);
+          }
+        } else if (!seen.has(`broken:${rawTarget}`)) {
+          seen.add(`broken:${rawTarget}`);
+          brokenLinks.push(rawTarget);
+        }
       }
+
+      // [텍스트](상대경로.md) 마크다운 내부 링크도 위키에 존재하면 연결
+      MDLINK_RE.lastIndex = 0;
+      while ((m = MDLINK_RE.exec(p.content)) !== null) {
+        const rel = resolveRelativeMdPath(p.relPath, m[1]);
+        if (!rel) continue;
+        const resolved = resolveTarget(rel, p.relPath);
+        if (resolved && resolved !== p.id && !seen.has(resolved)) {
+          seen.add(resolved);
+          links.push(resolved);
+        }
+      }
+
       totalBroken += brokenLinks.length;
 
       let diffStatus = null;
-      if (compareWithBase) {
-        if (!basePages[id]) {
+      if (baselinePages) {
+        if (!baselinePages[p.id]) {
           diffStatus = "added";
           addedCount++;
-        } else if (basePages[id].content.replace(/\r\n/g, "\n").trim() !== content.trim()) {
+        } else if (baselinePages[p.id].content.replace(/\r\n/g, "\n").trim() !== p.content.trim()) {
           diffStatus = "modified";
           modifiedCount++;
         }
       }
 
-      pages[id] = {
-        id,
-        title,
-        shortLabel: meta["인용 표기"] || (isCard ? id.slice(3) : id),
-        group,
-        isCard,
-        isMeta,
-        meta,
+      pages[p.id] = {
+        ...p,
         links,
         brokenLinks,
-        content,
-        body,
         diffStatus,
-        x: typeof src.x === "number" ? src.x : (basePages[id] && typeof basePages[id].x === "number" ? basePages[id].x : null),
-        y: typeof src.y === "number" ? src.y : (basePages[id] && typeof basePages[id].y === "number" ? basePages[id].y : null),
       };
     }
 
-    const removedIds = compareWithBase
-      ? Object.keys(basePages).filter((id) => !allIds.has(id)).sort()
+    const removedIds = baselinePages
+      ? Object.keys(baselinePages).filter((id) => !pages[id]).sort()
       : [];
 
     // 백링크 계산
     const backlinks = {};
-    for (const id of allIds) backlinks[id] = [];
+    for (const id of Object.keys(pages)) backlinks[id] = [];
     for (const p of Object.values(pages)) {
       for (const target of p.links) {
         if (backlinks[target]) backlinks[target].push(p.id);
       }
     }
-    for (const id of allIds) backlinks[id].sort();
+    for (const id of Object.keys(backlinks)) backlinks[id].sort();
 
-    // 그래프 노드 & 엣지 (README, log 제외)
+    // 그래프 노드 & 엣지 (README, index, log 제외)
     const graphPages = Object.values(pages).filter((p) => !p.isMeta);
     const nodeMap = new Map();
     const graphNodes = graphPages.map((p) => {
@@ -249,8 +563,6 @@
         diffStatus: p.diffStatus,
         x: p.x,
         y: p.y,
-        vx: 0,
-        vy: 0,
         degree: 0,
         r: p.isCard ? 10 : 6,
       };
@@ -258,15 +570,28 @@
       return node;
     });
 
-    // 간선 (무방향 중복 제거)
+    // 이전 기준선 엣지 (신규 연결선 강조용)
     const baseEdgeSet = new Set();
-    if (compareWithBase) {
-      for (const bp of Object.values(basePages)) {
-        if (META_PAGES.has(bp.id)) continue;
-        for (const t of bp.links || []) {
-          if (META_PAGES.has(t)) continue;
-          const key = bp.id < t ? `${bp.id}||${t}` : `${t}||${bp.id}`;
-          baseEdgeSet.add(key);
+    if (baselinePages) {
+      for (const bp of Object.values(baselinePages)) {
+        if (isMetaName(bp.id)) continue;
+        const bLinks = bp.links || [];
+        if (bLinks.length > 0) {
+          for (const t of bLinks) {
+            if (isMetaName(t)) continue;
+            const key = bp.id < t ? `${bp.id}||${t}` : `${t}||${bp.id}`;
+            baseEdgeSet.add(key);
+          }
+        } else if (bp.content) {
+          WIKILINK_RE.lastIndex = 0;
+          let m;
+          while ((m = WIKILINK_RE.exec(bp.content)) !== null) {
+            const resolved = resolveTarget(m[1], bp.relPath);
+            if (resolved && !isMetaName(resolved) && resolved !== bp.id) {
+              const key = bp.id < resolved ? `${bp.id}||${resolved}` : `${resolved}||${bp.id}`;
+              baseEdgeSet.add(key);
+            }
+          }
         }
       }
     }
@@ -283,21 +608,24 @@
         edgeSeen.add(key);
         a.degree++;
         b.degree++;
-        edges.push({ a, b, isNew: compareWithBase && !baseEdgeSet.has(key) });
+        edges.push({ a, b, isNew: Boolean(baselinePages) && !baseEdgeSet.has(key) });
       }
     }
 
-    // 차수 기반 반지름
     for (const node of graphNodes) {
       node.r = node.isCard
         ? Math.min(14, 9 + Math.sqrt(node.degree) * 0.7)
         : Math.min(11, 5 + Math.sqrt(node.degree) * 0.85);
     }
 
-    // 좌표 없는 신규 노드를 연결 이웃 근처에 배치
-    const newNodes = [];
-    for (const node of graphNodes) {
-      if (node.x === null || node.y === null) {
+    // 레이아웃 계산
+    const missingCoordNodes = graphNodes.filter((n) => n.x === null || n.y === null);
+    if (missingCoordNodes.length > graphNodes.length * 0.45) {
+      // 전혀 다른 위키이거나 대부분 새 좌표 → 전체 2D Force-Directed 레이아웃 실행!
+      computeFullLayout(graphNodes, edges, state.groupOrder);
+    } else if (missingCoordNodes.length > 0) {
+      // 일부 신규 노드만 추가됨 → 연결 이웃 근처 배치 후 가볍게 완화
+      for (const node of missingCoordNodes) {
         const neighbors = [];
         for (const e of edges) {
           if (e.a === node && e.b.x !== null) neighbors.push(e.b);
@@ -314,34 +642,54 @@
           node.x = Math.cos(angle) * 0.85;
           node.y = Math.sin(angle) * 0.85;
         }
-        newNodes.push(node);
       }
+      state.graphNodes = graphNodes;
+      state.edges = edges;
+      relaxNodes(missingCoordNodes, 55);
     }
 
     state.pages = pages;
+    state.targetResolver = targetResolver;
     state.backlinks = backlinks;
     state.graphNodes = graphNodes;
     state.nodeMap = nodeMap;
     state.edges = edges;
     state.removedIds = removedIds;
-
-    // 신규 노드가 있으면 가볍게 힘 정돈
-    if (newNodes.length > 0) {
-      relaxNodes(newNodes, 50);
-    }
+    state.groupFilter = "all";
+    state.graphMode = "global";
+    state.localPos.clear();
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
+      const active = btn.dataset.graphMode === "global";
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
 
     // UI 갱신
-    updateHeaderUI({ addedCount, modifiedCount, removedCount: removedIds.length, totalBroken });
+    updateHeaderUI({
+      addedCount,
+      modifiedCount,
+      removedCount: removedIds.length,
+      totalBroken,
+      hasBaseline: Boolean(baselinePages),
+    });
+    renderQuickLinks(isKohiWiki);
     renderFilterChips();
     renderLegend();
     renderPageList();
 
-    // 기존 선택 페이지 유지 또는 해제
+    // 초기 선택 페이지 결정
     if (state.selectedId && state.pages[state.selectedId]) {
       openPage(state.selectedId, { pushHistory: false, keepMode: true });
-    } else if (newNodes.length > 0) {
-      // 새로 추가된 노드가 있으면 첫 신규 노드를 열어 보여줌!
-      openPage(newNodes[0].id, { pushHistory: false, keepMode: false });
+    } else if (baselinePages && missingCoordNodes.length > 0) {
+      openPage(missingCoordNodes[0].id, { pushHistory: false, keepMode: false });
+    } else if (state.isExternalWiki) {
+      const startPage = state.pages.overview || state.pages.index || state.pages.README;
+      if (startPage) openPage(startPage.id, { pushHistory: false, keepMode: true });
+      else {
+        state.selectedId = null;
+        el.readerContent.hidden = true;
+        el.readerEmpty.hidden = false;
+      }
     } else {
       state.selectedId = null;
       el.readerContent.hidden = true;
@@ -411,25 +759,14 @@
       showToast("로컬 그래프 배치를 정돈했습니다.");
       return;
     }
-    relaxNodes(state.graphNodes, 90);
-    // 재정규화
-    let cx = 0, cy = 0;
-    for (const n of state.graphNodes) { cx += n.x; cy += n.y; }
-    cx /= state.graphNodes.length;
-    cy /= state.graphNodes.length;
-    let maxR = 0.001;
-    for (const n of state.graphNodes) {
-      n.x -= cx; n.y -= cy;
-      maxR = Math.max(maxR, Math.hypot(n.x, n.y));
-    }
-    for (const n of state.graphNodes) { n.x /= maxR; n.y /= maxR; }
+    computeFullLayout(state.graphNodes, state.edges, state.groupOrder);
     fitCamera();
     drawGraph();
     showToast("전체 그래프 배치를 정돈했습니다.");
   }
 
   // ---------- 헤더 & 배너 UI ----------
-  function updateHeaderUI({ addedCount, modifiedCount, removedCount, totalBroken }) {
+  function updateHeaderUI({ addedCount, modifiedCount, removedCount, totalBroken, hasBaseline }) {
     const cards = state.graphNodes.filter((n) => n.isCard).length;
     el.statCards.textContent = cards;
     el.statNodes.textContent = state.graphNodes.length;
@@ -443,12 +780,23 @@
       el.btnResetBase.hidden = false;
       el.btnReloadLocal.hidden = !state.localDirHandle;
       el.diffBanner.hidden = false;
+
+      const hasLog = Boolean(state.pages.log);
+      el.btnOpenLog.hidden = !hasLog;
+
       const totalChanges = addedCount + modifiedCount + removedCount;
-      if (totalChanges > 0) {
+      if (hasBaseline && totalChanges > 0) {
+        const refLabel = state.isExternalWiki ? "이전 불러오기 대비" : "기본 위키 대비";
         el.diffSummary.innerHTML =
-          `기본 위키 대비 변경 감지: <strong>신규 +${addedCount}</strong> · <strong>수정 ~${modifiedCount}</strong>` +
+          `${refLabel} 변경 감지: <strong>신규 +${addedCount}</strong> · <strong>수정 ~${modifiedCount}</strong>` +
           (removedCount ? ` · <strong>삭제 -${removedCount}</strong>` : "");
         el.btnFilterChanged.hidden = false;
+      } else if (state.isExternalWiki) {
+        el.diffSummary.textContent =
+          `외부 위키(${state.localDirName})를 열었습니다. AI로 갱신한 뒤 ‘다시 불러오기’를 누르면 지금 시점 대비 변경 노드를 강조합니다.`;
+        el.btnFilterChanged.hidden = true;
+        state.changedOnly = false;
+        el.btnFilterChanged.classList.remove("active");
       } else {
         el.diffSummary.textContent =
           "기본 위키와 동일합니다. AI 앱에서 위키를 갱신한 뒤 ‘다시 불러오기’를 눌러 변화를 확인하세요.";
@@ -467,43 +815,97 @@
     }
   }
 
-  // ---------- 로컬 폴더 열기 (File System Access API + 폴백) ----------
+  // ---------- 동적 바로 보기 칩 ----------
+  function renderQuickLinks(isKohiWiki) {
+    let items = [];
+    if (isKohiWiki) {
+      items = [
+        { id: "딜리_우리정부_KOICA전략", label: "딜리 정책 부합성", mode: "local1" },
+        { id: "딜리_과거사업_교훈", label: "아이나로 교훈 연결", mode: "local1" },
+        { id: "README", label: "위키 목차 (README)", mode: "keep" },
+        { id: "log", label: "갱신 기록 (log)", mode: "keep" },
+      ].filter((x) => Boolean(state.pages[x.id]));
+    } else {
+      // 외부 위키: 핵심 진입점(overview/index/README/log) + 연결이 가장 많은 상위 노드
+      const hubs = [...state.graphNodes]
+        .sort((a, b) => (b.isCard - a.isCard) || (b.degree - a.degree))
+        .slice(0, 2);
+      for (const h of hubs) {
+        items.push({ id: h.id, label: h.shortLabel, mode: "local1" });
+      }
+      if (state.pages.index) items.push({ id: "index", label: "목차 (index)", mode: "keep" });
+      else if (state.pages.README) items.push({ id: "README", label: "목차 (README)", mode: "keep" });
+      if (state.pages.log) items.push({ id: "log", label: "갱신 기록 (log)", mode: "keep" });
+    }
+
+    el.quickGrid.innerHTML = items
+      .map((it) => `<button class="quick-chip" data-open="${escapeHtml(it.id)}" data-mode="${it.mode}" type="button" title="${escapeHtml(it.label)}">${escapeHtml(it.label)}</button>`)
+      .join("");
+  }
+
+  // ---------- 로컬 폴더 재귀 스캔 (File System Access API + 폴백) ----------
+  async function collectMdRecursive(dirHandle, prefix = "", depth = 0) {
+    const results = [];
+    if (depth > 5) return results;
+    for await (const [name, handle] of dirHandle.entries()) {
+      if (name.startsWith(".") || name === "node_modules" || name === "__pycache__") continue;
+      const relPath = prefix ? `${prefix}/${name}` : name;
+      if (handle.kind === "file" && name.toLowerCase().endsWith(".md")) {
+        results.push({ name, relPath, folder: prefix.split("/")[0] || "", handle });
+      } else if (handle.kind === "directory") {
+        const sub = await collectMdRecursive(handle, relPath, depth + 1);
+        results.push(...sub);
+      }
+    }
+    return results;
+  }
+
   async function readMarkdownFilesFromHandle(dirHandle) {
     let targetHandle = dirHandle;
     let label = dirHandle.name;
 
-    // 사용자가 실습자료/ 상위 폴더를 골랐을 때 wiki/ 자동 진입
-    const mdEntries = [];
-    let wikiSub = null;
+    // 상위 폴더(예: 실습자료/ 또는 llm-wiki/)를 골랐을 때 하위 wiki/ 폴더 자동 감지
+    let rootMdCount = 0;
+    let wikiSubHandle = null;
     for await (const [name, handle] of dirHandle.entries()) {
-      if (handle.kind === "file" && name.endsWith(".md")) {
-        mdEntries.push({ name, handle });
-      } else if (handle.kind === "directory" && name === "wiki") {
-        wikiSub = handle;
-      }
+      if (name.startsWith(".")) continue;
+      if (handle.kind === "file" && name.toLowerCase().endsWith(".md")) rootMdCount++;
+      else if (handle.kind === "directory" && name.toLowerCase() === "wiki") wikiSubHandle = handle;
     }
-    if (mdEntries.length === 0 && wikiSub) {
-      targetHandle = wikiSub;
-      label = `${dirHandle.name}/wiki`;
-      for await (const [name, handle] of wikiSub.entries()) {
-        if (handle.kind === "file" && name.endsWith(".md")) {
-          mdEntries.push({ name, handle });
-        }
+
+    if (wikiSubHandle && rootMdCount <= 3) {
+      const subFiles = await collectMdRecursive(wikiSubHandle);
+      if (subFiles.length > rootMdCount) {
+        targetHandle = wikiSubHandle;
+        label = `${dirHandle.name}/${wikiSubHandle.name}`;
+        return { rawPages: await buildRawPagesFromEntries(subFiles), label, targetHandle };
       }
     }
 
-    if (mdEntries.length === 0) {
-      throw new Error("선택한 폴더에 .md 위키 파일이 없습니다. 실습자료/wiki 폴더를 선택해 주세요.");
+    const entries = await collectMdRecursive(targetHandle);
+    if (entries.length === 0) {
+      throw new Error("선택한 폴더(하위 폴더 포함)에 .md 위키 파일이 없습니다.");
+    }
+    return { rawPages: await buildRawPagesFromEntries(entries), label, targetHandle };
+  }
+
+  async function buildRawPagesFromEntries(entries) {
+    // 파일명 중복 체크: 중복 없으면 stem을 ID로, 중복 있으면 상대경로(확장자 제외)를 ID로
+    const stemCounts = new Map();
+    for (const e of entries) {
+      const stem = e.name.slice(0, -3);
+      stemCounts.set(stem, (stemCounts.get(stem) || 0) + 1);
     }
 
     const rawPages = {};
-    for (const { name, handle } of mdEntries) {
-      const file = await handle.getFile();
+    for (const e of entries) {
+      const file = await e.handle.getFile();
       const content = await file.text();
-      const id = name.slice(0, -3);
-      rawPages[id] = { id, content };
+      const stem = e.name.slice(0, -3);
+      const id = stemCounts.get(stem) === 1 ? stem : e.relPath.slice(0, -3);
+      rawPages[id] = { id, relPath: e.relPath, folder: e.folder, content };
     }
-    return { rawPages, label, targetHandle };
+    return rawPages;
   }
 
   async function openLocalFolder() {
@@ -512,14 +914,13 @@
         const picked = await window.showDirectoryPicker({ mode: "read" });
         const { rawPages, label, targetHandle } = await readMarkdownFilesFromHandle(picked);
         state.localDirHandle = targetHandle;
-        loadWikiData(rawPages, { isLocal: true, dirName: label, compareWithBase: true });
+        loadWikiData(rawPages, { isLocal: true, dirName: label, isReload: false });
         showToast(`로컬 위키(${Object.keys(rawPages).length}개 파일)를 불러왔습니다.`);
       } catch (err) {
         if (err && err.name === "AbortError") return;
         showToast(err.message || "폴더를 열지 못했습니다.");
       }
     } else {
-      // Safari/Firefox 폴백
       el.fallbackDirInput.value = "";
       el.fallbackDirInput.click();
     }
@@ -532,7 +933,7 @@
     }
     try {
       const { rawPages, label } = await readMarkdownFilesFromHandle(state.localDirHandle);
-      loadWikiData(rawPages, { isLocal: true, dirName: label, compareWithBase: true });
+      loadWikiData(rawPages, { isLocal: true, dirName: label, isReload: true });
       showToast(`최신 위키(${Object.keys(rawPages).length}개 파일)를 다시 불러왔습니다.`);
     } catch (err) {
       showToast(err.message || "다시 불러오기에 실패했습니다.");
@@ -540,29 +941,49 @@
   }
 
   async function handleFallbackDirInput(files) {
-    const fileArr = Array.from(files).filter((f) => f.name.endsWith(".md"));
-    if (fileArr.length === 0) {
-      showToast("선택한 폴더에 .md 파일이 없습니다. 실습자료/wiki 폴더를 선택해 주세요.");
+    const mdFiles = Array.from(files).filter((f) => {
+      const path = f.webkitRelativePath || f.name;
+      const parts = path.split("/");
+      if (parts.some((seg) => seg.startsWith(".") || seg === "node_modules")) return false;
+      return f.name.toLowerCase().endsWith(".md");
+    });
+    if (mdFiles.length === 0) {
+      showToast("선택한 폴더에 .md 파일이 없습니다.");
       return;
     }
 
-    // 최상위 또는 wiki/ 하위 파일만 추림
-    const wikiFiles = fileArr.filter((f) => {
-      const parts = (f.webkitRelativePath || f.name).split("/");
-      return parts.length === 2 || (parts.length === 3 && parts[1] === "wiki");
+    // 상위 폴더를 골랐을 때 하위 wiki/ 폴더가 있으면 그 안의 파일만 우선 사용
+    const firstParts = (mdFiles[0].webkitRelativePath || mdFiles[0].name).split("/");
+    const rootName = firstParts[0] || "wiki";
+    const wikiSubFiles = mdFiles.filter((f) => {
+      const parts = (f.webkitRelativePath || "").split("/");
+      return parts.length >= 3 && parts[1].toLowerCase() === "wiki";
     });
-    const chosen = wikiFiles.length > 0 ? wikiFiles : fileArr;
+    const rootDirectFiles = mdFiles.filter((f) => (f.webkitRelativePath || "").split("/").length === 2);
+    const useWikiSub = wikiSubFiles.length > rootDirectFiles.length && rootDirectFiles.length <= 3;
+    const chosen = useWikiSub ? wikiSubFiles : mdFiles;
+
+    const stemCounts = new Map();
+    for (const f of chosen) {
+      const stem = f.name.slice(0, -3);
+      stemCounts.set(stem, (stemCounts.get(stem) || 0) + 1);
+    }
 
     const rawPages = {};
-    for (const file of chosen) {
-      const content = await file.text();
-      const id = file.name.slice(0, -3);
-      rawPages[id] = { id, content };
+    for (const f of chosen) {
+      const parts = (f.webkitRelativePath || f.name).split("/");
+      const relParts = useWikiSub ? parts.slice(2) : parts.slice(1);
+      const relPath = relParts.join("/") || f.name;
+      const folder = relParts.length > 1 ? relParts[0] : "";
+      const stem = f.name.slice(0, -3);
+      const id = stemCounts.get(stem) === 1 ? stem : relPath.slice(0, -3);
+      const content = await f.text();
+      rawPages[id] = { id, relPath, folder, content };
     }
-    const firstPath = chosen[0].webkitRelativePath || "wiki";
-    const dirName = firstPath.split("/")[0] || "wiki";
+
+    const dirName = useWikiSub ? `${rootName}/wiki` : rootName;
     state.localDirHandle = null;
-    loadWikiData(rawPages, { isLocal: true, dirName, compareWithBase: true });
+    loadWikiData(rawPages, { isLocal: true, dirName, isReload: false });
     showToast(`로컬 위키(${Object.keys(rawPages).length}개 파일)를 불러왔습니다.`);
   }
 
@@ -570,13 +991,13 @@
   function renderLegend() {
     const counts = {};
     for (const n of state.graphNodes) counts[n.group] = (counts[n.group] || 0) + 1;
-    el.legendItems.innerHTML = GROUP_ORDER
+    el.legendItems.innerHTML = state.groupOrder
       .filter((k) => counts[k] > 0)
       .map((k) => {
-        const g = GROUPS[k];
+        const g = state.groups[k] || { label: k, color: "#688270", stroke: "#45594b", isCard: false };
         return `<div class="legend-item">
           <span class="legend-swatch ${g.isCard ? "is-card" : ""}" style="background:${g.color};border:1px solid ${g.stroke}"></span>
-          <span>${g.label}</span>
+          <span>${escapeHtml(g.label)}</span>
         </div>`;
       }).join("");
   }
@@ -590,13 +1011,13 @@
         전체 <span class="chip-cnt">${state.graphNodes.length}</span>
       </button>`
     ];
-    for (const k of GROUP_ORDER) {
+    for (const k of state.groupOrder) {
       if (!counts[k]) continue;
-      const g = GROUPS[k];
+      const g = state.groups[k] || { label: k, color: "#688270" };
       chips.push(
-        `<button class="filter-chip ${state.groupFilter === k ? "active" : ""}" data-group="${k}" type="button">
+        `<button class="filter-chip ${state.groupFilter === k ? "active" : ""}" data-group="${escapeHtml(k)}" type="button">
           <span class="chip-dot" style="background:${g.color}"></span>
-          ${g.label} <span class="chip-cnt">${counts[k]}</span>
+          ${escapeHtml(g.label)} <span class="chip-cnt">${counts[k]}</span>
         </button>`
       );
     }
@@ -630,7 +1051,6 @@
       matched.push({ page: p, snippet });
     }
 
-    // 정렬: 신규/수정 우선 → 문서 카드 → 딜리 → 이름순
     const rank = (p) => {
       if (p.diffStatus === "added") return 0;
       if (p.diffStatus === "modified") return 1;
@@ -649,7 +1069,7 @@
     el.btnClearFilter.hidden = state.groupFilter === "all" && !state.searchQuery.trim() && !state.changedOnly;
 
     el.pageList.innerHTML = items.map(({ page: p, snippet }) => {
-      const g = GROUPS[p.group] || { color: "#566151", label: "메타" };
+      const g = state.groups[p.group] || { color: "#566151", label: "메타" };
       const isActive = p.id === state.selectedId;
       const diffTag = p.diffStatus === "added"
         ? `<span class="tag-sm tag-added">NEW</span>`
@@ -674,11 +1094,24 @@
     }).join("");
   }
 
-  // ---------- 마크다운 렌더러 (XSS 안전, 표·위키링크·인용 배지 지원) ----------
-  function renderInline(text) {
+  // ---------- 마크다운 렌더러 ----------
+  function lookupPageId(rawTarget, fromRelPath) {
+    const cleaned = rawTarget.trim().replace(/\.md$/i, "");
+    if (state.targetResolver.has(cleaned)) return state.targetResolver.get(cleaned);
+    if (state.targetResolver.has(cleaned.toLowerCase())) return state.targetResolver.get(cleaned.toLowerCase());
+    const stem = cleaned.split("/").pop();
+    if (state.targetResolver.has(stem)) return state.targetResolver.get(stem);
+    if (state.targetResolver.has(stem.toLowerCase())) return state.targetResolver.get(stem.toLowerCase());
+    if (fromRelPath) {
+      const rel = resolveRelativeMdPath(fromRelPath, rawTarget);
+      if (rel && state.targetResolver.has(rel.toLowerCase())) return state.targetResolver.get(rel.toLowerCase());
+    }
+    return null;
+  }
+
+  function renderInline(text, fromRelPath) {
     let s = escapeHtml(text);
 
-    // 인라인 코드 먼저 보호
     const codeTokens = [];
     s = s.replace(/`([^`]+)`/g, (_, code) => {
       const idx = codeTokens.push(`<code>${code}</code>`) - 1;
@@ -687,42 +1120,46 @@
 
     // [[위키링크]]
     s = s.replace(/\[\[([^\]|#]+)(?:#([^\]|]+))?(?:\|([^\]]+))?\]\]/g, (_, targetRaw, _anchor, alias) => {
-      const target = targetRaw.trim();
-      const label = (alias || target).trim();
-      const exists = Boolean(state.pages[target]);
-      if (exists) {
-        return `<a href="#page=${encodeURIComponent(target)}" class="wikilink" data-wiki-target="${escapeHtml(target)}">${label}</a>`;
+      const resolved = lookupPageId(targetRaw, fromRelPath);
+      const label = (alias || targetRaw).trim();
+      if (resolved) {
+        return `<a href="#page=${encodeURIComponent(resolved)}" class="wikilink" data-wiki-target="${escapeHtml(resolved)}">${label}</a>`;
       }
-      return `<span class="wikilink broken" title="존재하지 않는 페이지: ${escapeHtml(target)}">${label} (없음)</span>`;
+      return `<span class="wikilink broken" title="존재하지 않는 페이지: ${escapeHtml(targetRaw.trim())}">${label} (없음)</span>`;
     });
 
-    // 외부 링크 [label](url)
-    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, `<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>`);
+    // 외부 또는 내부 .md 링크 [label](url)
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (full, label, href) => {
+      if (/^https?:\/\//i.test(href)) {
+        return `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+      }
+      const rel = resolveRelativeMdPath(fromRelPath, href);
+      const resolved = rel ? lookupPageId(rel, fromRelPath) : null;
+      if (resolved) {
+        return `<a href="#page=${encodeURIComponent(resolved)}" class="wikilink" data-wiki-target="${escapeHtml(resolved)}">${label}</a>`;
+      }
+      return full;
+    });
 
-    // 굵게 / 기울임
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     s = s.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, "<em>$1</em>");
 
-    // 출처 쪽수 인용 배지: (딜리 예비조사 p.23), (NHSSP p.58~p.59) 등
+    // 출처 쪽수 인용 배지
     s = s.replace(/\(([^()]{2,30}\s+p\.\d+(?:~p\.\d+)?(?:,\s*p\.\d+(?:~p\.\d+)?)*)\)/g, `<span class="cite-pill">$1</span>`);
 
-    // 코드 복원
     s = s.replace(/\u0000CODE(\d+)\u0000/g, (_, i) => codeTokens[Number(i)]);
     return s;
   }
 
-  function renderMarkdown(md) {
+  function renderMarkdown(md, fromRelPath) {
     const lines = md.replace(/\r\n/g, "\n").split("\n");
     const out = [];
     let i = 0;
 
     while (i < lines.length) {
       const line = lines[i];
-
-      // 빈 줄
       if (!line.trim()) { i++; continue; }
 
-      // 코드 블록
       if (line.trim().startsWith("```")) {
         const codeLines = [];
         i++;
@@ -735,23 +1172,20 @@
         continue;
       }
 
-      // 구분선
       if (/^---+$/.test(line.trim())) {
         out.push("<hr />");
         i++;
         continue;
       }
 
-      // 제목
       const hm = /^(#{1,4})\s+(.+)$/.exec(line);
       if (hm) {
         const lvl = hm[1].length;
-        out.push(`<h${lvl}>${renderInline(hm[2].trim())}</h${lvl}>`);
+        out.push(`<h${lvl}>${renderInline(hm[2].trim(), fromRelPath)}</h${lvl}>`);
         i++;
         continue;
       }
 
-      // 테이블
       if (line.trim().startsWith("|") && i + 1 < lines.length && /^\|[\s:|-]+\|?$/.test(lines[i + 1].trim())) {
         const splitRow = (r) => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
         const headers = splitRow(line);
@@ -761,46 +1195,42 @@
           rows.push(splitRow(lines[i]));
           i++;
         }
-        const thead = `<thead><tr>${headers.map((h) => `<th>${renderInline(h)}</th>`).join("")}</tr></thead>`;
-        const tbody = `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${renderInline(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+        const thead = `<thead><tr>${headers.map((h) => `<th>${renderInline(h, fromRelPath)}</th>`).join("")}</tr></thead>`;
+        const tbody = `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${renderInline(c, fromRelPath)}</td>`).join("")}</tr>`).join("")}</tbody>`;
         out.push(`<div class="table-wrap"><table>${thead}${tbody}</table></div>`);
         continue;
       }
 
-      // 인용문
       if (line.trim().startsWith(">")) {
         const qLines = [];
         while (i < lines.length && lines[i].trim().startsWith(">")) {
           qLines.push(lines[i].trim().replace(/^>\s?/, ""));
           i++;
         }
-        out.push(`<blockquote>${qLines.map(renderInline).join("<br/>")}</blockquote>`);
+        out.push(`<blockquote>${qLines.map((l) => renderInline(l, fromRelPath)).join("<br/>")}</blockquote>`);
         continue;
       }
 
-      // 목록 (순서 없음)
       if (/^\s*[-*]\s+/.test(line)) {
         const items = [];
         while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
           items.push(lines[i].replace(/^\s*[-*]\s+/, ""));
           i++;
         }
-        out.push(`<ul>${items.map((it) => `<li>${renderInline(it)}</li>`).join("")}</ul>`);
+        out.push(`<ul>${items.map((it) => `<li>${renderInline(it, fromRelPath)}</li>`).join("")}</ul>`);
         continue;
       }
 
-      // 목록 (순서 있음)
       if (/^\s*\d+\.\s+/.test(line)) {
         const items = [];
         while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
           items.push(lines[i].replace(/^\s*\d+\.\s+/, ""));
           i++;
         }
-        out.push(`<ol>${items.map((it) => `<li>${renderInline(it)}</li>`).join("")}</ol>`);
+        out.push(`<ol>${items.map((it) => `<li>${renderInline(it, fromRelPath)}</li>`).join("")}</ol>`);
         continue;
       }
 
-      // 문단
       const pLines = [];
       while (
         i < lines.length &&
@@ -810,7 +1240,7 @@
         pLines.push(lines[i]);
         i++;
       }
-      out.push(`<p>${pLines.map(renderInline).join("<br/>")}</p>`);
+      out.push(`<p>${pLines.map((l) => renderInline(l, fromRelPath)).join("<br/>")}</p>`);
     }
 
     return out.join("\n");
@@ -833,11 +1263,9 @@
     el.readerContent.hidden = false;
     el.btnHistoryBack.disabled = state.history.length === 0;
 
-    // 그룹 배지
-    const g = GROUPS[page.group] || { label: "메타 문서", color: "#566151" };
-    el.readerGroupBadge.innerHTML = `<span class="chip-dot" style="background:${g.color}"></span>${g.label}`;
+    const g = state.groups[page.group] || { label: "메타 문서", color: "#566151" };
+    el.readerGroupBadge.innerHTML = `<span class="chip-dot" style="background:${g.color}"></span>${escapeHtml(g.label)}`;
 
-    // 변경 상태 배지
     if (page.diffStatus === "added") {
       el.readerDiffBadge.textContent = "NEW · 로컬 추가";
       el.readerDiffBadge.className = "diff-badge added";
@@ -851,11 +1279,10 @@
     }
 
     el.readerTitle.textContent = page.title;
-    el.readerFilename.textContent = `wiki/${page.id}.md`;
+    el.readerFilename.textContent = `wiki/${page.relPath}`;
     el.btnFocusLocal.hidden = page.isMeta;
 
-    // 메타데이터 카드
-    const metaKeys = Object.keys(page.meta);
+    const metaKeys = Object.keys(page.meta).filter((k) => page.meta[k]);
     if (metaKeys.length > 0) {
       el.readerMeta.innerHTML = metaKeys
         .map((k) => `<div class="meta-k">${escapeHtml(k)}</div><div class="meta-v">${escapeHtml(page.meta[k])}</div>`)
@@ -865,7 +1292,6 @@
       el.readerMeta.hidden = true;
     }
 
-    // 깨진 링크 경고
     if (page.brokenLinks.length > 0) {
       el.readerBroken.innerHTML =
         `<strong>깨진 링크 ${page.brokenLinks.length}건:</strong> ` +
@@ -875,13 +1301,11 @@
       el.readerBroken.hidden = true;
     }
 
-    // 본문 렌더링
-    el.readerBody.innerHTML = renderMarkdown(page.body);
+    el.readerBody.innerHTML = renderMarkdown(page.body, page.relPath);
     el.readerScroll.scrollTop = 0;
 
-    // 연결된 페이지 (Outgoing & Backlinks)
     const outList = page.links.filter((t) => state.pages[t]);
-    const inList = (state.backlinks[id] || []).filter((t) => state.pages[t] && !META_PAGES.has(t));
+    const inList = (state.backlinks[id] || []).filter((t) => state.pages[t] && !isMetaName(t));
 
     el.outCount.textContent = outList.length;
     el.outLinks.innerHTML = outList.length
@@ -893,7 +1317,6 @@
       ? inList.map(renderConnChip).join("")
       : `<span class="conn-empty">참조하는 페이지 없음</span>`;
 
-    // 그래프 모드 갱신
     if (mode && !page.isMeta) {
       setGraphMode(mode, { fit: true });
     } else if (!keepMode && state.graphMode !== "global" && !page.isMeta) {
@@ -912,18 +1335,17 @@
 
   function renderConnChip(targetId) {
     const p = state.pages[targetId];
-    const g = GROUPS[p.group] || { color: "#566151" };
+    const g = state.groups[p.group] || { color: "#566151" };
     return `<button class="conn-chip" data-wiki-target="${escapeHtml(targetId)}" type="button">
       <span class="chip-dot" style="background:${g.color}"></span>
       ${escapeHtml(targetId)}
     </button>`;
   }
 
-  // ---------- 그래프 모드 & 로컬 서브그래프 배치 ----------
+  // ---------- 그래프 모드 & 로컬 서브그래프 ----------
   function setGraphMode(mode, { fit = true } = {}) {
     if (mode !== "global") {
-      if (!state.selectedId || META_PAGES.has(state.selectedId)) {
-        // 선택된 그래프 노드가 없으면 딜리 대표 노드로 자동 선택
+      if (!state.selectedId || isMetaName(state.selectedId)) {
         const fallback = state.nodeMap.has("딜리_우리정부_KOICA전략")
           ? "딜리_우리정부_KOICA전략"
           : (state.graphNodes[0] && state.graphNodes[0].id);
@@ -989,9 +1411,8 @@
       else if (d === 2) ring2.push(state.nodeMap.get(id));
     }
 
-    // 그룹별로 정렬해 같은 출처 문서들이 나란히 모이도록
     const sortByGroup = (a, b) =>
-      GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group) || a.id.localeCompare(b.id, "ko");
+      state.groupOrder.indexOf(a.group) - state.groupOrder.indexOf(b.group) || a.id.localeCompare(b.id, "ko");
     ring1.sort(sortByGroup);
     ring2.sort(sortByGroup);
 
@@ -1102,8 +1523,7 @@
   function computeMatchSet() {
     const hasFilter = state.groupFilter !== "all" || state.searchQuery.trim() !== "" || state.changedOnly;
     if (!hasFilter) return null;
-    const ids = new Set(getFilteredPages().map((x) => x.page.id));
-    return ids;
+    return new Set(getFilteredPages().map((x) => x.page.id));
   }
 
   function drawGraph() {
@@ -1115,7 +1535,6 @@
     const { nodes, edges } = getVisibleSubgraph();
     const matchSet = computeMatchSet();
 
-    // 포커스(호버 우선, 없으면 선택) 이웃 집합
     const focusId = state.hoveredId || (state.graphMode === "global" ? state.selectedId : null);
     let focusNeighbors = null;
     if (focusId && state.nodeMap.has(focusId)) {
@@ -1126,7 +1545,6 @@
       }
     }
 
-    // 1. 간선 그리기
     for (const e of edges) {
       const pa = getNodePos(e.a);
       const pb = getNodePos(e.b);
@@ -1158,7 +1576,6 @@
       ctx.stroke();
     }
 
-    // 2. 노드 그리기
     const labelCandidates = [];
 
     for (const n of nodes) {
@@ -1166,7 +1583,7 @@
       const s = worldToScreen(p.x, p.y);
       if (s.x < -40 || s.x > w + 40 || s.y < -40 || s.y > h + 40) continue;
 
-      const g = GROUPS[n.group] || GROUPS.other;
+      const g = state.groups[n.group] || { color: "#688270", stroke: "#45594b" };
       const isSelected = n.id === state.selectedId;
       const isHovered = n.id === state.hoveredId;
       const isDimmed =
@@ -1178,7 +1595,6 @@
       ctx.save();
       ctx.globalAlpha = isDimmed ? 0.18 : 1;
 
-      // 로컬 신규/수정 글로우 링
       if (n.diffStatus === "added") {
         ctx.beginPath();
         ctx.arc(s.x, s.y, radius + 6, 0, Math.PI * 2);
@@ -1197,7 +1613,6 @@
         ctx.setLineDash([]);
       }
 
-      // 선택 포커스 링
       if (isSelected) {
         ctx.beginPath();
         ctx.arc(s.x, s.y, radius + 4.5, 0, Math.PI * 2);
@@ -1206,7 +1621,6 @@
         ctx.stroke();
       }
 
-      // 노드 본체 (문서 카드는 다이아몬드, 일반 페이지는 원)
       if (n.isCard) {
         const d = radius * 1.18;
         ctx.beginPath();
@@ -1232,7 +1646,6 @@
 
       ctx.restore();
 
-      // 라벨 표시 여부 결정
       const showLabel =
         isSelected ||
         isHovered ||
@@ -1242,6 +1655,7 @@
         (state.labelMode === "cards" && n.isCard) ||
         (state.labelMode === "auto" && (
           n.isCard ||
+          nodes.length <= 45 ||
           state.cam.scale > 460 ||
           (focusNeighbors && focusNeighbors.has(n.id) && focusNeighbors.size <= 22) ||
           (matchSet && matchSet.has(n.id) && matchSet.size <= 24)
@@ -1252,7 +1666,6 @@
       }
     }
 
-    // 3. 라벨 그리기 (우선순위 높은 순)
     labelCandidates.sort((a, b) => a.priority - b.priority);
     ctx.font = "600 11.5px Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
     ctx.textAlign = "center";
@@ -1324,14 +1737,14 @@
       return;
     }
     const page = state.pages[node.id];
-    const g = GROUPS[node.group] || GROUPS.other;
+    const g = state.groups[node.group] || { label: node.group };
     const outCnt = page.links.length;
-    const inCnt = (state.backlinks[node.id] || []).filter((id) => !META_PAGES.has(id)).length;
+    const inCnt = (state.backlinks[node.id] || []).filter((id) => !isMetaName(id)).length;
     const diffText = node.diffStatus === "added" ? " · NEW" : node.diffStatus === "modified" ? " · MOD" : "";
 
     el.tooltip.innerHTML = `
       <div class="tt-title">${escapeHtml(page.title)}</div>
-      <div class="tt-meta">${g.label}${diffText} · 연결 ${outCnt} / 백링크 ${inCnt}</div>
+      <div class="tt-meta">${escapeHtml(g.label)}${diffText} · 연결 ${outCnt} / 백링크 ${inCnt}</div>
     `;
     const rect = el.canvas.getBoundingClientRect();
     const left = Math.min(rect.width - 290, Math.max(10, sx + 14));
@@ -1343,7 +1756,7 @@
 
   // ---------- URL 해시 동기화 ----------
   function syncUrlHash() {
-    if (!state.selectedId) return;
+    if (!state.selectedId || state.isExternalWiki) return;
     const params = new URLSearchParams();
     params.set("page", state.selectedId);
     if (state.graphMode !== "global") params.set("mode", state.graphMode);
@@ -1366,11 +1779,11 @@
 
   // ---------- 이벤트 바인딩 ----------
   function bindEvents() {
-    // 상단 액션
     el.btnOpenLocal.addEventListener("click", openLocalFolder);
     el.btnReloadLocal.addEventListener("click", reloadLocalFolder);
     el.btnResetBase.addEventListener("click", () => {
       state.localDirHandle = null;
+      state.localBaseline = null;
       loadWikiData(BASE_DATA.pages, { isLocal: false });
       showToast("GitHub Pages 기본 위키로 돌아왔습니다.");
     });
@@ -1378,7 +1791,6 @@
       if (e.target.files && e.target.files.length) handleFallbackDirInput(e.target.files);
     });
 
-    // 로컬 배너 버튼
     el.btnFilterChanged.addEventListener("click", () => {
       state.changedOnly = !state.changedOnly;
       el.btnFilterChanged.classList.toggle("active", state.changedOnly);
@@ -1387,14 +1799,12 @@
     });
     el.btnOpenLog.addEventListener("click", () => openPage("log", { keepMode: true }));
 
-    // 사용 안내 모달
     el.btnHelp.addEventListener("click", () => { el.helpModal.hidden = false; });
     el.btnCloseHelp.addEventListener("click", () => { el.helpModal.hidden = true; });
     el.helpModal.addEventListener("click", (e) => {
       if (e.target === el.helpModal) el.helpModal.hidden = true;
     });
 
-    // 검색 & 필터
     el.searchInput.addEventListener("input", (e) => {
       state.searchQuery = e.target.value;
       renderPageList();
@@ -1421,30 +1831,28 @@
       drawGraph();
     });
 
-    // 바로 보기
-    document.querySelectorAll(".quick-chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.open;
-        const mode = btn.dataset.mode;
-        if (!state.pages[target]) {
-          showToast(`'${target}' 페이지가 현재 위키에 없습니다.`);
-          return;
-        }
-        openPage(target, {
-          keepMode: mode === "keep",
-          mode: mode === "keep" ? null : mode,
-        });
+    // 동적 바로 보기 이벤트 위임
+    el.quickGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".quick-chip");
+      if (!btn) return;
+      const target = btn.dataset.open;
+      const mode = btn.dataset.mode;
+      if (!state.pages[target]) {
+        showToast(`'${target}' 페이지가 현재 위키에 없습니다.`);
+        return;
+      }
+      openPage(target, {
+        keepMode: mode === "keep",
+        mode: mode === "keep" ? null : mode,
       });
     });
 
-    // 좌측 페이지 목록 클릭
     el.pageList.addEventListener("click", (e) => {
       const btn = e.target.closest(".page-item");
       if (!btn) return;
       openPage(btn.dataset.id);
     });
 
-    // 우측 문서 내 위키링크 / 연결 칩 클릭
     el.reader.addEventListener("click", (e) => {
       const link = e.target.closest("[data-wiki-target]");
       if (!link) return;
@@ -1466,12 +1874,10 @@
       setTimeout(resizeCanvas, 200);
     });
 
-    // 그래프 모드 세그먼트
     document.querySelectorAll(".seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => setGraphMode(btn.dataset.graphMode, { fit: true }));
     });
 
-    // 그래프 컨트롤
     el.btnToggleSidebar.addEventListener("click", () => {
       el.workspace.classList.toggle("sidebar-collapsed");
       setTimeout(resizeCanvas, 200);
@@ -1491,7 +1897,6 @@
     el.btnZoomOut.addEventListener("click", () => zoomBy(0.8));
     el.btnZoomFit.addEventListener("click", () => { fitCamera(); drawGraph(); });
 
-    // 캔버스 마우스 인터랙션
     el.canvas.addEventListener("mousedown", (e) => {
       const rect = el.canvas.getBoundingClientRect();
       const sx = e.clientX - rect.left;
@@ -1560,7 +1965,7 @@
       }
     });
 
-    window.addEventListener("mouseup", (e) => {
+    window.addEventListener("mouseup", () => {
       if (!state.drag.active) return;
       const wasMoved = state.drag.moved;
       const hitNode = state.drag.node;
@@ -1593,7 +1998,6 @@
       zoomBy(factor, sx, sy);
     }, { passive: false });
 
-    // 단축키
     window.addEventListener("keydown", (e) => {
       if (e.key === "/" && document.activeElement !== el.searchInput) {
         e.preventDefault();
@@ -1604,7 +2008,6 @@
       }
     });
 
-    // 리사이즈 감지
     const ro = new ResizeObserver(resizeCanvas);
     ro.observe(el.canvas);
   }
