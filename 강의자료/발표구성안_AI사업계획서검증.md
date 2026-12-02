@@ -238,7 +238,7 @@ https://github.com/amnotyoung/oda-intelligence-plugin 이거 쓸래
   - 도구: 에이전트 능력의 확장
   - 스킬: 에이전트 수행의 표준화
   - 조율: 에이전트가 직접 (Claude·Codex)
-- 하단: 에이전트 하나 + 스킬: 서브에이전트 설계보다 품질 우위가 잦고 비용·지연도 낮은 편 (원문: 여러 기업 배포 비교)
+- 하단: 비교한 사례에서는 에이전트 하나로 처리했을 때 더 좋은 답이 나오는 경우가 많았다. (원문: 여러 기업 배포 비교)
 - 출처: Anthropic, "When to fold subagents into your main agent loop" (2026-10-22) · 요약: clauding.de, Threads @geumverse_ai
   - 원문: https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop
   - 요약: https://clauding.de/en/posts/claude-platform-subagenten-hauptschleife/ (AI가 쓴 요약 기사이므로 원문을 먼저 표기)
