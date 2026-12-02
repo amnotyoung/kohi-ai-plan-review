@@ -415,7 +415,6 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 .student-prompt:has(.prompt-number) { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 3px 7px; align-items: baseline; }
 .student-prompt:has(.prompt-number) button { grid-column: 2; justify-self: start; margin-top: 0; }
 .prompt-number, .stage-help { font-size: var(--text-caption); color: var(--text-muted); }
-.bottom-note.early-above { margin-top: 14px; }
 .student-prompt.early-start { display: flex; align-items: baseline; gap: 14px; margin: 10px 0 0; }
 .student-prompt.early-start .early-label { font-size: var(--text-source); color: var(--text-muted); }
 .student-prompt.early-start p { font-size: 21px; }
@@ -579,6 +578,9 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
   .check-pile li { font-size: 17px; }
   .mece-split b { font-size: 22px; }
 }
+
+.print-graph-url { display: none; }
+@media print { .print-graph-url { display: block; font-size: 16px; } }
 </style>
 </head>
 <body>
@@ -954,12 +956,12 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
       <ul class="points">
         <li>국가지원계획 → 보건 지표 4쪽</li>
         <li>국가보건전략 → 응급산과 58쪽</li>
-        <li><a href="https://amnotyoung.github.io/kohi-ai-plan-review/" target="_blank" rel="noopener">웹 지식그래프 열기 ↗</a></li>
+        <li><a href="https://amnotyoung.github.io/kohi-ai-plan-review/" target="_blank" rel="noopener">웹 지식그래프 열기 ↗</a><small class="print-graph-url">amnotyoung.github.io/kohi-ai-plan-review/</small></li>
       </ul>
       <p class="bottom-note">원문만 96.7초, 위키 포함 77.3초<br><small>같은 모델·질문, 조건별 1회</small></p>
     </div>
   </div>
-  <footer><span>위키: 실습자료/wiki (페이지 161 · 링크 504) · V4 · Codex Terra High, 2026-11-09</span><span class="right"><button class="play" type="button" data-video="V4">V4</button><span class="pg"></span></span></footer>
+  <footer><span>선택 실습 · 위키에 공식 API 주소, 기준연도, 조회일 기록　·　V4 시연</span><span class="right"><button class="play" type="button" data-video="V4">V4</button><span class="pg"></span></span></footer>
 </section>
 
 <!-- 21 -->
@@ -978,7 +980,9 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 
 <!-- 22 · 2부 기준 ② -->
 <section class="slide" data-layout="section" aria-labelledby="s3" hidden>
-  <div class="content"><h1 id="s3" class="section-title"><span class="section-no">②</span>무엇과 비교하나</h1><p class="section-sub">종적 비교와 횡적 비교</p></div>
+  <div class="content"><h1 id="s3" class="section-title"><span class="section-no">②</span>무엇과 비교하나</h1><p class="section-sub">종적 비교와 횡적 비교</p>
+    <div class="student-prompt early-start"><span class="early-label">16:10 실습 5 시작 · 개인 사본의 새 대화에 보내기</span><p id="ex22-review" data-prompt-text="review">딜리 예비조사 보고서 검증해줘.</p><button type="button" data-copy-prompt="ex22-review" aria-describedby="ex22-review">문장 복사</button><span class="prompt-status" role="status"></span></div>
+  </div>
   <footer><span></span><span class="right"><span class="pg"></span></span></footer>
 </section>
 
@@ -1095,8 +1099,7 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
       <rect class="soft-l" x="871.1" width="228.0" y="274" height="28"/><text x="881.1" y="289" font-size="19">EU·유엔 영양 2025–29</text>
       <text class="ts" x="724.6" y="320" text-anchor="end">← 작성 당시 확인할 수 있던 사업</text><text class="ts" x="748.6" y="320">이후 발표 → 소급해 누락으로 보지 않음</text>
     </svg>
-    <p class="bottom-note early-above">딜리 6쪽 ‘중복 해당없음’ ↔ 56쪽 ‘JICA와 조율 필요’ · 작성 당시 기록부터 확인</p>
-    <div class="student-prompt early-start"><span class="early-label">V6 재생 전 · 실습 5 먼저 보내기(약 5분)</span><p id="ex25-review" data-prompt-text="review">딜리 예비조사 보고서 검증해줘.</p><button type="button" data-copy-prompt="ex25-review" aria-describedby="ex25-review">문장 복사</button><span class="prompt-status" role="status"></span></div>
+    <p class="bottom-note">딜리 6쪽 ‘중복 해당없음’ ↔ 56쪽 ‘JICA와 조율 필요’ · 작성 당시 기록부터 확인</p>
   </div>
   <footer><span>딜리 예비조사 PDF 6·56쪽 · 기관 사업: 동티모르 정부·UNFPA·World Vision·EU 공개자료 · V6 시연</span><span class="right"><button class="play" type="button" data-video="V6">V6</button><a class="case-back" data-case-slide href="#35">종합안 35장</a><span class="pg"></span></span></footer>
 </section>
@@ -1121,7 +1124,7 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 <section class="slide" data-layout="exercise" aria-labelledby="t26" hidden>
   <h1 id="t26">선택 실습 5 · AI의 1차 검증</h1>
   <div class="content ex-grid">
-    <div class="prompt-guide"><p class="guide-location">27장에서 보낸 1차 검증의 답 확인 · 아직 안 보냈다면 지금 전송</p>
+    <div class="prompt-guide"><p class="guide-location">22장에서 보낸 1차 검증의 답 확인 · 아직 안 보냈다면 지금 전송</p>
       <div class="student-prompt"><p id="ex28-review" data-prompt-text="review">딜리 예비조사 보고서 검증해줘.</p><button type="button" data-copy-prompt="ex28-review" aria-describedby="ex28-review">문장 복사</button></div>
       <p class="prompt-status" role="status"></p>
       <p class="practice-outcome"><b>완료</b> 첫 답을 현재 대화에 보존 → 31장 재실행의 기준</p><p class="practice-outcome"><b>막히면</b> V7로 1차 결과 확인 후 31장으로 이동</p>
@@ -1244,7 +1247,7 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 </tbody>
     </table>
   </div>
-  <footer><span>강사가 원문으로 대조한 8개 항목 · 장 번호 선택 시 해당 근거 화면으로 이동 · 쪽수는 PDF 기준</span><span class="right"><span class="pg"></span></span></footer>
+  <footer><span>한 항목을 골라 정정할 수치, 근거 쪽, 고친 문장을 말해 보세요. 표의 장 번호는 근거 슬라이드입니다.</span><span class="right"><span class="pg"></span></span></footer>
 </section>
 
 <!-- 36 간지 4 -->
@@ -1271,7 +1274,7 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
         <div class="mece-split"><div><b>정량</b><span>수치 · 공식 통계 API</span></div><div><b>정성</b><span>서술 · 기준 문서 위키</span></div></div>
         <p class="mece-q">② 무엇과 비교하나</p>
         <div class="mece-split"><div><b>종적</b><span>같은 사업의 과거·현재</span></div><div><b>횡적</b><span>같은 시기 다른 기관</span></div></div>
-        <p class="fig-cap">빠짐없이·겹침없이(MECE) 나눔 → 안 본 영역이 보임</p>
+        <p class="fig-cap">내부 검산 · 같은 표의 합계와 분모도 확인 (25장)</p>
       </div>
     </div>
     <p class="bottom-note" data-build="2">파싱 → 4종 검증 → 사람 감수 → 스킬 개선·재검증 ↺　오늘 엮은 하나의 워크플로</p>
@@ -1652,7 +1655,10 @@ window.WIKI_GRAPH = {"nodes":[[-0.2536,0.7416,0.588,"ref",""],[-0.2404,0.6713,0.
   const reading = matchMedia('(max-width: 760px), (orientation: portrait)');
   const printing = matchMedia('print');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  slides.forEach((s, i) => s.querySelectorAll('.pg').forEach(p => p.textContent = i + 1));
+  slides.forEach((slide, i) => {
+    slide.id = String(i + 1);
+    slide.querySelectorAll('.pg').forEach(label => label.textContent = i + 1);
+  });
   let index = Math.max(0, Math.min(slides.length - 1, (Number(location.hash.slice(1)) || 1) - 1));
   let build = 0;
   const maxBuild = s => Math.max(0, ...[...s.querySelectorAll('[data-build]')].map(e => Number(e.dataset.build)));

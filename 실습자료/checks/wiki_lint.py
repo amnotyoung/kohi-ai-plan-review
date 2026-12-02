@@ -4,6 +4,7 @@
 """
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,7 +12,28 @@ WIKI = ROOT / "wiki"
 
 # 인용 표기와 파싱본 경로는 문서 카드(wiki/문서_*.md) 머리말에서 읽는다
 CITE = re.compile(r"\(([^()]+?) ((?:p\.\d+(?:~p\.\d+)?(?:, )?)+)\)")
-NUM = re.compile(r"(?<![\w.])\d[\d,]*\.?\d*(?![\w])")
+NUM = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?=명|건|원|[^\w.,]|[.,](?!\d)|$)")
+# 이번 실습에서 조회하는 두 기관의 관측값 API 주소.
+API_URL = re.compile(r"https://(?:api\.worldbank\.org/v2/|ghoapi\.azureedge\.net/api/)[^\s<>\[\]()|]+", re.I)
+YEAR = re.compile(r"(?:기준\s*연도|관측\s*연도)\s*[:=]?\s*\d{4}(?![\d-])|(?<![\d-])\d{4}년")
+FETCH_DATE = re.compile(r"(?:조회일\s*[:=]?\s*(\d{4}-\d{2}-\d{2})(?!\d)|(\d{4}-\d{2}-\d{2})\s*조회)")
+
+
+def api_citation(line):
+    """오프라인에서 출처 주소와 두 날짜의 표기를 점검한다."""
+    if not API_URL.search(line):
+        if "조회일" in line and YEAR.search(line):
+            return False, "공식 API 응답 주소 확인"
+        return False, None
+    metadata = API_URL.sub("", line)
+    fetched = FETCH_DATE.search(metadata)
+    if not fetched or not YEAR.search(FETCH_DATE.sub("", metadata)):
+        return False, "API 기준연도·조회일 확인"
+    try:
+        date.fromisoformat(fetched.group(1) or fetched.group(2))
+    except ValueError:
+        return False, "API 조회일 확인"
+    return True, None
 
 
 def load_cards():
@@ -69,7 +91,10 @@ def main():
                 continue
             is_fact = line.startswith("- ") or line.startswith("| ")
             m = [(lab, spec) for lab, spec in CITE.findall(line) if lab in cards]
-            if line.startswith("- ") and not line.startswith("- 위 ") and not m and "관련:" not in line:
+            api_ok, api_error = api_citation(line)
+            if api_error:
+                problems.append((f.name, ln, api_error, line[:40]))
+            elif line.startswith("- ") and not line.startswith("- 위 ") and not (m or api_ok) and "관련:" not in line:
                 problems.append((f.name, ln, "인용 없음", line[:40]))
             for lab, spec in m:
                 for p in cited_pages(spec):
@@ -87,7 +112,8 @@ def main():
     for p in problems:
         print(*p, sep=" | ")
     print(f"점검 완료: 문제 {len(problems)}건", file=sys.stderr)
+    return bool(problems)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

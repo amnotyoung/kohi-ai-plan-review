@@ -34,6 +34,12 @@ def main():
     files = [Path(os.fsdecode(name)) for name in filelist.split(b"\x00") if name]
     if Path("실습자료/AGENTS.md") not in files:
         raise ValueError("실습자료 파일 목록을 확인하세요.")
+    notices = {
+        "LICENSE": ROOT / "LICENSE",
+        "LICENSE-CONTENT.md": ROOT / "LICENSE-CONTENT.md",
+        "licenses/Pretendard-OFL.txt": SLIDES / "assets/fonts/OFL.txt",
+        "licenses/sql.js-LICENSE.txt": SLIDES / "assets/sqlite/LICENSE",
+    }
     slides = student_slides()
     OUT.parent.mkdir(exist_ok=True)
     with NamedTemporaryFile(dir=OUT.parent, delete=False) as temp:
@@ -44,6 +50,8 @@ def main():
             info.compress_type = ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             archive.writestr(info, slides)
+            for name, source in notices.items():
+                archive.write(source, arcname=name)
             for file in [Path("실습_요청문.md"), *files]:
                 archive.write(ROOT / file, arcname=file.as_posix())
         with ZipFile(pending) as archive:
@@ -53,7 +61,7 @@ def main():
         pending.replace(OUT)
     finally:
         pending.unlink(missing_ok=True)
-    print(f"{OUT} ({len(files) + 2}개 파일, {OUT.stat().st_size / 1e6:.1f} MB)")
+    print(f"{OUT} ({len(files) + 2 + len(notices)}개 파일, {OUT.stat().st_size / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":

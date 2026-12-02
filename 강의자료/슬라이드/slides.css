@@ -406,7 +406,6 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
 .student-prompt:has(.prompt-number) { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 3px 7px; align-items: baseline; }
 .student-prompt:has(.prompt-number) button { grid-column: 2; justify-self: start; margin-top: 0; }
 .prompt-number, .stage-help { font-size: var(--text-caption); color: var(--text-muted); }
-.bottom-note.early-above { margin-top: 14px; }
 .student-prompt.early-start { display: flex; align-items: baseline; gap: 14px; margin: 10px 0 0; }
 .student-prompt.early-start .early-label { font-size: var(--text-source); color: var(--text-muted); }
 .student-prompt.early-start p { font-size: 21px; }
@@ -570,3 +569,6 @@ table.demo-table td:last-child, table.demo-table th:last-child { white-space: no
   .check-pile li { font-size: 17px; }
   .mece-split b { font-size: 22px; }
 }
+
+.print-graph-url { display: none; }
+@media print { .print-graph-url { display: block; font-size: 16px; } }

@@ -10,6 +10,8 @@
 
 ## 웹 바로가기 (GitHub Pages)
 
+[수강생용 최신 실습 ZIP 다운로드](https://raw.githubusercontent.com/amnotyoung/kohi-ai-plan-review/main/강의자료/배포용/KOHI_사업계획서검증_실습키트.zip) · 압축을 새 폴더에 풀고 AI 앱에서는 `실습자료/`를 엽니다.
+
 - **LLM Wiki 지식그래프**: https://amnotyoung.github.io/kohi-ai-plan-review/
   - 별도 앱(Obsidian) 설치 없이 브라우저에서 163개 위키 문서와 연결 그래프(전체 / 로컬 1·2단계), 백링크를 탐색할 수 있습니다.
   - 상단의 **내 wiki 폴더 열기**로 로컬 `실습자료/wiki/`(또는 다른 프로젝트의 LLM Wiki 폴더)를 열면, AI가 갱신한 신규(`NEW`)·수정(`MOD`) 노드를 외부 전송 없이 브라우저에서 즉시 확인할 수 있습니다.
@@ -24,7 +26,7 @@
 |---|---|
 | `실습자료/` | 수강생이 AI 앱에서 여는 실습 폴더 (`AGENTS.md`, `자료/`, `wiki/`, `데이터/`, `skills/plan-review/`, `checks/`) |
 | `실습_요청문.md` | 실습 0~5 요청문과 웹 지식그래프 탐색·갱신 체험 안내 |
-| `강의자료/슬라이드/` | 강사 발표 원본(`index.html`, `slides.css`, `assets/`, `media/`) 및 제출용 단일 HTML(`제출용/`) |
+| `강의자료/슬라이드/` | 강사 발표 원본(`index.html`, `slides.css`, `assets/`, `media/`) 및 제출용 HTML·PDF·PowerPoint(`제출용/`) |
 | `강의자료/발표구성안_AI사업계획서검증.md` | 장별 구성·근거 해설 |
 | `강의자료/런북_2026-12-02.md` | 당일 시간표, 체크포인트, 장애 대응 런북 |
 | `강의자료/도구/` | 슬라이드·실습키트·위키 사이트 빌드 스크립트 및 게이트웨이 제어 스크립트 |
@@ -54,6 +56,8 @@ zsh 강의자료/도구/gateway_class_mode.sh on   # off | status
 ```
 
 ---
+
+제출용 PDF는 단일 HTML을 Chrome에서 배경 그래픽 포함·머리글/바닥글 제외로 인쇄해 갱신합니다. PDF와 같은 화면을 쓰는 PowerPoint는 `python3 강의자료/도구/build_submission_pptx.py`로 만듭니다(Poppler, python-pptx, pypdf 필요). 장별 본문은 PowerPoint 메모에 있고 영상·SQL 실습은 HTML에서 실행합니다.
 
 ## 연계 도구
 
